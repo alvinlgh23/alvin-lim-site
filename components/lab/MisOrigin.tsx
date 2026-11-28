@@ -38,15 +38,19 @@ const TABS: { name: string; rows: Cell[] }[] = [
   {
     name: "Company DCF Model",
     rows: [
-      { ref: "B20", label: "Revenue (year n)", formula: "=prior × (1 + revenue growth)" },
-      { ref: "B21", label: "EBIT", formula: "=Revenue × operating margin" },
-      { ref: "B22", label: "NOPAT", formula: "=EBIT × (1 − tax rate)" },
-      { ref: "B26", label: "Free cash flow", formula: "=NOPAT + depreciation − capex − ΔWC" },
-      { ref: "B28", label: "Terminal value (year 5)", formula: "=FCF₅ × (1 + g) / (WACC − g)" },
-      { ref: "B31", label: "Discounted FCF", formula: "=FCF × 1/(1+WACC)^n" },
-      { ref: "B33", label: "Enterprise value", formula: "=Σ discounted FCF + discounted TV" },
-      { ref: "B34", label: "Equity value", formula: "=EV − net debt" },
-      { ref: "B35", label: "Intrinsic price", formula: "=Equity value / shares outstanding" }
+      { ref: "B4", label: "Revenue, current ($M)", value: "24,750" },
+      { ref: "B5", label: "Revenue growth", value: "20.0%" },
+      { ref: "B6", label: "Operating margin", value: "40.0%" },
+      { ref: "B7", label: "Tax rate", value: "21.0%" },
+      { ref: "B11", label: "WACC", value: "7.0%" },
+      { ref: "B12", label: "Terminal growth", value: "3.0%" },
+      { ref: "F20", label: "Revenue, year 5", value: "61,586", formula: "=prior × (1 + B5)" },
+      { ref: "F22", label: "NOPAT, year 5", value: "19,461", formula: "=Revenue × B6 × (1 − B7)" },
+      { ref: "F26", label: "Free cash flow, year 5", value: "14,473", formula: "=NOPAT + D&A − capex − ΔWC" },
+      { ref: "B28", label: "Terminal value", value: "372,672", formula: "=F26 × (1 + B12) / (B11 − B12)" },
+      { ref: "B33", label: "Enterprise value", value: "307,272", formula: "=Σ discounted FCF + discounted TV" },
+      { ref: "B34", label: "Equity value", value: "273,456", formula: "=B33 − net debt (33,816)" },
+      { ref: "B35", label: "Intrinsic price", value: "$36.79", formula: "=B34 / shares (7,432M)" }
     ]
   }
 ];
@@ -124,7 +128,7 @@ export function MisOrigin() {
               <tr className="border-b border-white/[0.07] font-mono text-[11px] text-white/35">
                 <th className="w-12 px-3 py-2 font-normal">cell</th>
                 <th className="px-3 py-2 font-normal">item</th>
-                <th className="px-3 py-2 text-right font-normal">{tab === 2 ? "" : "value"}</th>
+                <th className="px-3 py-2 text-right font-normal">value</th>
                 <th className="px-3 py-2 font-normal">formula</th>
               </tr>
             </thead>
