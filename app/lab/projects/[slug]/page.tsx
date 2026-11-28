@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DemoPanel } from "@/components/DemoPanel";
-import { MisProductShowcase } from "@/components/MisProductShowcase";
+import MarketIntelligenceSystemPage from "@/app/lab/market-intelligence-system/page";
 import { MotionSection } from "@/components/MotionSection";
 import { ExportsChart } from "@/components/lab/ExportsChart";
 import { NeerBandChart } from "@/components/lab/NeerBandChart";
@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
 
   if (slug === "market-intelligence-system") {
-    return <MisProductShowcase />;
+    return <MarketIntelligenceSystemPage />;
   }
 
   const project = getProject(slug);

@@ -4,6 +4,8 @@ import { DemoCards } from "@/components/lab/DemoCards";
 import { ExportsChart } from "@/components/lab/ExportsChart";
 import { LabHero } from "@/components/lab/LabHero";
 import { LabNav } from "@/components/lab/LabNav";
+import { MIS_URL, MisDemo } from "@/components/lab/MisDemo";
+import { MisHow } from "@/components/lab/MisHow";
 import { NeerBandChart } from "@/components/lab/NeerBandChart";
 import { Reveal } from "@/components/lab/Reveal";
 import { TiltCard } from "@/components/lab/TiltCard";
@@ -25,16 +27,6 @@ const thesisBySlug: Record<string, string> = {
   "kospi-signal-monitor": "Korea equity signals across semiconductors, FX, exports and volatility."
 };
 
-const MIS_MODULES = [
-  ["01", "Macro Regime", "10Y/2Y yields · DXY · VIX · carry"],
-  ["02", "Sector Momentum", "1M / 3M / 6M relative strength vs SPY"],
-  ["03", "Sector Deep Dive", "Breadth · PE expansion · quality"],
-  ["04", "Company Research", "Revenue & margin acceleration · FCF"],
-  ["05", "Overheat Monitor", "200-day distance · forward PE stretch"],
-  ["06", "Risk & Rotation", "Leadership durability · capital rotation"],
-  ["07", "Full Market Report", "One end-to-end synthesis"]
-];
-
 function projectHref(p: Project) {
   return p.slug === "market-intelligence-system" ? "/lab/market-intelligence-system" : `/lab/projects/${p.slug}`;
 }
@@ -49,15 +41,83 @@ export default function LabPage() {
   const featured = featuredSlugs
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is Project => Boolean(p));
-  const others = projects.filter((p) => p.category !== "Archive" && !featuredSlugs.includes(p.slug));
+  const others = projects.filter(
+    (p) => p.category !== "Archive" && !featuredSlugs.includes(p.slug) && p.slug !== "market-intelligence-system"
+  );
 
   return (
     <main className="min-h-screen bg-black font-sans text-white antialiased selection:bg-white selection:text-black">
       <LabNav />
       <LabHero />
 
-      {/* Three live cards, like a product's first glance */}
-      <Reveal className="relative z-10 mx-auto -mt-16 max-w-[1400px] px-5 md:px-8">
+      {/* Flagship: the Market Intelligence System — the Lab's first complete product */}
+      <section id="mis" data-shortcut="Market Intelligence System" className="relative z-10 mx-auto -mt-16 max-w-[1400px] scroll-mt-24 px-5 md:px-8">
+        <div className="relative overflow-hidden rounded-[32px] border border-white/[0.08] bg-[#0B0B0C] p-6 md:p-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(126,226,168,0.12),transparent_65%)]"
+          />
+          <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+            <div>
+              <div className="flex flex-wrap gap-2">
+                <Pill>Flagship · first complete product</Pill>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7EE2A8]/25 bg-[#7EE2A8]/10 px-3 py-1 text-xs text-[#7EE2A8]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#7EE2A8]" />
+                  Live
+                </span>
+              </div>
+              <h2 className="mt-6 text-4xl font-medium leading-[1.02] tracking-[-0.035em] md:text-[4.2rem]">
+                Market Intelligence System
+              </h2>
+              <p className="mt-4 text-2xl font-medium tracking-[-0.03em] text-white/80 md:text-3xl">Is the price telling the truth?</p>
+            </div>
+            <div>
+              <p className="text-lg leading-relaxed text-white/60">
+                MIS reads the market every day, then asks one question of every company on the watchlist: does the price agree with
+                the business? Where they disagree, it shows why — with the date, the source and a track record attached.
+              </p>
+              <Link href="/lab/market-intelligence-system#origin" className="mt-3 inline-flex text-[14px] text-white/45 transition hover:text-white">
+                It began as a three-tab spreadsheet — see where it started →
+              </Link>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href={MIS_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] font-medium text-black transition hover:bg-white/90"
+                >
+                  Launch MIS ↗
+                </a>
+                <Link
+                  href="/lab/market-intelligence-system"
+                  className="inline-flex items-center rounded-full bg-white/[0.08] px-7 py-3.5 text-[15px] font-medium text-white transition hover:bg-white/[0.14]"
+                >
+                  Product page →
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative mt-12">
+            <MisDemo height="min(72vh, 760px)" />
+          </div>
+
+          <div className="relative mt-16">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">How it works</p>
+            <h3 className="mt-3 max-w-3xl text-3xl font-medium leading-[1.08] tracking-[-0.03em] md:text-[2.6rem]">
+              Four steps from a noisy market to the few things worth your time.
+            </h3>
+            <div className="mt-10">
+              <MisHow />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Three live cards from the Lab's research models */}
+      <Reveal className="mx-auto max-w-[1400px] px-5 pt-32 md:px-8">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">More from the lab</p>
+        <h2 className="mb-10 mt-4 max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-5xl">The research models behind it.</h2>
         <DemoCards />
       </Reveal>
 
@@ -163,46 +223,6 @@ export default function LabPage() {
             ))}
           </div>
         ) : null}
-      </Reveal>
-
-      {/* Flagship product */}
-      <Reveal className="mx-auto max-w-[1400px] px-5 pt-36 md:px-8">
-        <div className="relative overflow-hidden rounded-[32px] border border-white/[0.08] bg-[#0B0B0C] p-7 md:p-14">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,138,91,0.18),transparent_65%)]"
-          />
-          <div className="relative grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
-            <div>
-              <div className="flex flex-wrap gap-2">
-                <Pill>First Chainstox product</Pill>
-                <Pill>v1.0 public beta</Pill>
-              </div>
-              <h2 className="mt-6 text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-6xl">
-                Market Intelligence System
-              </h2>
-              <p className="mt-6 max-w-xl text-lg text-white/55">
-                A standalone research workstation: macro liquidity, sector momentum, company fundamentals, overheat and
-                rotation risk — in five languages. A research tool, not a trading signal.
-              </p>
-              <Link
-                href="/lab/market-intelligence-system"
-                className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] font-medium text-black transition hover:bg-white/90"
-              >
-                Product showcase ›
-              </Link>
-            </div>
-            <ol className="divide-y divide-white/[0.07] rounded-2xl border border-white/[0.08] bg-black/40">
-              {MIS_MODULES.map(([no, name, spec]) => (
-                <li key={no} className="grid grid-cols-[2.5rem_1fr] gap-x-3 px-5 py-3.5 sm:grid-cols-[2.5rem_11rem_1fr]">
-                  <span className="font-mono text-xs text-white/30">{no}</span>
-                  <span className="text-sm text-white">{name}</span>
-                  <span className="col-start-2 text-sm text-white/45 sm:col-start-auto">{spec}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
       </Reveal>
 
       {/* Principles */}

@@ -3,9 +3,9 @@
     "name": "Market Intelligence System",
     "slug": "market-intelligence-system",
     "category": "Featured",
-    "status": "v1.0 Public Beta",
-    "type": "Official CHAINSTOX Product",
-    "description": "A standalone financial research and market intelligence workstation for macro regime analysis, sector momentum, sector deep dives, company research, overheat monitoring, risk & rotation, and full market reports across a five-language interface.",
+    "status": "Live",
+    "type": "Flagship Chainstox product",
+    "description": "A research terminal for the market and a watchlist: a daily regime read, where each company's price and business disagree, a strict filter for what deserves a look, and patterns shown with their track record. Live at chainstox.alvin-lim.com.",
     "techStack": [
       "CHAINSTOX",
       "Macro Regime",
@@ -15,7 +15,7 @@
       "5-Language UI"
     ],
     "hasOwnUI": true,
-    "liveUrl": "",
+    "liveUrl": "https://chainstox.alvin-lim.com",
     "demoType": "external-app",
     "githubUrl": "https://github.com/alvinlgh23/Market-Valuation-Engine",
     "featured": true,
@@ -31,7 +31,14 @@
     "status": "Preview",
     "type": "Research Engine",
     "description": "A crypto market regime engine combining macro liquidity, capital flow, on-chain behavior, narrative rotation, and explainable rule logic.",
-    "techStack": ["Python", "Pandas", "NumPy", "Dune SQL", "yfinance", "Static HTML"],
+    "techStack": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "Dune SQL",
+      "yfinance",
+      "Static HTML"
+    ],
     "hasOwnUI": true,
     "liveUrl": "",
     "demoType": "external-app",
@@ -49,7 +56,12 @@
     "status": "Preview",
     "type": "Research Engine",
     "description": "A Yahoo Finance market commentary system for reading liquidity, sector rotation, quality rerating, valuation stretch, and chase risk.",
-    "techStack": ["Python", "yfinance", "Pandas", "CLI"],
+    "techStack": [
+      "Python",
+      "yfinance",
+      "Pandas",
+      "CLI"
+    ],
     "hasOwnUI": false,
     "liveUrl": "",
     "demoType": "embedded-console",
@@ -67,7 +79,15 @@
     "status": "Preview",
     "type": "UI Demo",
     "description": "An econometric research interface testing relationships between the KOSPI Composite and proxies such as semiconductors, FX, consumer stocks, K-pop agencies, and exports.",
-    "techStack": ["Python", "FastAPI", "HTML", "yfinance", "statsmodels", "GARCH", "Wavelet Diagnostics"],
+    "techStack": [
+      "Python",
+      "FastAPI",
+      "HTML",
+      "yfinance",
+      "statsmodels",
+      "GARCH",
+      "Wavelet Diagnostics"
+    ],
     "hasOwnUI": true,
     "liveUrl": "",
     "demoType": "external-app",
@@ -85,7 +105,14 @@
     "status": "Coming Soon",
     "type": "Automation System",
     "description": "A Telegram-based intelligence assistant for regional news, market signals, watchlists, valuation commands, research briefs, and local Codex/Chrome automation.",
-    "techStack": ["Node.js", "ES Modules", "Telegram Bot API", "Gmail API", "Gemini", "Local Tool Server"],
+    "techStack": [
+      "Node.js",
+      "ES Modules",
+      "Telegram Bot API",
+      "Gmail API",
+      "Gemini",
+      "Local Tool Server"
+    ],
     "hasOwnUI": false,
     "liveUrl": "",
     "demoType": "coming-soon",
@@ -103,7 +130,12 @@
     "status": "Preview",
     "type": "Research Engine",
     "description": "A transparent shadow proxy for studying Singapore dollar exchange-rate policy through a trade-weighted geometric SGD index.",
-    "techStack": ["Python", "yfinance", "Matplotlib", "FX Data"],
+    "techStack": [
+      "Python",
+      "yfinance",
+      "Matplotlib",
+      "FX Data"
+    ],
     "hasOwnUI": true,
     "liveUrl": "",
     "demoType": "external-app",
@@ -121,7 +153,11 @@
     "status": "Coming Soon",
     "type": "Research Engine",
     "description": "A decision-support tool for evaluating crypto treasury companies through NAV, yield, premium or discount, and mispricing signals.",
-    "techStack": ["Python", "JSON", "CLI"],
+    "techStack": [
+      "Python",
+      "JSON",
+      "CLI"
+    ],
     "hasOwnUI": false,
     "liveUrl": "",
     "demoType": "coming-soon",
@@ -139,7 +175,11 @@
     "status": "Preview",
     "type": "Decision System",
     "description": "A depreciation scenario tool that estimates when to buy, hold, or sell a phone based on price decay, timing, and release-cycle shocks.",
-    "techStack": ["Python", "Streamlit", "Scenario Modeling"],
+    "techStack": [
+      "Python",
+      "Streamlit",
+      "Scenario Modeling"
+    ],
     "hasOwnUI": true,
     "liveUrl": "",
     "demoType": "external-app",
@@ -157,7 +197,13 @@
     "status": "Coming Soon",
     "type": "UI Demo",
     "description": "A 72-hour business validation interface for exploring market demand, evidence, and opportunity signals.",
-    "techStack": ["Next.js", "React", "TypeScript", "TailwindCSS", "Gemini API"],
+    "techStack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "TailwindCSS",
+      "Gemini API"
+    ],
     "hasOwnUI": true,
     "liveUrl": "",
     "demoType": "coming-soon",

@@ -16,13 +16,21 @@ const FACTS: [string, string][] = [
 
 const WORK: WorkItem[] = [
   {
+    kicker: "Flagship · live",
+    title: "Market Intelligence System",
+    note: "My first complete product: a research terminal that asks whether each company's price agrees with its business — and shows why when it doesn't.",
+    href: "/lab/market-intelligence-system",
+    metric: "mis",
+    image: "/photos/lab/mis-today.webp",
+    wide: true
+  },
+  {
     kicker: "Research · FX",
     title: "SGD-NEER Shadow Model",
     note: "Infers MAS's undisclosed basket from 12 currencies and rebuilds the policy band from every statement.",
     href: "/research/sgd-neer",
     metric: "neer",
-    image: "/photos/research/neer-dashboard.webp",
-    wide: true
+    stat: ["12", "currencies in the inferred basket, refreshed every weekday"]
   },
   {
     kicker: "Research · Korea",
@@ -33,18 +41,10 @@ const WORK: WorkItem[] = [
     stat: ["49%", "of Korea's exports in Oct 2026 were chips"]
   },
   {
-    kicker: "Systems",
-    title: "Chainstox Lab",
-    note: "Every model, running on real data — and the Market Intelligence System v1.0.",
-    href: "/lab",
-    metric: "lab",
-    stat: ["v1.0", "Market Intelligence System, public beta"]
-  },
-  {
     kicker: "Research",
-    title: "All research",
-    note: "Markets & valuation, semiconductors, macro and monetary systems, on-chain intelligence.",
-    href: "/research",
+    title: "All research & the Lab",
+    note: "Markets & valuation, semiconductors, macro and monetary systems, on-chain intelligence — and the Chainstox Lab.",
+    href: "/lab",
     metric: "research",
     stat: ["06", "case studies and collections"]
   }

@@ -27,12 +27,15 @@ export function LabHero() {
       <div className="relative z-10 mx-auto max-w-5xl text-center">
         <motion.div variants={rise} initial="hidden" animate="show" custom={0.1}>
           <Link
-            href="/lab/market-intelligence-system"
+            href="#mis"
             className="group inline-flex items-center gap-3 rounded-full border border-white/12 bg-white/[0.04] py-1.5 pl-1.5 pr-2 text-sm text-white/85 backdrop-blur-md transition hover:border-white/25"
           >
-            <span className="rounded-full bg-[#FF6A3D]/15 px-2.5 py-0.5 text-xs font-medium text-[#FF8A5B]">New</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7EE2A8]/15 px-2.5 py-0.5 text-xs font-medium text-[#7EE2A8]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#7EE2A8]" />
+              Live
+            </span>
             Market Intelligence System
-            <span className="text-white/45">v1.0 public beta</span>
+            <span className="text-white/45">now open</span>
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.08] transition group-hover:bg-white/[0.16]">↗</span>
           </Link>
         </motion.div>
@@ -79,10 +82,10 @@ export function LabHero() {
           className="mt-11 flex flex-wrap items-center justify-center gap-3"
         >
           <a
-            href="#live"
+            href="#mis"
             className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] font-medium text-black transition hover:bg-white/90"
           >
-            See it live
+            Meet the flagship
             <span className="transition group-hover:translate-x-0.5">›</span>
           </a>
           <a

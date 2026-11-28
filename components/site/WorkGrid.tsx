@@ -13,7 +13,7 @@ export type WorkItem = {
   wide?: boolean;
   stat?: [string, string];
   /** Which live reading to reveal on hover. */
-  metric?: "neer" | "exports" | "lab" | "research";
+  metric?: "neer" | "exports" | "lab" | "research" | "mis";
 };
 
 function useMetrics() {
@@ -28,6 +28,7 @@ function useMetrics() {
           neer: `Now ${b.gap > 0 ? "+" : ""}${b.gap.toFixed(2)}% vs centre · ${zoneText(b.gap, n.meta.default_band_pct)}`,
           exports: `Chips $${(chip.v / 10).toFixed(1)}B in ${monthLabel(e.months[last])} · ${chip.yoy > 0 ? "+" : ""}${chip.yoy.toFixed(0)}% y/y`,
           lab: "Live: the S$NEER band and Korea exports, recomputed in your browser",
+          mis: "Live now at chainstox.alvin-lim.com — try it in the browser",
           research: "FX · Korea · semiconductors · on-chain · valuation · macro"
         });
       })
@@ -57,7 +58,7 @@ export function WorkGrid({ items }: { items: WorkItem[] }) {
                   src={w.image}
                   alt=""
                   aria-hidden="true"
-                  className="h-full min-h-[240px] w-full object-cover object-[50%_10%] transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="h-full min-h-[240px] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                 />
                 {reading ? (
                   <p className="absolute inset-x-3 bottom-3 rounded-lg border border-white/15 bg-black/75 px-3 py-2 font-mono text-[12.5px] text-white backdrop-blur-md transition duration-300 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">

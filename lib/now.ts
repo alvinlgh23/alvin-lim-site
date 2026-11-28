@@ -15,9 +15,15 @@ export type NowItem = {
 };
 
 export const NOW = {
-  updated: "2026-11-23",
+  updated: "2026-11-29",
 
   running: [
+    {
+      title: "Market Intelligence System",
+      status: "live",
+      note: "My flagship, now live at chainstox.alvin-lim.com: a daily regime read, and where each company's price and business disagree.",
+      href: "/lab/market-intelligence-system"
+    },
     {
       title: "SGD-NEER Shadow Model",
       status: "live",
@@ -31,12 +37,6 @@ export const NOW = {
       metric: "exports",
       note: "MOTIR's monthly releases across 20 product groups — the export side of the KOSPI Signal Monitor.",
       href: "/lab/projects/kospi-signal-monitor"
-    },
-    {
-      title: "Market Intelligence System",
-      status: "beta",
-      note: "v1.0 public beta: macro regime, sector momentum, overheat and rotation in one workstation.",
-      href: "/lab/market-intelligence-system"
     }
   ] satisfies NowItem[],
 
