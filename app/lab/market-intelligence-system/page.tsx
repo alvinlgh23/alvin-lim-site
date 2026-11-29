@@ -6,6 +6,7 @@ import { Reveal } from "@/components/lab/Reveal";
 import { MisHow } from "@/components/lab/MisHow";
 import { MisOrigin } from "@/components/lab/MisOrigin";
 import { TiltCard } from "@/components/lab/TiltCard";
+import { MIS_SCREENS } from "@/components/lab/misScreens";
 
 export const metadata: Metadata = {
   title: "Market Intelligence System — Chainstox Lab",
@@ -19,36 +20,6 @@ export const metadata: Metadata = {
   }
 };
 
-const SCREENS = [
-  {
-    name: "Today",
-    line: "The market in one line, then what deserves a look.",
-    points: [
-      "The current regime, and the conditions behind it",
-      "Watchlist names where price and business point opposite ways",
-      "Earnings, the Fed and other dates in the next three weeks"
-    ]
-  },
-  {
-    name: "Watchlist",
-    line: "Explorable company economics, one company at a time.",
-    points: [
-      "What the price assumes, next to what the business shows",
-      "Readings that changed for company reasons this week",
-      "Each company's report, opened from the list"
-    ]
-  },
-  {
-    name: "Macro",
-    line: "From inflation and the Fed down to profits.",
-    points: ["World & central banks", "US inflation", "How the backdrop reaches company earnings"]
-  },
-  {
-    name: "Markets",
-    line: "Where money is rotating.",
-    points: ["The 11 S&P 500 sectors against the index over 1, 3 and 6 months", "A sector heatmap", "Market conditions and Korea's KOSPI"]
-  }
-];
 
 const PRINCIPLES = [
   ["Every reading carries its date.", "Each module shows when its data was observed and when it was cached — generation time is never passed off as an observation date."],
@@ -125,28 +96,33 @@ export default function MarketIntelligenceSystemPage() {
         </div>
       </Reveal>
 
-      <Reveal shortcut="Inside" className="mx-auto max-w-[1400px] px-5 pt-32 md:px-8">
+      <Reveal id="inside" shortcut="Inside" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-32 md:px-8">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">Inside</p>
         <h2 className="mt-4 max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-6xl">
           Four screens, one question: is the price telling the truth?
         </h2>
         <div className="mt-14 grid gap-4 md:grid-cols-2">
-          {SCREENS.map((s, k) => (
-            <TiltCard key={s.name} max={4} className="min-h-[260px]">
-              <div className="flex h-full flex-col p-7 md:p-9">
-                <div className="flex items-baseline justify-between">
-                  <h3 className="text-2xl font-medium tracking-tight md:text-[1.9rem]">{s.name}</h3>
-                  <span className="font-mono text-xs text-white/30">0{k + 1}</span>
+          {MIS_SCREENS.map((sc, k) => (
+            <TiltCard key={sc.name} max={4}>
+              <div className="flex h-full flex-col">
+                <div className="m-1.5 overflow-hidden rounded-[22px] border border-white/[0.06]">
+                  <img src={sc.image} alt={`MIS ${sc.name} screen`} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
                 </div>
-                <p className="mt-2 text-white/60">{s.line}</p>
-                <ul className="mt-6 space-y-2.5 border-t border-white/[0.08] pt-5 text-[15px] text-white/75">
-                  {s.points.map((p) => (
-                    <li key={p} className="flex gap-3">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-white/50" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
+                <div className="flex flex-1 flex-col p-6 md:p-8">
+                  <div className="flex items-baseline justify-between">
+                    <h3 className="text-2xl font-medium tracking-tight md:text-[1.8rem]">{sc.name}</h3>
+                    <span className="font-mono text-xs text-white/30">0{k + 1}</span>
+                  </div>
+                  <p className="mt-2 text-white/60">{sc.line}</p>
+                  <ul className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-5 text-[15px] text-white/75">
+                    {sc.points.map((pt) => (
+                      <li key={pt} className="flex gap-3">
+                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-white/50" />
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </TiltCard>
           ))}

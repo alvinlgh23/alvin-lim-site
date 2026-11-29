@@ -6,6 +6,7 @@ import { LabHero } from "@/components/lab/LabHero";
 import { LabNav } from "@/components/lab/LabNav";
 import { MIS_URL, MisDemo } from "@/components/lab/MisDemo";
 import { MisHow } from "@/components/lab/MisHow";
+import { MIS_SCREENS } from "@/components/lab/misScreens";
 import { NeerBandChart } from "@/components/lab/NeerBandChart";
 import { Reveal } from "@/components/lab/Reveal";
 import { TiltCard } from "@/components/lab/TiltCard";
@@ -100,6 +101,24 @@ export default function LabPage() {
 
           <div className="relative mt-12">
             <MisDemo height="min(72vh, 760px)" />
+          </div>
+
+          <div className="relative mt-4 grid gap-4 md:grid-cols-3">
+            {MIS_SCREENS.slice(1).map((sc) => (
+              <Link
+                key={sc.name}
+                href="/lab/market-intelligence-system#inside"
+                className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-black/40 p-1.5 transition hover:border-white/20"
+              >
+                <div className="overflow-hidden rounded-[12px]">
+                  <img src={sc.image} alt={`MIS ${sc.name} screen`} loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition duration-700 group-hover:scale-[1.03]" />
+                </div>
+                <div className="px-3 pb-2 pt-3">
+                  <p className="text-[15px] font-medium text-white">{sc.name}</p>
+                  <p className="mt-0.5 text-[13.5px] text-white/50">{sc.line}</p>
+                </div>
+              </Link>
+            ))}
           </div>
 
           <div className="relative mt-16">

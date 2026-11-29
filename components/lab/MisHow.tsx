@@ -4,12 +4,12 @@ import { TiltCard } from "@/components/lab/TiltCard";
 export const MIS_STEPS = [
   {
     title: "Read the market",
-    body: "Macro (world and central banks, US inflation), market risk and sector rotation, and Korea's KOSPI are pulled into one dated snapshot, then condensed into a single regime read — the market's state in one line, with the conditions behind it.",
+    body: "The market story is told as a chain of facts and market expectations — inflation against the Fed's goal, what futures price for the next meeting, what it does to borrowing — and a world map of the Fed, ECB, Bank of Japan and Bank of Korea traces how policy abroad reaches US stocks. It all condenses into one regime read.",
     tag: "Regime"
   },
   {
     title: "Price vs. business",
-    body: "For every company on the watchlist it sets the growth the share price assumes against the range the business is actually showing. When the two point opposite ways — business improving while the price falls, or the reverse — it says so.",
+    body: "Every company gets a workspace and a four-step thesis check: what growth the price assumes, whether the business is delivering it, what changed since the last check, and what actually moved the price — company, sector, market or macro.",
     tag: "Disagreement"
   },
   {
