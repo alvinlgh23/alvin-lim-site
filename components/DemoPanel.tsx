@@ -17,17 +17,6 @@ type NativeDemo = {
   blocks: OutputBlock[];
 };
 
-type ValuationApiResponse = {
-  ok: boolean;
-  mode?: MarketMode;
-  input?: string;
-  command?: string;
-  source?: "real" | "fallback";
-  output?: string;
-  error?: string;
-  truncated?: boolean;
-};
-
 type MarketMode = "macro" | "full" | "sectors" | "sectors-all" | "sector" | "company" | "overheat";
 
 const MARKET_MODES: Array<{
@@ -391,10 +380,6 @@ export function DemoPanel({ project }: { project: Project }) {
   const [runCount, setRunCount] = useState(0);
   const [marketMode, setMarketMode] = useState<MarketMode>("macro");
   const [marketInput, setMarketInput] = useState("NVDA");
-  const [isLoading, setIsLoading] = useState(false);
-  const [valuationOutput, setValuationOutput] = useState("");
-  const [valuationSource, setValuationSource] = useState<"real" | "fallback" | "simulated">("simulated");
-  const [valuationError, setValuationError] = useState("");
   const [executedCommand, setExecutedCommand] = useState("");
   const isFinance = /market|valuation|kospi|crypto|neer|finance|on-chain|fx|equity/i.test(`${project.name} ${project.type} ${project.description}`);
   const isValuationDemo = project.slug === "market-valuation-engine";
@@ -402,7 +387,7 @@ export function DemoPanel({ project }: { project: Project }) {
   const activeMarketMode = selectedMarketMode(marketMode);
   const command = marketCommand(marketMode, marketInput.trim());
 
-  async function generateOutput() {
+  function generateOutput() {
     const nextScenario = scenario.trim() || demo.defaultScenario;
     setRunCount((count) => count + 1);
 
@@ -418,34 +403,7 @@ export function DemoPanel({ project }: { project: Project }) {
           ? sanitizeSectorInput(marketInput) || activeMarketMode.defaultInput || ""
           : "";
     setSubmittedScenario(input || activeMarketMode.label);
-    setIsLoading(true);
-    setValuationError("");
     setExecutedCommand(command);
-
-    try {
-      const response = await fetch("/api/demos/market-intelligence", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mode: marketMode, input })
-      });
-      const payload = (await response.json()) as ValuationApiResponse;
-
-      if (!payload.output) {
-        throw new Error(payload.error || "No valuation output returned.");
-      }
-
-      setValuationOutput(payload.output);
-      setValuationSource(payload.source || (payload.ok ? "real" : "fallback"));
-      setValuationError(payload.ok ? "" : payload.error || "Real Valuation-model run failed. Showing fallback output.");
-      setExecutedCommand(payload.command || command);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Unable to run Valuation-model.";
-      setValuationOutput("");
-      setValuationSource("simulated");
-      setValuationError(`${message} Showing simulated project-format output instead.`);
-    } finally {
-      setIsLoading(false);
-    }
   }
 
   return (
@@ -469,9 +427,6 @@ export function DemoPanel({ project }: { project: Project }) {
                   const next = selectedMarketMode(nextMode);
                   setMarketMode(nextMode);
                   setMarketInput(next.defaultInput || "");
-                  setValuationOutput("");
-                  setValuationError("");
-                  setValuationSource("simulated");
                   setExecutedCommand("");
                 }}
                 value={marketMode}
@@ -523,17 +478,14 @@ export function DemoPanel({ project }: { project: Project }) {
           )}
           <button
             className="lab-button-primary lab-focus-ring w-full rounded-md px-4 py-3 font-medium transition hover:-translate-y-0.5 hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
-            disabled={isLoading}
             onClick={generateOutput}
             type="button"
           >
-            {isLoading ? "Running analysis..." : isValuationDemo ? "Generate Output" : "Generate Sample Output"}
+            {isValuationDemo ? "Generate Output" : "Generate Sample Output"}
           </button>
         </div>
         <p className="lab-copy mt-5 text-sm text-bone/55">
-          {isValuationDemo
-            ? "Runs predefined Valuation-model CLI modes with sanitized inputs, timeout protection, and fallback output."
-            : "Simulated demo based on original project output format. Demo output is simulated for presentation purposes."}
+          Simulated demo based on original project output format. Demo output is simulated for presentation purposes.
           {isFinance ? " This is not financial advice." : ""}
         </p>
         {isValuationDemo && activeMarketMode.needsInput ? (
@@ -552,17 +504,10 @@ export function DemoPanel({ project }: { project: Project }) {
         <h2 className="lab-section-title mt-3 text-2xl text-bone">{demo.heading}</h2>
         {isValuationDemo ? (
           <>
-            <p className="mt-2 text-xs text-bone/45">
-              {valuationSource === "real"
-                ? "Live demo output from the project script."
-                : valuationSource === "fallback"
-                  ? "Fallback simulated output based on original project format."
-                  : "Simulated demo based on original project output format."}
-            </p>
+            <p className="mt-2 text-xs text-bone/45">Simulated demo based on original project output format.</p>
             {executedCommand ? <p className="mt-2 font-mono text-xs text-bone/38">{executedCommand}</p> : null}
-            {valuationError ? <p className="mt-3 rounded-md border border-ember/25 bg-ember/10 p-3 text-xs leading-5 text-ember/85">{valuationError}</p> : null}
             <pre className="lab-terminal-lines mt-5 max-h-[620px] min-w-0 overflow-auto whitespace-pre-wrap rounded-md border border-white/8 bg-black/34 p-4 font-mono text-sm leading-6 text-bone/78">
-              {isLoading ? `Running ${command} ...\nFetching live Yahoo Finance data with timeout protection.` : valuationOutput || fallbackPreview(demo)}
+              {fallbackPreview(demo)}
             </pre>
           </>
         ) : (
