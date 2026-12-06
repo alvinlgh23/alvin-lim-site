@@ -33,7 +33,8 @@ const NEW_IN_DECEMBER = [
   ["What the filings say", "AI reads each company's latest 10-K or 10-Q for what the headline numbers miss, checked against the filing."],
   ["A five-step thesis check", "A new last step: what would break or confirm the reading, and when the next test comes."],
   ["Markets and sector rotation", "Where the money went across the 11 sectors, and whether it really rotated out of chips."],
-  ["Track record", "The valuation reading is now scored forward against the S&P 500, with the first one-month check on 22 December."]
+  ["Track record", "The valuation reading is now scored forward against the S&P 500, with the first one-month check on 22 December."],
+  ["A quieter interface", "Monochrome and type-led, with colour kept for gains, losses and the places where price and business disagree."]
 ];
 
 export default function MarketIntelligenceSystemPage() {
@@ -149,15 +150,6 @@ export default function MarketIntelligenceSystemPage() {
               <p className="mt-3 text-[15px] leading-relaxed text-white/55">{body}</p>
             </div>
           ))}
-          <a
-            href={MIS_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="group flex flex-col justify-between bg-[#0B0B0C] p-7 transition hover:bg-[#111113] md:p-8"
-          >
-            <span className="text-xl font-medium tracking-tight">See it running</span>
-            <span className="mt-6 text-[15px] text-white/55 transition group-hover:text-white">chainstox.alvin-lim.com ↗</span>
-          </a>
         </div>
       </Reveal>
 

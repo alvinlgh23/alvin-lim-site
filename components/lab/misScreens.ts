@@ -3,7 +3,7 @@ export const MIS_SCREENS = [
   {
     name: "Today",
     image: "/photos/lab/mis-today.webp",
-    line: "What changed since your last look, and what is coming up.",
+    line: "This week's changes, what the filings say, and what is coming up.",
     points: [
       "Dated facts from the last 7 days, each with a “why this line?”",
       "AI notes on the latest filings, checked against the filing and never counted",
