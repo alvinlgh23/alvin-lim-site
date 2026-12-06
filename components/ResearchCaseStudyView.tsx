@@ -28,6 +28,7 @@ export function ResearchCaseStudyView({ study }: { study: ResearchCaseStudyRecor
         lede={study.shortDescription}
       >
         <LinkRow>
+          {study.liveUrl ? <TextLink href={study.liveUrl}>Open the full dashboard</TextLink> : null}
           <TextLink href={study.labRoute}>Open in the lab</TextLink>
           {study.githubUrl ? <TextLink href={study.githubUrl}>Source on GitHub</TextLink> : null}
         </LinkRow>

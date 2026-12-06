@@ -30,6 +30,8 @@ export type ResearchCaseStudyRecord = {
   };
   limitations: string[];
   githubUrl: string;
+  /** Full interactive dashboard, hosted on its own Cloudflare Pages project. */
+  liveUrl?: string;
   relatedResearch: Array<{
     title: string;
     category: string;
@@ -163,6 +165,7 @@ export const RESEARCH_CASE_STUDIES: Record<string, ResearchCaseStudyRecord> = {
       "Daily Yahoo Finance FX closing series can exhibit timestamp misalignment across Asian, European, and North American trading sessions."
     ],
     githubUrl: "https://github.com/alvinlgh23/SGD-NEER-shadow-model",
+    liveUrl: "https://neer.alvin-lim.com",
     relatedResearch: [
       {
         title: "Macroeconomics & Monetary Systems",
