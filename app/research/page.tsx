@@ -23,6 +23,7 @@ export default function ResearchCollectionPage() {
       <PageIntro
         image="/photos/research/neer-live.webp"
         imagePosition="50% 15%"
+        imageWhole
         eyebrow="Research"
         title="Curiosity leads. Evidence decides."
         lede="Research into technology, markets, and the systems connecting them."

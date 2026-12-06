@@ -22,6 +22,7 @@ export function ResearchCaseStudyView({ study }: { study: ResearchCaseStudyRecor
       <PageIntro
         image={study.slug === "sgd-neer" ? "/photos/research/neer-live.webp" : undefined}
         imagePosition="50% 15%"
+        imageWhole
         back={{ href: "/research", label: "Research" }}
         eyebrow={`${study.category} · ${study.status}`}
         title={study.title}

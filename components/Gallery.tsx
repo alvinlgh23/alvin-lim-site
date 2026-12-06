@@ -27,6 +27,7 @@ export function PageIntro({
   image,
   imagePosition = "50% 40%",
   imageTall = false,
+  imageWhole = false,
   children
 }: {
   eyebrow: string;
@@ -37,6 +38,8 @@ export function PageIntro({
   imagePosition?: string;
   /** For portrait photographs: give the hero picture more height. */
   imageTall?: boolean;
+  /** For screenshots: show the whole picture on small screens instead of cropping it to a strip. */
+  imageWhole?: boolean;
   children?: ReactNode;
 }) {
   return (
@@ -65,7 +68,9 @@ export function PageIntro({
                 src={image}
                 alt=""
                 aria-hidden="true"
-                className={`block w-full rounded-[12px] object-cover ${imageTall ? "h-[min(78vh,760px)]" : "h-[min(52vh,520px)]"}`}
+                className={`block w-full rounded-[12px] object-cover ${
+                  imageTall ? "h-[min(78vh,760px)]" : imageWhole ? "h-auto md:h-[min(52vh,520px)]" : "h-[min(52vh,520px)]"
+                }`}
                 style={{ objectPosition: imagePosition }}
               />
             </div>

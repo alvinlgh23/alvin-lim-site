@@ -97,7 +97,7 @@ export const RESEARCH_CASE_STUDIES: Record<string, ResearchCaseStudyRecord> = {
     figureNumber: "ARTIFACT 03 / CASE STUDY",
     title: "SGD-NEER Shadow Model",
     category: "MACRO / MONETARY SYSTEMS",
-    status: "Independent Proxy Model · Preview",
+    status: "Independent Proxy Model · Live",
     researchQuestion:
       "How can an independent researcher construct a transparent trade-weighted proxy to study Singapore's exchange-rate-centered monetary framework when official basket weights and policy band parameters are undisclosed?",
     shortDescription:
