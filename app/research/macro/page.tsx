@@ -92,7 +92,7 @@ export default function MacroeconomicsPage() {
       <Section label="Notes" title="How macro conditions connect to market structure.">
         <Entry meta="Liquidity" title="Rates, dollar direction & risk appetite">
           <p>
-            Long-end Treasury yields, DXY trend, and carry conditions form the first analytical layer in both the Market Valuation Engine and the On-Chain Market Intelligence pipeline.
+            Inflation against the Fed&apos;s goal, what futures price for the next meeting, and what that does to borrowing costs form the market story at the top of the Market Intelligence System.
           </p>
         </Entry>
         <Entry meta="Regional FX" title="Trade weights & Asian export cycles">

@@ -5,9 +5,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const LINKS = [
-  { label: "Systems", href: "#systems" },
-  { label: "Live data", href: "#live" },
   { label: "Market Intelligence System", href: "/lab/market-intelligence-system" },
+  { label: "SGD-NEER Shadow Model", href: "/lab/projects/sgd-neer-shadow-model" },
+  { label: "KOSPI Signal Monitor", href: "/lab/projects/kospi-signal-monitor" },
   { label: "Research", href: "/research" },
   { label: "Home", href: "/" },
   { label: "Contact", href: "/contact" }

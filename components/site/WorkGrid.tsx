@@ -29,7 +29,7 @@ function useMetrics() {
           exports: `Chips $${(chip.v / 10).toFixed(1)}B in ${monthLabel(e.months[last])} · ${chip.yoy > 0 ? "+" : ""}${chip.yoy.toFixed(0)}% y/y`,
           lab: "Live: the S$NEER band and Korea exports, recomputed in your browser",
           mis: "Live now at chainstox.alvin-lim.com — try it in the browser",
-          research: "FX · Korea · semiconductors · on-chain · valuation · macro"
+          research: "FX · Korea · semiconductors · valuation · macro"
         });
       })
       .catch(() => setM({}));

@@ -67,7 +67,7 @@ const CHRONOLOGY = [
     title: "Independent Market Research & Chainstox Lab",
     location: "Universiti Malaya · Kuala Lumpur",
     summary:
-      "Studying economics at Universiti Malaya, expected to graduate in 2028, while building independent analytical systems in Chainstox Lab (Market Valuation Engine, On-Chain Market Intelligence, SGD-NEER Shadow Model).",
+      "Studying economics at Universiti Malaya, expected to graduate in 2028, while building independent analytical systems in Chainstox Lab (the Market Intelligence System, the SGD-NEER Shadow Model and the KOSPI Signal Monitor).",
     links: [
       { label: "Research Collection", href: "/research" },
       { label: "Chainstox Lab", href: "/lab" }

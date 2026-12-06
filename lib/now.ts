@@ -15,13 +15,13 @@ export type NowItem = {
 };
 
 export const NOW = {
-  updated: "2026-11-29",
+  updated: "2026-12-06",
 
   running: [
     {
       title: "Market Intelligence System",
       status: "live",
-      note: "My flagship, now live at chainstox.alvin-lim.com: a daily regime read, and where each company's price and business disagree.",
+      note: "My flagship, live at chainstox.alvin-lim.com. The December version adds a dated feed of what changed, AI notes checked against each filing, and a forward-only track record.",
       href: "/lab/market-intelligence-system"
     },
     {
@@ -56,9 +56,9 @@ export const NOW = {
       href: "/research/semiconductors"
     },
     {
-      title: "Sharper Lab engines",
-      note: "Refining the Market Valuation Engine and the on-chain pipeline to test market expectations and liquidity conditions.",
-      href: "/lab"
+      title: "The first track-record check",
+      note: "The Market Intelligence System's valuation readings get their first one-month score against the S&P 500 on 22 December.",
+      href: "/lab/market-intelligence-system"
     }
   ] satisfies NowItem[],
 

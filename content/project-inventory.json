@@ -2,216 +2,103 @@
   {
     "name": "Market Intelligence System",
     "slug": "market-intelligence-system",
-    "category": "Featured",
     "status": "Live",
-    "type": "Flagship Chainstox product",
-    "description": "A research terminal for the market and a watchlist: a daily regime read, where each company's price and business disagree, a strict filter for what deserves a look, and patterns shown with their track record. Live at chainstox.alvin-lim.com.",
-    "techStack": [
-      "CHAINSTOX",
-      "Macro Regime",
-      "Sector Momentum",
-      "Company Research",
-      "Overheat Monitor",
-      "5-Language UI"
-    ],
-    "hasOwnUI": true,
+    "liveLabel": "Live at chainstox.alvin-lim.com",
+    "kicker": "Equities · US",
+    "tagline": "Is the price telling the truth?",
+    "description": "A research terminal for a watchlist of US companies: each day it checks what the price assumes against what the business is delivering, and shows where the two disagree, with the date, the source and a track record attached.",
+    "cadence": "Company data refreshed every trading day",
+    "techStack": ["Python", "SEC filings", "Analyst estimates", "Sector ETFs", "Next.js"],
     "liveUrl": "https://chainstox.alvin-lim.com",
-    "demoType": "external-app",
-    "githubUrl": "https://github.com/alvinlgh23/Market-Valuation-Engine",
-    "featured": true,
-    "howItWorks": "The standalone workstation organizes market inquiry into a structured multi-layer workflow: Macro Regime Analysis, Sector Momentum & Deep Dive, Company Research, Overheat Monitor, Risk & Rotation diagnostics, and Full Market Report generation across five interface languages.",
-    "whyItMatters": "It provides a dedicated, noise-controlled market intelligence workstation that separates signal observation, narrative context, and risk diagnostics rather than issuing automated trading triggers.",
-    "whatILearned": "Turning an internal research script into a public workstation requires strict separation between presentation layers, analytical engines, and epistemic boundaries.",
-    "limitations": "Positioned strictly as a financial research and market intelligence workstation, not an automated trading system or guaranteed investment recommendation engine."
-  },
-  {
-    "name": "On-Chain Market Intelligence Pipeline",
-    "slug": "on-chain-market-intelligence",
-    "category": "Featured",
-    "status": "Preview",
-    "type": "Research Engine",
-    "description": "A crypto market regime engine combining macro liquidity, capital flow, on-chain behavior, narrative rotation, and explainable rule logic.",
-    "techStack": [
-      "Python",
-      "Pandas",
-      "NumPy",
-      "Dune SQL",
-      "yfinance",
-      "Static HTML"
+    "githubUrl": "",
+    "caseStudy": "",
+    "facts": [
+      ["6", "readings per company, never combined into one score"],
+      ["5", "steps in each company's thesis check"],
+      ["0", "results backfilled: the track record only counts forward"]
     ],
-    "hasOwnUI": true,
-    "liveUrl": "",
-    "demoType": "external-app",
-    "githubUrl": "https://github.com/alvinlgh23/Onchain-market-structure-engine",
-    "featured": true,
-    "howItWorks": "The pipeline ingests market and on-chain indicators, assigns transparent votes to each layer, then produces a regime report with confidence, drivers, probabilities, and source coverage.",
-    "whyItMatters": "Markets are easier to reason about when signals are grouped into regimes instead of treated as isolated price movements.",
-    "whatILearned": "Explainability matters as much as signal design; weak data sources need to be visible, not hidden behind confident language.",
-    "limitations": "Some live inputs depend on API keys or proxy data. Scenario probabilities are heuristic and not calibrated forecasts."
-  },
-  {
-    "name": "Market Valuation Engine",
-    "slug": "market-valuation-engine",
-    "category": "Featured",
-    "status": "Preview",
-    "type": "Research Engine",
-    "description": "A Yahoo Finance market commentary system for reading liquidity, sector rotation, quality rerating, valuation stretch, and chase risk.",
-    "techStack": [
-      "Python",
-      "yfinance",
-      "Pandas",
-      "CLI"
-    ],
-    "hasOwnUI": false,
-    "liveUrl": "",
-    "demoType": "embedded-console",
-    "githubUrl": "https://github.com/alvinlgh23/Market-Valuation-Engine",
-    "featured": true,
-    "howItWorks": "The model evaluates macro regime, sector relative strength, company quality proxies, valuation stretch, and crowding signals before forming a narrative market-structure read.",
-    "whyItMatters": "It turns market noise into a layered explanation of where capital is moving and where risk may be building.",
-    "whatILearned": "A useful research tool should separate signal, narrative, and action instead of pretending every insight is a trade.",
-    "limitations": "Some macro inputs need external data feeds. Outputs are research commentary, not buy or sell recommendations."
-  },
-  {
-    "name": "KOSPI Signal Monitor",
-    "slug": "kospi-signal-monitor",
-    "category": "Featured",
-    "status": "Preview",
-    "type": "UI Demo",
-    "description": "An econometric research interface testing relationships between the KOSPI Composite and proxies such as semiconductors, FX, consumer stocks, K-pop agencies, and exports.",
-    "techStack": [
-      "Python",
-      "FastAPI",
-      "HTML",
-      "yfinance",
-      "statsmodels",
-      "GARCH",
-      "Wavelet Diagnostics"
-    ],
-    "hasOwnUI": true,
-    "liveUrl": "",
-    "demoType": "external-app",
-    "githubUrl": "https://github.com/alvinlgh23/KOSPI_Signal_Monitor",
-    "featured": true,
-    "howItWorks": "The backend pulls market proxies, runs descriptive econometric tests, scores candidate signals, and serves a browser-based analytical interface.",
-    "whyItMatters": "Korean markets are connected to semiconductors, currency, exports, and culture; this tool tests those relationships in one place.",
-    "whatILearned": "Statistical significance needs humility, especially when many signals are screened at once.",
-    "limitations": "Results are descriptive, not causal proof. Optional foreign-flow and customs data require local credentials."
-  },
-  {
-    "name": "Hybrid Financial + Personal Intelligence OS",
-    "slug": "personal-intelligence-os",
-    "category": "Active",
-    "status": "Coming Soon",
-    "type": "Automation System",
-    "description": "A Telegram-based intelligence assistant for regional news, market signals, watchlists, valuation commands, research briefs, and local Codex/Chrome automation.",
-    "techStack": [
-      "Node.js",
-      "ES Modules",
-      "Telegram Bot API",
-      "Gmail API",
-      "Gemini",
-      "Local Tool Server"
-    ],
-    "hasOwnUI": false,
-    "liveUrl": "",
-    "demoType": "coming-soon",
-    "githubUrl": "https://github.com/alvinlgh23/hybird-personal-intelligence",
-    "featured": false,
-    "howItWorks": "Commands route through lightweight services that summarize inboxes, markets, regional news, watchlists, and local workspace tools.",
-    "whyItMatters": "It explores how daily intelligence can be delivered through a familiar command surface rather than a separate application layer.",
-    "whatILearned": "Cloud-safe and local-only capabilities need explicit boundaries when personal data and automation are involved.",
-    "limitations": "Many features require private API keys and local runtime configuration, so the lab demo uses simulated command output."
+    "steps": [],
+    "findings": [],
+    "whyItMatters": "",
+    "whatILearned": "",
+    "limitations": ""
   },
   {
     "name": "SGD-NEER Shadow Model",
     "slug": "sgd-neer-shadow-model",
-    "category": "Experimental",
-    "status": "Preview",
-    "type": "Research Engine",
-    "description": "A transparent shadow proxy for studying Singapore dollar exchange-rate policy through a trade-weighted geometric SGD index.",
-    "techStack": [
-      "Python",
-      "yfinance",
-      "Matplotlib",
-      "FX Data"
-    ],
-    "hasOwnUI": true,
+    "status": "Live",
+    "liveLabel": "Live chart on this site",
+    "kicker": "FX · Singapore",
+    "tagline": "Singapore's hidden policy basket, rebuilt from public FX.",
+    "description": "MAS manages the Singapore dollar against a trade-weighted basket inside a policy band, and publishes neither. This model infers the basket from 12 currencies, rebuilds the band from every Monetary Policy Statement, and shows where the dollar sits in it today.",
+    "cadence": "Data refreshed every weekday at 07:00 SGT",
+    "techStack": ["Python", "pandas", "NumPy", "SciPy", "yfinance", "GitHub Actions"],
     "liveUrl": "",
-    "demoType": "external-app",
     "githubUrl": "https://github.com/alvinlgh23/SGD-NEER-shadow-model",
-    "featured": false,
-    "howItWorks": "The script builds a weighted basket of observable SGD crosses, estimates a policy center and band, then saves an analytical view of the proxy path.",
-    "whyItMatters": "Singapore's exchange-rate framework is policy-rich but opaque, making a transparent proxy useful for learning.",
-    "whatILearned": "Good modeling sometimes means clearly stating what cannot be known.",
-    "limitations": "MAS does not disclose the official basket, weights, center, slope, or band width."
+    "caseStudy": "/research/sgd-neer",
+    "facts": [
+      ["12", "currencies in the inferred basket"],
+      ["0.93", "R² of the basket against weekly SGD moves"],
+      ["85% → 36%", "days outside a ±2% band: hand-set weights vs inferred"]
+    ],
+    "steps": [
+      [
+        "Reverse-engineer the basket",
+        "A Frankel-Wei regression of weekly SGD returns on basket-currency returns, all measured against an outside currency (CHF). The coefficients are the basket weights: a full-sample estimate with standard errors, and a rolling 104-week estimate kept non-negative and summing to one."
+      ],
+      [
+        "Build the shadow index",
+        "A chain-linked geometric index of SGD crosses using the rolling weights with a one-day lag, so no day uses information it could not have had."
+      ],
+      [
+        "Rebuild the policy band",
+        "The band follows the dated MAS policy calendar: the slope changes on slope dates and the band re-centres on re-centre dates. After the last re-centre (July 2022) nothing is fitted, so time spent outside the band is a real test of the slope assumptions."
+      ]
+    ],
+    "findings": [
+      "USD and EUR carry the largest inferred weights, about 21% and 13–14%.",
+      "CNY sits far below the 20% often assumed: about 8% over the full sample and about 4% in the latest window, partly because it moves so closely with USD.",
+      "Most of the remaining time outside the band falls in late 2022 to 2024, when the index sits about 0.5–1% above the estimated upper edge."
+    ],
+    "whyItMatters": "Singapore runs monetary policy through the exchange rate instead of an interest rate, and keeps the basket and band undisclosed. A transparent proxy makes that framework something you can actually look at and test.",
+    "whatILearned": "Good modelling sometimes means stating clearly what cannot be known, and building the test so the model can be visibly wrong.",
+    "limitations": "MAS does not disclose the basket, weights, centre, slope or band width, so everything here is an estimate. Slopes are analyst-style assumptions whose direction comes from MAS statements, and quotes for restricted currencies (CNY, KRW, TWD, INR, IDR) can be stale or noisy."
   },
   {
-    "name": "Crypto Treasury Company Valuation Model",
-    "slug": "crypto-treasury-valuation",
-    "category": "Experimental",
-    "status": "Coming Soon",
-    "type": "Research Engine",
-    "description": "A decision-support tool for evaluating crypto treasury companies through NAV, yield, premium or discount, and mispricing signals.",
-    "techStack": [
-      "Python",
-      "JSON",
-      "CLI"
-    ],
-    "hasOwnUI": false,
+    "name": "KOSPI Signal Monitor",
+    "slug": "kospi-signal-monitor",
+    "status": "Live",
+    "liveLabel": "Export tracker live on this site",
+    "kicker": "Equities · Korea",
+    "tagline": "Korea's market, read through chips, the won and exports.",
+    "description": "An econometric dashboard that tests which forces actually move the KOSPI (chipmakers, the won, consumer names, K-pop agencies, foreign buying) and tracks what Korea ships, month by month, from the trade ministry's own releases.",
+    "cadence": "Export data updated each month from MOTIR releases",
+    "techStack": ["Python", "FastAPI", "yfinance", "statsmodels", "GARCH", "Wavelets"],
     "liveUrl": "",
-    "demoType": "coming-soon",
-    "githubUrl": "https://github.com/alvinlgh23/Crypto_Treasury_Company_Valuation_Model",
-    "featured": false,
-    "howItWorks": "The model compares market price with crypto asset value and yield assumptions to classify whether a treasury company offers an edge.",
-    "whyItMatters": "Crypto exposure through equities can look simple while hiding premiums, discounts, and company-specific risk.",
-    "whatILearned": "Valuation discipline matters most when the asset narrative is loud.",
-    "limitations": "It excludes sentiment, macro conditions, and many company-specific risks."
-  },
-  {
-    "name": "Phone Cycle Timing Engine",
-    "slug": "phone-cycle-timing-engine",
-    "category": "Experimental",
-    "status": "Preview",
-    "type": "Decision System",
-    "description": "A depreciation scenario tool that estimates when to buy, hold, or sell a phone based on price decay, timing, and release-cycle shocks.",
-    "techStack": [
-      "Python",
-      "Streamlit",
-      "Scenario Modeling"
+    "githubUrl": "https://github.com/alvinlgh23/KOSPI_Signal_Monitor",
+    "caseStudy": "",
+    "facts": [
+      ["20", "export product groups tracked every month"],
+      ["5", "factors tested against the KOSPI"],
+      ["4", "timeframes per sweep: 3 months to 2 years"]
     ],
-    "hasOwnUI": true,
-    "liveUrl": "",
-    "demoType": "external-app",
-    "githubUrl": "https://github.com/alvinlgh23/Phone-cycle",
-    "featured": false,
-    "howItWorks": "Users adjust assumptions about current price, depreciation, and release timing; the app projects buy, hold, and sell windows.",
-    "whyItMatters": "Small consumer decisions also have timing, depreciation, and opportunity-cost dynamics.",
-    "whatILearned": "A simple model can be useful when the assumptions are visible and user-controlled.",
-    "limitations": "Prices are estimated from assumptions rather than live resale data."
-  },
-  {
-    "name": "Demand Discovery Engine",
-    "slug": "demand-discovery-engine",
-    "category": "Experimental",
-    "status": "Coming Soon",
-    "type": "UI Demo",
-    "description": "A 72-hour business validation interface for exploring market demand, evidence, and opportunity signals.",
-    "techStack": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "TailwindCSS",
-      "Gemini API"
+    "steps": [
+      [
+        "Sweep the factors",
+        "Each factor is tested against the KOSPI Composite: chips (SK Hynix and Samsung Electronics), the won (USD/KRW), consumer names (Amorepacific, Hyundai, Kia and others), listed K-pop agencies (HYBE, SM, JYP, YG and others), and net foreign buying where the data is available."
+      ],
+      [
+        "Test, then rank",
+        "Granger causality tests with Bonferroni-adjusted p-values, OLS correlation and regression, a GARCH(1,1) volatility read and wavelet signal-to-noise diagnostics. The results are ranked on a 0–10 scale, with a regime label and a plain-language note."
+      ],
+      [
+        "Track the exports",
+        "MOTIR's monthly releases across 20 product groups: each one's share of the total, its change from a year earlier, its contribution to headline growth, and how concentrated the export base is."
+      ]
     ],
-    "hasOwnUI": true,
-    "liveUrl": "",
-    "demoType": "coming-soon",
-    "githubUrl": "",
-    "featured": false,
-    "howItWorks": "The app uses a Next.js interface and AI-backed agent modules to organize validation evidence and business hypotheses.",
-    "whyItMatters": "Fast validation helps separate real demand from interesting but unsupported ideas.",
-    "whatILearned": "Business research tools need structure as much as generative output.",
-    "limitations": "No GitHub remote was found from the workspace. AI features depend on API configuration."
+    "findings": [],
+    "whyItMatters": "Korea's market is tied to semiconductors, the currency, exports and even culture. This puts those relationships side by side and asks which of them hold up statistically.",
+    "whatILearned": "Statistical significance needs humility, especially when many signals are screened at once: that is why the p-values are adjusted, and why a high rank is a lead to check, not an answer.",
+    "limitations": "Results are descriptive, not proof of causality. Many factors are screened at once, so anything that ranks well still needs out-of-sample testing. The wavelet step uses the full sample and is not a real-time filter, and foreign-flow data needs local KRX access."
   }
 ]

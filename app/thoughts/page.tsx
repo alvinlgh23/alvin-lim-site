@@ -22,8 +22,8 @@ const ESSAY_NOTES = [
     category: "RESEARCH SYSTEMS",
     excerpt:
       "Markets are easier to reason about when signals are grouped into liquidity, flow, and positioning regimes instead of treated as isolated triggers. A useful research tool separates signal, narrative, and action.",
-    relatedHref: "/research/market-valuation",
-    relatedLabel: "Market Valuation Engine"
+    relatedHref: "/lab/market-intelligence-system",
+    relatedLabel: "Market Intelligence System"
   },
   {
     code: "NOTE 003 // MODELING HUMILITY",

@@ -11,10 +11,10 @@ import { MIS_SCREENS } from "@/components/lab/misScreens";
 export const metadata: Metadata = {
   title: "Market Intelligence System — Chainstox Lab",
   description:
-    "A research terminal for the market and a watchlist: what changed today, where price and business disagree, and what the data actually supports. Live at chainstox.alvin-lim.com.",
+    "A research terminal for a watchlist of US companies: what changed, where the price and the business disagree, and which readings have earned trust. Live at chainstox.alvin-lim.com.",
   openGraph: {
     title: "Chainstox — Market Intelligence System",
-    description: "A research terminal for the market and a watchlist. Live at chainstox.alvin-lim.com.",
+    description: "Is the price telling the truth? A research terminal for a watchlist of US companies. Live at chainstox.alvin-lim.com.",
     url: "https://alvin-lim.com/lab/market-intelligence-system",
     type: "website"
   }
@@ -22,9 +22,18 @@ export const metadata: Metadata = {
 
 
 const PRINCIPLES = [
-  ["Every reading carries its date.", "Each module shows when its data was observed and when it was cached — generation time is never passed off as an observation date."],
-  ["Patterns come with a track record.", "A rule is only shown alongside how it has actually done, with the test period stated. A pattern from the past, not a promise."],
-  ["Research, not signals.", "It organises evidence and disagreement. It does not place trades or tell anyone what to buy."]
+  ["Every reading carries its date.", "Each line says when its data was observed, and whether a change came from the company or from a change in the rules."],
+  ["Tested before trusted.", "Tests are fixed before the result is seen, scored forward only, and the failures stay on the page."],
+  ["AI reads, rules decide.", "AI notes point at what the filings say, but they are checked against the filing and never count toward a reading."],
+  ["Research, not signals.", "It describes the data and where it disagrees. It does not place trades or tell anyone what to buy."]
+];
+
+const NEW_IN_DECEMBER = [
+  ["Since your last look", "Today opens on a dated feed of what changed in the last seven days, each line with a “why this line?”."],
+  ["What the filings say", "AI reads each company's latest 10-K or 10-Q for what the headline numbers miss, checked against the filing."],
+  ["A five-step thesis check", "A new last step: what would break or confirm the reading, and when the next test comes."],
+  ["Markets and sector rotation", "Where the money went across the 11 sectors, and whether it really rotated out of chips."],
+  ["Track record", "The valuation reading is now scored forward against the S&P 500, with the first one-month check on 22 December."]
 ];
 
 export default function MarketIntelligenceSystemPage() {
@@ -58,7 +67,7 @@ export default function MarketIntelligenceSystemPage() {
             Market Intelligence System
           </h1>
           <p className="rise-in mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/60 md:text-xl" style={{ animationDelay: "0.2s" }}>
-            A research terminal for the market and a watchlist: what changed today, where the price and the business disagree, and what the data actually supports.
+            Is the price telling the truth? A research terminal for a watchlist of US companies: what changed, where the price and the business disagree, and which readings have earned trust.
           </p>
           <div className="rise-in mt-10 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "0.3s" }}>
             <a
@@ -90,6 +99,7 @@ export default function MarketIntelligenceSystemPage() {
         </h2>
         <p className="mt-6 max-w-2xl text-lg text-white/55">
           MIS reads the market every day, then asks one question of every company on the watchlist: does the price agree with the business?
+          Every answer comes with its date, its source and a test of whether that kind of answer has worked before.
         </p>
         <div className="mt-14">
           <MisHow />
@@ -99,7 +109,7 @@ export default function MarketIntelligenceSystemPage() {
       <Reveal id="inside" shortcut="Inside" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-32 md:px-8">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">Inside</p>
         <h2 className="mt-4 max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-6xl">
-          Four screens, one question: is the price telling the truth?
+          Six screens, one question: is the price telling the truth?
         </h2>
         <div className="mt-14 grid gap-4 md:grid-cols-2">
           {MIS_SCREENS.map((sc, k) => (
@@ -129,6 +139,28 @@ export default function MarketIntelligenceSystemPage() {
         </div>
       </Reveal>
 
+      <Reveal id="new" shortcut="What's new" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-32 md:px-8">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">New in December 2026</p>
+        <h2 className="mt-4 max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-6xl">What changed in the latest version.</h2>
+        <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] border border-white/[0.08] bg-white/[0.08] md:grid-cols-2 lg:grid-cols-3">
+          {NEW_IN_DECEMBER.map(([title, body]) => (
+            <div key={title} className="bg-[#0B0B0C] p-7 md:p-8">
+              <h3 className="text-xl font-medium tracking-tight">{title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-white/55">{body}</p>
+            </div>
+          ))}
+          <a
+            href={MIS_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="group flex flex-col justify-between bg-[#0B0B0C] p-7 transition hover:bg-[#111113] md:p-8"
+          >
+            <span className="text-xl font-medium tracking-tight">See it running</span>
+            <span className="mt-6 text-[15px] text-white/55 transition group-hover:text-white">chainstox.alvin-lim.com ↗</span>
+          </a>
+        </div>
+      </Reveal>
+
       <Reveal id="origin" shortcut="Where it started" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-32 md:px-8">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">Where it started</p>
         <h2 className="mt-4 max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-6xl">It began as a three-tab spreadsheet.</h2>
@@ -143,7 +175,7 @@ export default function MarketIntelligenceSystemPage() {
       </Reveal>
 
       <Reveal shortcut="Principles" className="mx-auto max-w-[1400px] px-5 pt-32 md:px-8">
-        <div className="grid gap-10 md:grid-cols-3">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {PRINCIPLES.map(([a, b]) => (
             <div key={a}>
               <p className="text-2xl font-medium leading-tight tracking-[-0.02em] md:text-3xl">{a}</p>

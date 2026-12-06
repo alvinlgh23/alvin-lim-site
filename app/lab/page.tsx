@@ -9,28 +9,13 @@ import { MisHow } from "@/components/lab/MisHow";
 import { MIS_SCREENS } from "@/components/lab/misScreens";
 import { NeerBandChart } from "@/components/lab/NeerBandChart";
 import { Reveal } from "@/components/lab/Reveal";
-import { TiltCard } from "@/components/lab/TiltCard";
-import { projects, type Project } from "@/lib/projects";
+import { getProject, projectHref, type Project } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Chainstox Lab — Research systems for reading markets",
   description:
-    "Chainstox Lab builds research systems for macro, FX, equities and on-chain markets — in Python, on real data."
+    "Chainstox Lab builds research systems for reading markets: the Market Intelligence System, the SGD-NEER Shadow Model and the KOSPI Signal Monitor, all running on real data."
 };
-
-const featuredSlugs = ["sgd-neer-shadow-model", "kospi-signal-monitor", "on-chain-market-intelligence", "market-valuation-engine"];
-
-const thesisBySlug: Record<string, string> = {
-  "on-chain-market-intelligence":
-    "Regime research across on-chain behaviour, liquidity conditions, capital flow and narrative rotation.",
-  "market-valuation-engine": "Macro, sector, valuation and positioning signals organised into one market-structure read.",
-  "sgd-neer-shadow-model": "A transparent basket proxy for Singapore's exchange-rate policy band — rebuilt from public FX.",
-  "kospi-signal-monitor": "Korea equity signals across semiconductors, FX, exports and volatility."
-};
-
-function projectHref(p: Project) {
-  return p.slug === "market-intelligence-system" ? "/lab/market-intelligence-system" : `/lab/projects/${p.slug}`;
-}
 
 function Pill({ children }: { children: React.ReactNode }) {
   return (
@@ -38,13 +23,90 @@ function Pill({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function LabPage() {
-  const featured = featuredSlugs
-    .map((slug) => projects.find((p) => p.slug === slug))
-    .filter((p): p is Project => Boolean(p));
-  const others = projects.filter(
-    (p) => p.category !== "Archive" && !featuredSlugs.includes(p.slug) && p.slug !== "market-intelligence-system"
+function Facts({ facts }: { facts: Project["facts"] }) {
+  return (
+    <dl className="grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-3">
+      {facts.map(([value, label]) => (
+        <div key={label} className="bg-[#0B0B0C] p-5 md:p-6">
+          <dt className="text-2xl font-medium tracking-tight md:text-3xl">{value}</dt>
+          <dd className="mt-1.5 text-[14px] leading-snug text-white/50">{label}</dd>
+        </div>
+      ))}
+    </dl>
   );
+}
+
+/* One live research model: what it is, the model running, the numbers that matter, and how it works. */
+function LiveSystem({ project, chart }: { project: Project; chart: React.ReactNode }) {
+  return (
+    <article id={project.slug} className="scroll-mt-24 rounded-[28px] border border-white/[0.08] bg-[#0B0B0C] p-6 md:p-10">
+      <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <div>
+          <div className="flex flex-wrap gap-2">
+            <Pill>{project.kicker}</Pill>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7EE2A8]/25 bg-[#7EE2A8]/10 px-3 py-1 text-xs text-[#7EE2A8]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#7EE2A8]" />
+              {project.liveLabel}
+            </span>
+          </div>
+          <h3 className="mt-5 text-3xl font-medium tracking-[-0.03em] md:text-[2.6rem] md:leading-[1.05]">{project.name}</h3>
+          <p className="mt-3 text-xl text-white/80 md:text-2xl">{project.tagline}</p>
+        </div>
+        <p className="text-[16px] leading-relaxed text-white/55">{project.description}</p>
+      </div>
+
+      <div className="mt-10">{chart}</div>
+
+      <div className="mt-10">
+        <Facts facts={project.facts} />
+      </div>
+
+      <ol className="mt-10 grid gap-6 md:grid-cols-3">
+        {project.steps.map(([title, body], k) => (
+          <li key={title} className="border-t border-white/[0.1] pt-5">
+            <p className="font-mono text-xs text-white/35">0{k + 1}</p>
+            <h4 className="mt-2 text-lg font-medium">{title}</h4>
+            <p className="mt-2 line-clamp-4 text-[14.5px] leading-relaxed text-white/50">{body}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-10 flex flex-wrap items-center gap-3">
+        <Link
+          href={projectHref(project)}
+          className="inline-flex items-center rounded-full bg-white px-6 py-3 text-[15px] font-medium text-black transition hover:bg-white/90"
+        >
+          How it works →
+        </Link>
+        {project.caseStudy ? (
+          <Link
+            href={project.caseStudy}
+            className="inline-flex items-center rounded-full bg-white/[0.08] px-6 py-3 text-[15px] font-medium text-white transition hover:bg-white/[0.14]"
+          >
+            Read the case study
+          </Link>
+        ) : null}
+        {project.githubUrl ? (
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center rounded-full bg-white/[0.08] px-6 py-3 text-[15px] font-medium text-white transition hover:bg-white/[0.14]"
+          >
+            Source on GitHub ↗
+          </a>
+        ) : null}
+        <p className="ml-auto text-[13px] text-white/40">{project.cadence}</p>
+      </div>
+    </article>
+  );
+}
+
+export default function LabPage() {
+  const mis = getProject("market-intelligence-system")!;
+  const neer = getProject("sgd-neer-shadow-model")!;
+  const kospi = getProject("kospi-signal-monitor")!;
+  const labScreens = MIS_SCREENS.filter((sc) => ["Watchlist", "Company workspace", "Track record"].includes(sc.name));
 
   return (
     <main className="min-h-screen bg-black font-sans text-white antialiased selection:bg-white selection:text-black">
@@ -75,7 +137,9 @@ export default function LabPage() {
             <div>
               <p className="text-lg leading-relaxed text-white/60">
                 MIS reads the market every day, then asks one question of every company on the watchlist: does the price agree with
-                the business? Where they disagree, it shows why — with the date, the source and a track record attached.
+                the business? Where they disagree, it shows why, with the date, the source and a track record attached. The
+                latest version adds a dated feed of what changed, AI notes checked against each filing, and a forward-only track
+                record.
               </p>
               <Link href="/lab/market-intelligence-system#origin" className="mt-3 inline-flex text-[14px] text-white/45 transition hover:text-white">
                 It began as a three-tab spreadsheet — see where it started →
@@ -103,8 +167,12 @@ export default function LabPage() {
             <MisDemo height="min(72vh, 760px)" />
           </div>
 
+          <div className="relative mt-4">
+            <Facts facts={mis.facts} />
+          </div>
+
           <div className="relative mt-4 grid gap-4 md:grid-cols-3">
-            {MIS_SCREENS.slice(1).map((sc) => (
+            {labScreens.map((sc) => (
               <Link
                 key={sc.name}
                 href="/lab/market-intelligence-system#inside"
@@ -140,108 +208,21 @@ export default function LabPage() {
         <DemoCards />
       </Reveal>
 
-      {/* Live data */}
-      <Reveal id="live" shortcut="Live data" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-32 md:px-8">
+      {/* The two research models, each running live on this page */}
+      <Reveal id="live" shortcut="Live models" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-32 md:px-8">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">Live from the lab</p>
         <h2 className="mt-4 max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-6xl">
           Not screenshots. The models, running.
         </h2>
         <p className="mt-6 max-w-2xl text-lg text-white/55">
           Hover or tap any point. Change the assumptions. Every number below is computed in your browser from the same
-          data the Python models use.
+          data the Python models use, refreshed on their own schedule.
         </p>
 
         <div className="mt-14 grid gap-4">
-          <div className="rounded-[28px] border border-white/[0.08] bg-[#0B0B0C] p-6 md:p-10">
-            <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <div className="flex flex-wrap gap-2">
-                  <Pill>FX · Singapore</Pill>
-                  <Pill>Python · OLS · piecewise band</Pill>
-                </div>
-                <h3 className="mt-4 text-2xl font-medium tracking-tight md:text-3xl">Shadow S$NEER policy band</h3>
-                <p className="mt-2 max-w-2xl text-white/55">
-                  MAS manages the Singapore dollar against a secret basket inside an unpublished band. This model infers
-                  the basket from 12 currencies and rebuilds the band from every policy statement.
-                </p>
-              </div>
-              <Link
-                href="/lab/projects/sgd-neer-shadow-model"
-                className="rounded-full bg-white/[0.08] px-5 py-2.5 text-sm text-white transition hover:bg-white/[0.14]"
-              >
-                How it works ›
-              </Link>
-            </div>
-            <NeerBandChart />
-          </div>
-
-          <div className="rounded-[28px] border border-white/[0.08] bg-[#0B0B0C] p-6 md:p-10">
-            <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <div className="flex flex-wrap gap-2">
-                  <Pill>Equities · Korea</Pill>
-                  <Pill>MOTIR export releases</Pill>
-                </div>
-                <h3 className="mt-4 text-2xl font-medium tracking-tight md:text-3xl">Korea export tracker</h3>
-                <p className="mt-2 max-w-2xl text-white/55">
-                  The export side of the KOSPI Signal Monitor: 20 product groups, every month, straight from the trade
-                  ministry&apos;s releases. Pick a product to see how much of the country it carries.
-                </p>
-              </div>
-              <Link
-                href="/lab/projects/kospi-signal-monitor"
-                className="rounded-full bg-white/[0.08] px-5 py-2.5 text-sm text-white transition hover:bg-white/[0.14]"
-              >
-                How it works ›
-              </Link>
-            </div>
-            <ExportsChart />
-          </div>
+          <LiveSystem project={neer} chart={<NeerBandChart />} />
+          <LiveSystem project={kospi} chart={<ExportsChart />} />
         </div>
-      </Reveal>
-
-      {/* Systems */}
-      <Reveal id="systems" shortcut="Systems" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-36 md:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">Systems</p>
-        <h2 className="mt-4 max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-6xl">
-          Independent systems, one research stack.
-        </h2>
-        <div className="mt-14 grid gap-4 md:grid-cols-2">
-          {featured.map((p, k) => (
-            <TiltCard key={p.slug} className="min-h-[320px]">
-              <Link href={projectHref(p)} className="flex h-full flex-col justify-between p-7 md:p-9">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex flex-wrap gap-2">
-                    <Pill>{p.type}</Pill>
-                    <Pill>{p.status}</Pill>
-                  </div>
-                  <span className="font-mono text-xs text-white/30">0{k + 1}</span>
-                </div>
-                <div className="mt-16">
-                  <h3 className="text-2xl font-medium tracking-tight md:text-[2rem]">{p.name}</h3>
-                  <p className="mt-3 max-w-xl text-white/55">{thesisBySlug[p.slug] ?? p.description}</p>
-                  <p className="mt-6 inline-flex items-center gap-2 text-sm text-white/80">
-                    Open <span aria-hidden="true">→</span>
-                  </p>
-                </div>
-              </Link>
-            </TiltCard>
-          ))}
-        </div>
-
-        {others.length ? (
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
-            {others.map((p) => (
-              <TiltCard key={p.slug} max={4}>
-                <Link href={projectHref(p)} className="flex h-full flex-col p-6">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/35">{p.category}</p>
-                  <h3 className="mt-3 text-lg font-medium">{p.name}</h3>
-                  <p className="mt-2 line-clamp-3 text-sm text-white/50">{p.description}</p>
-                </Link>
-              </TiltCard>
-            ))}
-          </div>
-        ) : null}
       </Reveal>
 
       {/* Principles */}

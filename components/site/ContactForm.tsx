@@ -6,7 +6,7 @@ const TOPICS = ["Research", "Collaboration", "Other"] as const;
 type Topic = (typeof TOPICS)[number];
 
 const PLACEHOLDER: Record<Topic, string> = {
-  Research: "Which model or question caught your eye — SGD-NEER, Korea, on-chain, valuation?",
+  Research: "Which model or question caught your eye — MIS, SGD-NEER, Korea, valuation?",
   Collaboration: "What are you building, and where could I help?",
   Other: "Anything at all — internships, a question, or just hello."
 };

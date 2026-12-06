@@ -83,215 +83,11 @@ export const VERIFIED_DESTINATIONS = {
   email: "alvinlim976@gmail.com",
   linkedinProfile: "https://www.linkedin.com/in/lim-gi-hong-5917a6305",
   chainstoxLab: "/lab",
-  marketValuationRepo: "https://github.com/alvinlgh23/Market-Valuation-Engine",
-  onChainRepo: "https://github.com/alvinlgh23/Onchain-market-structure-engine",
   sgdNeerRepo: "https://github.com/alvinlgh23/SGD-NEER-shadow-model",
-  kospiRepo: "https://github.com/alvinlgh23/KOSPI_Signal_Monitor",
-  phoneCycleRepo: "https://github.com/alvinlgh23/Phone-cycle",
-  cryptoTreasuryRepo: "https://github.com/alvinlgh23/Crypto_Treasury_Company_Valuation_Model",
-  personalIntelligenceRepo: "https://github.com/alvinlgh23/hybird-personal-intelligence"
+  kospiRepo: "https://github.com/alvinlgh23/KOSPI_Signal_Monitor"
 };
 
 export const RESEARCH_CASE_STUDIES: Record<string, ResearchCaseStudyRecord> = {
-  "market-valuation": {
-    slug: "market-valuation",
-    route: "/research/market-valuation",
-    labRoute: "/lab/projects/market-valuation-engine",
-    figureNumber: "ARTIFACT 01 / CASE STUDY",
-    title: "Market Valuation Engine",
-    category: "MARKETS / VALUATION",
-    status: "Active Research System · Preview",
-    researchQuestion:
-      "How can macro liquidity conditions, sector leadership, valuation expansion, and positioning heat be organized into a disciplined market-structure read without mistaking momentum for fundamental durability?",
-    shortDescription:
-      "Exploring market conditions, valuation, and the signals that shape risk and expectations.",
-    context: [
-      "Market prices move at the intersection of liquidity conditions, narrative repricing, and underlying business performance. Looking at valuation multiples in isolation often misses why capital is concentrating in specific sectors or when a strong narrative is beginning to stretch positioning.",
-      "The Market Valuation Engine was built to structure that reading process: starting from the macro liquidity environment, narrowing into sector relative strength and breadth participation, and finally inspecting individual company valuation stretch and chase risk."
-    ],
-    approach: [
-      "Rather than generating automated buy or sell triggers, the framework separates signal observation, narrative context, and risk diagnostics.",
-      "It evaluates whether leadership is supported by broad participation or concentrated in a narrow group of names, and compares current forward valuation expansion against historical trend baselines."
-    ],
-    methodology: [
-      {
-        layer: "Layer 01 · Global Liquidity & Cost of Capital",
-        focus: "Rates, USD direction, volatility, and carry conditions",
-        signals: "US 10Y Treasury yield thresholds, 2Y front-rate proxies, DXY 3M trend, VIX regime, JPY carry sensitivity",
-        interpretation: "Establishes whether the broader environment favors selective quality, defensive positioning, or broad risk appetite."
-      },
-      {
-        layer: "Layer 02 · Sector Positioning & Rotation",
-        focus: "Relative strength and breadth across equity sectors",
-        signals: "1M / 3M / 6M relative strength vs SPY, sector PE expansion proxies, breadth participation",
-        interpretation: "Distinguishes durable institutional leadership from narrow, crowded narrative spikes."
-      },
-      {
-        layer: "Layer 03 · Company Quality & Valuation Stretch",
-        focus: "Fundamental momentum vs multiple expansion",
-        signals: "Revenue acceleration, margin trajectory, free cash flow quality, forward PE expansion",
-        interpretation: "Checks whether price appreciation is backed by operating improvements or purely multiple rerating."
-      },
-      {
-        layer: "Layer 04 · Positioning & Overheat Diagnostics",
-        focus: "Chase risk and extension from trend baselines",
-        signals: "6M price momentum, distance from 200-day moving average, narrative heat stage",
-        interpretation: "Flags when a strong thesis faces elevated near-term valuation and positioning vulnerability."
-      }
-    ],
-    system: {
-      architectureSummary:
-        "A modular Python command-line and embedded console research system that pulls market and fundamental series via Yahoo Finance, applies transparent threshold rules across four analytical layers, and outputs structured diagnostic commentary.",
-      stack: ["Python", "yfinance", "Pandas", "CLI", "Next.js Embedded Console"],
-      inputs: [
-        "Macro benchmark series (US10Y, DXY, VIX, SPY)",
-        "Sector ETF proxies (SMH, XLK, XLU, XLE, XLF)",
-        "Company-level price history, moving averages, and forward valuation multiples"
-      ],
-      pipelineSteps: [
-        "Ingest macro and benchmark time series with timeout and fallback protection",
-        "Compute multi-horizon relative strength (1M, 3M, 6M) and trend extension metrics",
-        "Evaluate sector breadth and valuation expansion rules",
-        "Generate layered console report separating regime read, sector leadership, and company overheat risk"
-      ]
-    },
-    output: {
-      format: "Structured Multi-Layer Diagnostic Report (CLI & Embedded Lab Console)",
-      sampleHeader: "MARKET INTELLIGENCE SYSTEM // LAYERED DIAGNOSTIC READ",
-      sampleLines: [
-        ["Analysis Surface", "Macro Regime · Sector Leaderboard · Company Overheat Check"],
-        ["Liquidity Layer", "Rates threshold check + DXY 3M direction + Risk perception"],
-        ["Sector Layer", "Relative strength vs SPY + Breadth participation read"],
-        ["Valuation Layer", "Forward PE expansion vs fundamental quality proxies"],
-        ["Positioning Output", "Valuation Risk classification · Chase Risk assessment"],
-        ["Operating Boundary", "Descriptive research commentary only; not trade instructions"]
-      ],
-      interpretationNote:
-        "All diagnostic outputs are designed to clarify what has to go right to justify current prices, separating business quality from crowding risk."
-    },
-    limitations: [
-      "Full macro liquidity depth (such as M2 money supply, reverse repo balances, and credit spreads) requires external data feeds beyond standard Yahoo Finance series.",
-      "Forward valuation ratios and quality proxies rely on public market data feeds that can lag or contain reporting inconsistencies.",
-      "Outputs are structured research commentary intended to frame further investigation, not calibrated return forecasts or investment advice."
-    ],
-    githubUrl: "https://github.com/alvinlgh23/Market-Valuation-Engine",
-    relatedResearch: [
-      {
-        title: "Markets & Valuation",
-        category: "RESEARCH AREA",
-        href: "/research/markets"
-      },
-      {
-        title: "On-Chain Market Intelligence",
-        category: "CASE STUDY",
-        href: "/research/onchain-intelligence"
-      },
-      {
-        title: "Technology & Semiconductors",
-        category: "RESEARCH AREA",
-        href: "/research/semiconductors"
-      }
-    ]
-  },
-  "onchain-intelligence": {
-    slug: "onchain-intelligence",
-    route: "/research/onchain-intelligence",
-    labRoute: "/lab/projects/on-chain-market-intelligence",
-    figureNumber: "ARTIFACT 02 / CASE STUDY",
-    title: "On-Chain Market Intelligence",
-    category: "CRYPTO / MARKET STRUCTURE",
-    status: "Active Research System · Preview",
-    researchQuestion:
-      "How can on-chain holder behavior, exchange capital flows, macro liquidity, and narrative rotation be synthesized into an explainable market-regime classification?",
-    shortDescription:
-      "Investigating liquidity, capital flows, and market structure through on-chain data.",
-    context: [
-      "Digital asset markets are notoriously reflexive, yet public blockchains expose granular structural data—such as realized profit and loss, cohort holding duration, and exchange net flows—that rarely exist in traditional asset classes.",
-      "Taken individually, single on-chain indicators frequently fail when market structure shifts. This project explores how combining on-chain behavior with macro liquidity and capital flow layers can classify the prevailing market regime more transparently."
-    ],
-    approach: [
-      "Instead of treating on-chain metrics as standalone price predictors, the pipeline organizes signals into four distinct layers: Macro Liquidity, Capital Flow, On-Chain Holder Behavior, and Narrative Strength.",
-      "Each indicator casts an explicit, auditable directional vote. The system aggregates these votes into a seven-state regime ontology while reporting source coverage and confidence."
-    ],
-    methodology: [
-      {
-        layer: "Layer 01 · Macro Liquidity Context",
-        focus: "External monetary and risk conditions affecting digital assets",
-        signals: "Rates trajectory, dollar liquidity proxies, cross-asset risk appetite",
-        interpretation: "Contextualizes whether crypto market activity is supported by broader macro tailwinds or fighting liquidity headwinds."
-      },
-      {
-        layer: "Layer 02 · Capital Flow & Exchange Pressure",
-        focus: "Net capital entering or exiting trading venues",
-        signals: "Exchange net flows, liquidity concentration, stablecoin and wrapper flow proxies",
-        interpretation: "Tracks immediate supply-demand imbalances on spot and derivative venues."
-      },
-      {
-        layer: "Layer 03 · On-Chain Cohort Behavior",
-        focus: "Realized profit/loss and holder rotation",
-        signals: "SOPR (7D MA), RHODL Ratio, Long-Term vs Short-Term Holder (LTH/STH) balance, Puell Multiple",
-        interpretation: "Identifies whether long-term holders are accumulating, distributing into strength, or realizing losses."
-      },
-      {
-        layer: "Layer 04 · Narrative & Network Activity",
-        focus: "Internal rotation and network fee pressure",
-        signals: "ETH gas regime, relative asset rotation, narrative dispersion",
-        interpretation: "Measures whether risk appetite is broadening across the ecosystem or compressing into Bitcoin."
-      }
-    ],
-    system: {
-      architectureSummary:
-        "A Python and Dune SQL analytical pipeline that queries blockchain and market series, evaluates transparent rule logic across four composite layers, and renders an HTML regime report with probability distributions.",
-      stack: ["Python", "Pandas", "NumPy", "Dune SQL", "yfinance", "Static HTML"],
-      inputs: [
-        "Dune SQL query executions for on-chain cohort and flow metrics",
-        "Cross-asset market series via yfinance",
-        "Rule-weight configuration and regime ontology definitions"
-      ],
-      pipelineSteps: [
-        "Fetch on-chain indicator series and verify data freshness / source coverage",
-        "Score individual indicators (SOPR, RHODL, Exchange Net Flow, LTH/STH, Puell, ETH Gas)",
-        "Compute composite layer scores and map to a 7-state regime probability distribution",
-        "Export explainable HTML regime report detailing every vote and underlying value"
-      ]
-    },
-    output: {
-      format: "Explainable Regime Classification Report & 7-State Ontology Matrix",
-      sampleHeader: "ON-CHAIN MARKET STRUCTURE ENGINE // REGIME ONTOLOGY",
-      sampleLines: [
-        ["Regime States", "Transition · Compression · BTC-Led Risk-On · Early Rotation · Liquidity Expansion · Narrative Expansion"],
-        ["Composite Layers", "Macro Liquidity · Capital Flow · On-Chain Behavior · Narrative Strength"],
-        ["Tracked Indicators", "SOPR (7D MA) · RHODL Ratio · Exchange Net Flow · LTH/STH · Puell Multiple · ETH Gas"],
-        ["Transparency Rule", "Every composite score exposes its individual indicator votes and data source state"],
-        ["Uncertainty Handling", "Heuristic probability distribution across candidate regimes rather than a single deterministic label"]
-      ],
-      interpretationNote:
-        "Explainability is treated as a core design requirement: weak or missing data feeds are surfaced directly in the report rather than hidden behind a black-box score."
-    },
-    limitations: [
-      "Live execution of full on-chain layers depends on active Dune API credentials and query execution quotas; some inputs fall back to proxy series when offline.",
-      "Regime probability distributions are heuristic rule mappings designed for structural clarity, not statistically calibrated probability forecasts.",
-      "Rapid off-chain leverage flushes in perpetual futures markets can move prices faster than daily on-chain settlement data reflects."
-    ],
-    githubUrl: "https://github.com/alvinlgh23/Onchain-market-structure-engine",
-    relatedResearch: [
-      {
-        title: "Markets & Valuation",
-        category: "RESEARCH AREA",
-        href: "/research/markets"
-      },
-      {
-        title: "Market Valuation Engine",
-        category: "CASE STUDY",
-        href: "/research/market-valuation"
-      },
-      {
-        title: "SGD-NEER Shadow Model",
-        category: "CASE STUDY",
-        href: "/research/sgd-neer"
-      }
-    ]
-  },
   "sgd-neer": {
     slug: "sgd-neer",
     route: "/research/sgd-neer",
@@ -374,14 +170,14 @@ export const RESEARCH_CASE_STUDIES: Record<string, ResearchCaseStudyRecord> = {
         href: "/research/macro"
       },
       {
-        title: "Market Valuation Engine",
-        category: "CASE STUDY",
-        href: "/research/market-valuation"
+        title: "Market Intelligence System",
+        category: "CHAINSTOX LAB",
+        href: "/lab/market-intelligence-system"
       },
       {
-        title: "On-Chain Market Intelligence",
-        category: "CASE STUDY",
-        href: "/research/onchain-intelligence"
+        title: "KOSPI Signal Monitor",
+        category: "CHAINSTOX LAB",
+        href: "/lab/projects/kospi-signal-monitor"
       }
     ]
   }

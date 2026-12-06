@@ -85,12 +85,6 @@ export default function SemiconductorsPage() {
 
       <Section label="Connected">
         <IndexRow
-          href="/lab/projects/phone-cycle-timing-engine"
-          title="Phone Cycle Timing Engine"
-          note="A lab scenario tool modeling smartphone depreciation and release-cycle shocks."
-          meta="Lab"
-        />
-        <IndexRow
           href="/lab/projects/kospi-signal-monitor"
           title="KOSPI Signal Monitor"
           note="Testing relationships between Korean equities, semiconductor exports, and FX."

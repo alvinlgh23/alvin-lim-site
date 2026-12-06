@@ -70,8 +70,8 @@ export function LabHero() {
           custom={0.45}
           className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-white/65 md:text-xl"
         >
-          Macro, FX, equities and on-chain.
-          <br className="hidden sm:block" /> Built in Python, run on real data.
+          US equities, the Singapore dollar and Korea&apos;s exports.
+          <br className="hidden sm:block" /> Three systems, all running on real data.
         </motion.p>
 
         <motion.div
@@ -89,10 +89,10 @@ export function LabHero() {
             <span className="transition group-hover:translate-x-0.5">›</span>
           </a>
           <a
-            href="#systems"
+            href="#live"
             className="inline-flex items-center rounded-full bg-white/[0.08] px-7 py-3.5 text-[15px] font-medium text-white backdrop-blur-md transition hover:bg-white/[0.14]"
           >
-            Browse the systems
+            See the models running
           </a>
         </motion.div>
       </div>

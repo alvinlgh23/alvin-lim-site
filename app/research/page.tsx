@@ -69,7 +69,7 @@ export default function ResearchCollectionPage() {
           href="/research/markets"
           title="Markets & Valuation"
           note="Understanding market expectations, business fundamentals, risk, and the relationship between price and value."
-          meta="Equities · Crypto"
+          meta="Equities"
         />
         <IndexRow
           href="/research/macro"
@@ -81,22 +81,22 @@ export default function ResearchCollectionPage() {
 
       <Section label="Case studies" title="Selected work.">
         <IndexRow
-          href="/research/market-valuation"
-          title="Market Valuation Engine"
-          note="Exploring market conditions, valuation, and the signals that shape risk and expectations across macro liquidity, sector rotation, and positioning heat."
-          meta="Markets"
-        />
-        <IndexRow
-          href="/research/onchain-intelligence"
-          title="On-Chain Market Intelligence"
-          note="Investigating liquidity, capital flows, and market structure through on-chain data, holder cohort behavior, and explainable regime classification."
-          meta="Crypto"
+          href="/lab/market-intelligence-system"
+          title="Market Intelligence System"
+          note="Does the price agree with the business? A live research terminal that checks every company on a watchlist, with a forward-only track record."
+          meta="Markets · live"
         />
         <IndexRow
           href="/research/sgd-neer"
           title="SGD-NEER Shadow Model"
           note="An independent attempt to understand Singapore's exchange-rate-based monetary framework through a transparent trade-weighted proxy basket."
           meta="Macro"
+        />
+        <IndexRow
+          href="/lab/projects/kospi-signal-monitor"
+          title="KOSPI Signal Monitor"
+          note="Which forces actually move Korea's market (chips, the won, exports, even K-pop agencies), tested with adjusted statistics."
+          meta="Korea"
         />
         <IndexRow
           href="/research/markets#trade-my-way-up"

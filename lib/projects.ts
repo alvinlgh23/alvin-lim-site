@@ -1,21 +1,24 @@
 import inventory from "@/content/project-inventory.json";
 
-export type DemoType = "embedded-console" | "external-app" | "coming-soon";
-
+/* Only systems that are running somewhere a visitor can see them are listed. */
 export type Project = {
   name: string;
   slug: string;
-  category: "Featured" | "Active" | "Experimental" | "Archive";
-  status: string;
-  type: string;
+  status: "Live";
+  /** Where the live part runs, e.g. "Live chart on this site". */
+  liveLabel: string;
+  kicker: string;
+  tagline: string;
   description: string;
+  cadence: string;
   techStack: string[];
-  hasOwnUI: boolean;
   liveUrl: string;
-  demoType: DemoType;
   githubUrl: string;
-  featured: boolean;
-  howItWorks: string;
+  /** Route of the long-form research write-up, if there is one. */
+  caseStudy: string;
+  facts: [string, string][];
+  steps: [string, string][];
+  findings: string[];
   whyItMatters: string;
   whatILearned: string;
   limitations: string;
@@ -27,14 +30,6 @@ export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
 }
 
-export function getFeaturedProjects() {
-  return projects.filter((project) => project.featured).slice(0, 5);
-}
-
-export function getLabProjects() {
-  return projects.filter((project) => project.category !== "Archive");
-}
-
-export function getArchivedProjects() {
-  return projects.filter((project) => project.category === "Archive");
+export function projectHref(p: Pick<Project, "slug">) {
+  return p.slug === "market-intelligence-system" ? "/lab/market-intelligence-system" : `/lab/projects/${p.slug}`;
 }

@@ -43,16 +43,16 @@ export default function MarketsValuationPage() {
 
       <Section label="Inquiries" title="Valuation, structure, and technological change.">
         <IndexRow
-          href="/research/market-valuation"
-          title="Market Valuation"
-          note="How liquidity regimes, sector relative strength, and forward multiple expansion interact — and separating durable fundamental quality from narrative chase risk."
-          meta="Equities & macro"
+          href="/lab/market-intelligence-system"
+          title="Price against business"
+          note="What growth a company's price assumes, whether the business is delivering it, and what moved the price: the questions behind the Market Intelligence System."
+          meta="US equities"
         />
         <IndexRow
-          href="/research/onchain-intelligence"
-          title="Market Structure"
-          note="How holder cohorts, exchange net flows, and macro liquidity conditions combine into distinct market regimes rather than isolated price ticks."
-          meta="On-chain & flows"
+          href="/lab/projects/kospi-signal-monitor"
+          title="Korea's market"
+          note="How chips, the won, exports and consumer names relate to the KOSPI, and which of those relationships hold up statistically."
+          meta="Korea"
         />
         <IndexRow
           href="/research/semiconductors"

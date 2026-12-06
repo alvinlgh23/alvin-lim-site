@@ -1,338 +1,225 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DemoPanel } from "@/components/DemoPanel";
-import MarketIntelligenceSystemPage from "@/app/lab/market-intelligence-system/page";
-import { MotionSection } from "@/components/MotionSection";
 import { ExportsChart } from "@/components/lab/ExportsChart";
+import { LabNav } from "@/components/lab/LabNav";
 import { NeerBandChart } from "@/components/lab/NeerBandChart";
-import { getProject, projects } from "@/lib/projects";
+import { Reveal } from "@/components/lab/Reveal";
+import { getProject, projectHref, projects } from "@/lib/projects";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
 };
 
+/* The Market Intelligence System has its own product page at /lab/market-intelligence-system. */
+const detailProjects = projects.filter((p) => p.slug !== "market-intelligence-system");
+
+const CHARTS: Record<string, { title: string; chart: React.ReactNode }> = {
+  "sgd-neer-shadow-model": { title: "The band, recomputed in your browser.", chart: <NeerBandChart /> },
+  "kospi-signal-monitor": { title: "Korea's exports, month by month.", chart: <ExportsChart /> }
+};
+
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return detailProjects.map((project) => ({ slug: project.slug }));
 }
+
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = getProject(slug);
 
   return {
-    title: project ? `${project.name} | Chainstox Lab` : "Project | Chainstox Lab",
-    description: project?.description
+    title: project ? `${project.name} | Chainstox Lab` : "Chainstox Lab",
+    description: project ? `${project.tagline} ${project.description}` : undefined
   };
+}
+
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">{children}</p>;
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-
-  if (slug === "market-intelligence-system") {
-    return <MarketIntelligenceSystemPage />;
-  }
-
-  const project = getProject(slug);
+  const project = detailProjects.find((p) => p.slug === slug);
 
   if (!project) {
     notFound();
   }
 
-  const relatedProjects = projects
-    .filter((item) => item.slug !== project.slug && item.category !== "Archive")
-    .slice(0, 3);
-  const stats = [
-    ["Status", project.status],
-    ["Category", project.category],
-    ["Mode", project.demoType],
-    ["Own UI", project.hasOwnUI ? "Yes" : "No"],
-    ["Surface", project.type]
-  ];
-  const isExternalApp = project.demoType === "external-app";
-  const isEmbeddedConsole = project.demoType === "embedded-console";
+  const live = CHARTS[project.slug];
+  const others = projects.filter((p) => p.slug !== project.slug);
+  const notes = [
+    ["Why it matters", project.whyItMatters],
+    ["What I learned", project.whatILearned],
+    ["Limitations", project.limitations]
+  ].filter(([, copy]) => copy);
 
   return (
-    <main className="lab-shell lab-grid min-h-screen px-4 pb-24 pt-4 text-bone md:px-8">
-      <nav className="lab-topbar sticky top-4 z-20 mx-auto flex max-w-7xl items-center justify-between rounded-lg px-3 py-3 text-sm text-bone/62">
-        <Link
-          className="lab-focus-ring lab-wordmark flex items-center gap-3 rounded-md px-2 py-1.5 font-semibold text-bone"
-          href="/lab"
-        >
-          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-white/12 bg-white/[0.04] font-mono text-xs text-bone">
-            CL
-          </span>
-          <span className="hidden sm:inline">CHAINSTOX LAB</span>
-        </Link>
-        <div className="flex flex-wrap items-center gap-1">
-          <Link
-            className="lab-focus-ring rounded-md px-3 py-2 transition hover:bg-white/[0.05] hover:text-bone"
-            href="/"
-          >
-            Exhibition
-          </Link>
-          <Link
-            className="lab-focus-ring rounded-md px-3 py-2 transition hover:bg-white/[0.05] hover:text-bone"
-            href="/research"
-          >
-            Research
-          </Link>
-          <Link
-            className="lab-focus-ring rounded-md px-3 py-2 transition hover:bg-white/[0.05] hover:text-bone"
-            href="/archive"
-          >
-            Archive
-          </Link>
-          <Link
-            className="lab-focus-ring rounded-md px-3 py-2 transition hover:bg-white/[0.05] hover:text-bone"
-            href="/contact"
-          >
-            Contact
-          </Link>
-          <Link
-            className="lab-focus-ring rounded-md px-3 py-2 text-moss transition hover:bg-white/[0.05] hover:text-bone"
-            href="/lab/market-intelligence-system"
-          >
-            MIS v1.0
-          </Link>
-          <Link
-            className="lab-button-secondary lab-focus-ring rounded-md px-3 py-2 text-bone transition hover:border-bone/30"
-            href="/lab"
-          >
-            Lab Index
-          </Link>
-        </div>
-      </nav>
+    <main className="min-h-screen bg-black font-sans text-white antialiased selection:bg-white selection:text-black">
+      <LabNav />
 
-      <MotionSection className="mx-auto grid max-w-7xl gap-8 pb-12 pt-16 lg:grid-cols-[1fr_0.42fr] lg:items-start">
-        <div>
-          <div className="flex flex-wrap gap-2 text-xs text-bone/70">
-            <span className="lab-chip rounded-md px-2.5 py-1 text-bone/74">{project.category}</span>
-            <span className="rounded-md border border-moss/20 bg-moss/10 px-2.5 py-1 text-moss/90">
-              {project.status}
-            </span>
-            <span className="lab-chip rounded-md px-2.5 py-1 text-bone/60">{project.demoType}</span>
-          </div>
-          <h1 className="lab-hero-title mt-7 max-w-5xl text-[2.55rem] text-bone md:text-[4.35rem]">
-            {project.name}
-          </h1>
-          <p className="lab-copy mt-6 max-w-3xl text-lg text-bone/62 md:text-xl">
-            {project.description}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {isExternalApp ? (
-              project.liveUrl ? (
-                <a
-                  className="lab-button-primary lab-focus-ring rounded-md px-4 py-3 font-medium transition hover:-translate-y-0.5 hover:bg-white"
-                  href={project.liveUrl}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Launch App
-                </a>
-              ) : (
-                <span className="rounded-md border border-white/10 bg-white/[0.025] px-4 py-3 font-medium text-bone/42">
-                  Launch pending
-                </span>
-              )
-            ) : isEmbeddedConsole ? (
-              <a
-                className="lab-button-primary lab-focus-ring rounded-md px-4 py-3 font-medium transition hover:-translate-y-0.5 hover:bg-white"
-                href="#demo"
-              >
-                Open console
-              </a>
-            ) : (
-              <span className="rounded-md border border-white/10 bg-white/[0.025] px-4 py-3 font-medium text-bone/42">
-                Demo coming soon
-              </span>
-            )}
-            {project.githubUrl ? (
-              <a
-                className="lab-button-secondary lab-focus-ring rounded-md px-4 py-3 font-medium transition hover:-translate-y-0.5 hover:border-bone/30"
-                href={project.githubUrl}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                GitHub
-              </a>
-            ) : (
-              <span className="rounded-md border border-white/10 bg-white/[0.025] px-4 py-3 font-medium text-bone/42">
-                Source coming soon
-              </span>
-            )}
-          </div>
-        </div>
-
-        <aside className="lab-console rounded-lg p-5">
-          <div className="flex items-center justify-between gap-4">
-            <p className="lab-eyebrow text-xs text-bone/36">system card</p>
-            <span className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[11px] text-bone/44">
-              v0
+      <section className="relative overflow-hidden px-5 pb-12 pt-32 md:px-8 md:pt-40">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[1000px] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08),transparent_65%)]"
+        />
+        <div className="relative mx-auto max-w-[1400px]">
+          <Link href="/lab" className="text-sm text-white/45 transition hover:text-white">
+            ← Chainstox Lab
+          </Link>
+          <div className="mt-8 flex flex-wrap gap-2">
+            <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-white/65">{project.kicker}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7EE2A8]/25 bg-[#7EE2A8]/10 px-3 py-1 text-xs text-[#7EE2A8]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#7EE2A8]" />
+              {project.liveLabel}
             </span>
           </div>
-          <div className="mt-5 divide-y divide-white/8 text-sm">
-            {stats.map(([label, value]) => (
-              <div className="grid grid-cols-[0.4fr_0.6fr] gap-4 py-3" key={label}>
-                <span className="text-bone/42">{label}</span>
-                <span className="text-right font-medium text-bone/82">{value}</span>
-              </div>
-            ))}
-          </div>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {project.techStack.slice(0, 6).map((tech) => (
-              <span
-                className="lab-kbd rounded-md px-2.5 py-1 font-mono text-[11px] text-bone/46"
-                key={tech}
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </aside>
-      </MotionSection>
-
-      {project.slug === "sgd-neer-shadow-model" || project.slug === "kospi-signal-monitor" ? (
-        <MotionSection className="mx-auto max-w-7xl py-12" id="live">
-          <p className="lab-eyebrow text-xs text-bone/38">Live model</p>
-          <h2 className="lab-section-title mt-3 text-3xl text-bone">
-            {project.slug === "sgd-neer-shadow-model" ? "The band, recomputed in your browser." : "Korea's exports, month by month."}
-          </h2>
-          <div className="mt-6 rounded-[28px] border border-white/[0.08] bg-black p-6 font-sans md:p-10">
-            {project.slug === "sgd-neer-shadow-model" ? <NeerBandChart /> : <ExportsChart />}
-          </div>
-        </MotionSection>
-      ) : null}
-
-      <div className="lab-hairline mx-auto h-px max-w-7xl" />
-
-      {isEmbeddedConsole ? (
-        <MotionSection className="mx-auto max-w-7xl py-12" id="demo">
-          <div className="mb-5 flex flex-col justify-between gap-3 md:flex-row md:items-end">
+          <div className="mt-6 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <div>
-              <p className="lab-eyebrow text-xs text-bone/38">Embedded Surface</p>
-              <h2 className="lab-section-title mt-3 text-3xl text-bone">
-                Market Intelligence console.
-              </h2>
+              <h1 className="text-[2.6rem] font-medium leading-[1.02] tracking-[-0.04em] sm:text-6xl md:text-[4.6rem]">{project.name}</h1>
+              <p className="mt-5 text-xl text-white/80 md:text-2xl">{project.tagline}</p>
             </div>
-            <p className="lab-copy max-w-md text-sm text-bone/48">
-              This is the only project console currently embedded in alvin-lim.com. For the standalone five-language workstation, visit{" "}
-              <Link className="text-bone underline underline-offset-4" href="/lab/market-intelligence-system">
-                MIS v1.0 Public Beta
-              </Link>
-              .
-            </p>
-          </div>
-          <DemoPanel project={project} />
-        </MotionSection>
-      ) : (
-        <MotionSection className="mx-auto max-w-7xl py-12" id="demo">
-          <div className="grid gap-4 lg:grid-cols-[0.72fr_0.28fr]">
-            <section className="lab-console min-w-0 overflow-hidden rounded-lg p-5">
-              <div className="flex items-center justify-between gap-4">
-                <p className="lab-eyebrow text-xs text-bone/36">
-                  {isExternalApp ? "External App Surface" : "Pending Surface"}
-                </p>
-                <span className="lab-eyebrow rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-bone/42">
-                  {project.status}
-                </span>
-              </div>
-              <div className="mt-6 rounded-lg border border-white/10 bg-black/24 p-4">
-                <div className="grid min-h-64 place-items-center rounded-md border border-white/8 bg-[linear-gradient(135deg,rgba(236,228,215,0.07),rgba(100,127,145,0.06)),linear-gradient(90deg,rgba(236,228,215,0.04)_1px,transparent_1px)] bg-[size:100%_100%,32px_32px] p-6 text-center">
-                  <div>
-                    <p className="lab-eyebrow text-xs text-bone/36">Static Preview</p>
-                    <h2 className="lab-section-title mt-3 text-2xl text-bone">{project.name}</h2>
-                    <p className="lab-copy mx-auto mt-3 max-w-md text-sm text-bone/52">
-                      The analytical interface is maintained in its own deployment and codebase. This page records the system boundary, source, and launch state.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </section>
-            <aside className="lab-surface rounded-lg p-5">
-              <p className="lab-eyebrow text-xs text-bone/38">Actions</p>
-              <div className="mt-5 flex flex-col gap-3">
-                {isExternalApp && project.liveUrl ? (
+            <div>
+              <p className="text-lg leading-relaxed text-white/60">{project.description}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                {live ? (
                   <a
-                    className="lab-button-primary lab-focus-ring rounded-md px-4 py-3 text-center font-medium transition hover:bg-white"
-                    href={project.liveUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
+                    href="#live"
+                    className="inline-flex items-center rounded-full bg-white px-6 py-3 text-[15px] font-medium text-black transition hover:bg-white/90"
                   >
-                    Launch App
+                    See it running
                   </a>
-                ) : (
-                  <span className="rounded-md border border-white/10 bg-white/[0.025] px-4 py-3 text-center font-medium text-bone/42">
-                    {isExternalApp ? "Launch pending" : "Demo coming soon"}
-                  </span>
-                )}
+                ) : null}
+                {project.caseStudy ? (
+                  <Link
+                    href={project.caseStudy}
+                    className="inline-flex items-center rounded-full bg-white/[0.08] px-6 py-3 text-[15px] font-medium text-white transition hover:bg-white/[0.14]"
+                  >
+                    Read the case study
+                  </Link>
+                ) : null}
                 {project.githubUrl ? (
                   <a
-                    className="lab-button-secondary lab-focus-ring rounded-md px-4 py-3 text-center font-medium transition hover:border-bone/30"
                     href={project.githubUrl}
-                    rel="noopener noreferrer"
                     target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center rounded-full bg-white/[0.08] px-6 py-3 text-[15px] font-medium text-white transition hover:bg-white/[0.14]"
                   >
-                    GitHub
+                    Source on GitHub ↗
                   </a>
-                ) : (
-                  <span className="rounded-md border border-white/10 bg-white/[0.025] px-4 py-3 text-center font-medium text-bone/42">
-                    Source coming soon
-                  </span>
-                )}
+                ) : null}
               </div>
-              <p className="lab-copy mt-5 text-sm text-bone/50">
-                {isExternalApp
-                  ? "This project has its own analytical interface. Add a deployment URL in project metadata to activate the launch button."
-                  : "This system is indexed in the lab while its source or demo surface is still being prepared."}
-              </p>
-            </aside>
+            </div>
           </div>
-        </MotionSection>
-      )}
-
-      <MotionSection className="mx-auto grid max-w-7xl gap-4 py-12 md:grid-cols-2">
-        {[
-          ["How it works", project.howItWorks],
-          ["Why it matters", project.whyItMatters],
-          ["What I learned", project.whatILearned],
-          ["Limitations", project.limitations]
-        ].map(([title, copy]) => (
-          <section className="lab-surface rounded-lg p-5" key={title}>
-            <p className="lab-eyebrow text-xs text-bone/38">{title}</p>
-            <p className="lab-copy mt-4 text-bone/62">{copy}</p>
-          </section>
-        ))}
-      </MotionSection>
-
-      <MotionSection className="mx-auto max-w-7xl border-t border-white/10 pt-10">
-        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div>
-            <p className="lab-eyebrow text-xs text-bone/38">Continue Research</p>
-            <h2 className="lab-section-title mt-3 text-3xl text-bone">Adjacent systems.</h2>
-          </div>
-          <Link
-            className="lab-focus-ring rounded-md px-3 py-2 text-sm font-medium text-bone/60 transition hover:bg-white/[0.05] hover:text-bone"
-            href="/lab"
-          >
-            Back to lab
-          </Link>
         </div>
-        <div className="mt-6 grid gap-3 md:grid-cols-3">
-          {relatedProjects.map((item) => (
+      </section>
+
+      {live ? (
+        <section id="live" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 md:px-8">
+          <div className="rounded-[28px] border border-white/[0.08] bg-[#0B0B0C] p-6 md:p-10">
+            <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
+              <h2 className="text-2xl font-medium tracking-tight md:text-3xl">{live.title}</h2>
+              <p className="text-[13px] text-white/40">{project.cadence}</p>
+            </div>
+            {live.chart}
+          </div>
+        </section>
+      ) : null}
+
+      <Reveal className="mx-auto max-w-[1400px] px-5 pt-6 md:px-8">
+        <dl className="grid gap-px overflow-hidden rounded-[28px] border border-white/[0.08] bg-white/[0.08] sm:grid-cols-3">
+          {project.facts.map(([value, label]) => (
+            <div key={label} className="bg-[#0B0B0C] p-6 md:p-8">
+              <dt className="text-3xl font-medium tracking-tight md:text-4xl">{value}</dt>
+              <dd className="mt-2 text-[15px] leading-snug text-white/50">{label}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+
+      <Reveal className="mx-auto max-w-[1400px] px-5 pt-28 md:px-8">
+        <Eyebrow>How it works</Eyebrow>
+        <h2 className="mt-4 max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-5xl">
+          {project.steps.length} steps, each one checkable.
+        </h2>
+        <ol className="mt-12 grid gap-4 md:grid-cols-3">
+          {project.steps.map(([title, body], k) => (
+            <li key={title} className="flex flex-col rounded-[24px] border border-white/[0.08] bg-[#0B0B0C] p-7 md:p-8">
+              <span className="font-mono text-xs text-white/30">0{k + 1}</span>
+              <h3 className="mt-8 text-2xl font-medium tracking-tight">{title}</h3>
+              <p className="mt-3 text-[15.5px] leading-relaxed text-white/60">{body}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {project.techStack.map((tech) => (
+            <span key={tech} className="rounded-full border border-white/10 px-3 py-1 font-mono text-[12px] text-white/50">
+              {tech}
+            </span>
+          ))}
+        </div>
+      </Reveal>
+
+      {project.findings.length ? (
+        <Reveal className="mx-auto max-w-[1400px] px-5 pt-28 md:px-8">
+          <Eyebrow>What the data shows</Eyebrow>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {project.findings.map((f) => (
+              <li key={f} className="border-t border-white/[0.12] pt-5 text-lg leading-relaxed text-white/75">
+                {f}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      ) : null}
+
+      <Reveal className="mx-auto max-w-[1400px] px-5 pt-28 md:px-8">
+        <div className="grid gap-4 md:grid-cols-3">
+          {notes.map(([title, copy]) => (
+            <section key={title} className="rounded-[24px] border border-white/[0.08] bg-[#0B0B0C] p-7">
+              <Eyebrow>{title}</Eyebrow>
+              <p className="mt-4 leading-relaxed text-white/65">{copy}</p>
+            </section>
+          ))}
+        </div>
+      </Reveal>
+
+      <Reveal className="mx-auto max-w-[1400px] px-5 py-28 md:px-8">
+        <Eyebrow>Also in the lab</Eyebrow>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {others.map((p) => (
             <Link
-              className="lab-surface rounded-lg p-4 transition hover:-translate-y-0.5 hover:border-bone/22"
-              href={`/lab/projects/${item.slug}`}
-              key={item.slug}
+              key={p.slug}
+              href={projectHref(p)}
+              className="group rounded-[24px] border border-white/[0.08] bg-[#0B0B0C] p-7 transition hover:border-white/20 md:p-9"
             >
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-bone/35">
-                {item.status}
+              <p className="text-xs text-white/45">
+                {p.kicker} · {p.liveLabel}
               </p>
-              <h3 className="lab-section-title mt-3 text-base text-bone">{item.name}</h3>
-              <p className="lab-copy mt-2 text-sm text-bone/48">{item.type}</p>
+              <h3 className="mt-4 text-2xl font-medium tracking-tight md:text-3xl">{p.name}</h3>
+              <p className="mt-2 text-white/55">{p.tagline}</p>
+              <p className="mt-6 text-sm text-white/70 transition group-hover:text-white">Open →</p>
             </Link>
           ))}
         </div>
-      </MotionSection>
+      </Reveal>
+
+      <footer className="border-t border-white/[0.08]">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 py-10 text-sm text-white/40 md:px-8">
+          <p>Chainstox Lab · research interfaces, not financial advice.</p>
+          <div className="flex gap-6">
+            <Link href="/" className="transition hover:text-white">
+              Home
+            </Link>
+            <Link href="/lab" className="transition hover:text-white">
+              Lab
+            </Link>
+            <Link href="/contact" className="transition hover:text-white">
+              Contact
+            </Link>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }

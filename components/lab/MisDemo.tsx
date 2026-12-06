@@ -57,7 +57,7 @@ export function MisDemo({ height = "min(78vh, 820px)" }: { height?: string }) {
             <>
               <img
                 src="/photos/lab/mis-today.webp"
-                alt="The Market Intelligence System's Today screen: the market regime in one line, and watchlist companies where price and business disagree"
+                alt="The Market Intelligence System's Today screen: a dated feed of what changed across the watchlist in the last seven days"
                 className="absolute inset-0 h-full w-full object-cover object-top opacity-80"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
