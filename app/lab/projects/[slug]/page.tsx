@@ -82,7 +82,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <div>
               <p className="text-lg leading-relaxed text-white/60">{project.description}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                {live ? (
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center rounded-full bg-white px-6 py-3 text-[15px] font-medium text-black transition hover:bg-white/90"
+                  >
+                    Open the live dashboard ↗
+                  </a>
+                ) : live ? (
                   <a
                     href="#live"
                     className="inline-flex items-center rounded-full bg-white px-6 py-3 text-[15px] font-medium text-black transition hover:bg-white/90"
@@ -122,6 +131,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               <p className="text-[13px] text-white/40">{project.cadence}</p>
             </div>
             {live.chart}
+            {project.liveUrl ? (
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6">
+                <p className="max-w-2xl text-[15px] leading-relaxed text-white/55">
+                  This is the short version. The full dashboard adds the basket weights, the sensitivity table and controls
+                  for every slope, the band width and the centre, so you can test the assumptions yourself.
+                </p>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center rounded-full bg-white/[0.08] px-5 py-2.5 text-[14px] font-medium text-white transition hover:bg-white/[0.14]"
+                >
+                  {project.liveUrl.replace("https://", "")} ↗
+                </a>
+              </div>
+            ) : null}
           </div>
         </section>
       ) : null}

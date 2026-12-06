@@ -72,9 +72,23 @@ function LiveSystem({ project, chart }: { project: Project; chart: React.ReactNo
       </ol>
 
       <div className="mt-10 flex flex-wrap items-center gap-3">
+        {project.liveUrl ? (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center rounded-full bg-white px-6 py-3 text-[15px] font-medium text-black transition hover:bg-white/90"
+          >
+            Open the live dashboard ↗
+          </a>
+        ) : null}
         <Link
           href={projectHref(project)}
-          className="inline-flex items-center rounded-full bg-white px-6 py-3 text-[15px] font-medium text-black transition hover:bg-white/90"
+          className={
+            project.liveUrl
+              ? "inline-flex items-center rounded-full bg-white/[0.08] px-6 py-3 text-[15px] font-medium text-white transition hover:bg-white/[0.14]"
+              : "inline-flex items-center rounded-full bg-white px-6 py-3 text-[15px] font-medium text-black transition hover:bg-white/90"
+          }
         >
           How it works →
         </Link>

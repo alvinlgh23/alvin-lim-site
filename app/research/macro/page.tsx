@@ -83,6 +83,7 @@ export default function MacroeconomicsPage() {
           ]}
         />
         <LinkRow>
+          <TextLink href="https://neer.alvin-lim.com">Open the live dashboard</TextLink>
           <TextLink href="/research/sgd-neer">Read the case study</TextLink>
           <TextLink href="/lab/projects/sgd-neer-shadow-model">Open in the lab</TextLink>
           <TextLink href="https://github.com/alvinlgh23/SGD-NEER-shadow-model">GitHub</TextLink>

@@ -27,19 +27,19 @@
     "name": "SGD-NEER Shadow Model",
     "slug": "sgd-neer-shadow-model",
     "status": "Live",
-    "liveLabel": "Live chart on this site",
+    "liveLabel": "Live at neer.alvin-lim.com",
     "kicker": "FX · Singapore",
     "tagline": "Singapore's hidden policy basket, rebuilt from public FX.",
-    "description": "MAS manages the Singapore dollar against a trade-weighted basket inside a policy band, and publishes neither. This model infers the basket from 12 currencies, rebuilds the band from every Monetary Policy Statement, and shows where the dollar sits in it today.",
+    "description": "MAS manages the Singapore dollar against a trade-weighted basket inside a policy band, and publishes neither. This model infers the basket from 12 currencies, rebuilds the band from every Monetary Policy Statement, and shows where the dollar sits in it today. The full dashboard lets you change the slope, band width and centre yourself and watch the conclusion update.",
     "cadence": "Data refreshed every weekday at 07:00 SGT",
     "techStack": ["Python", "pandas", "NumPy", "SciPy", "yfinance", "GitHub Actions"],
-    "liveUrl": "",
+    "liveUrl": "https://neer.alvin-lim.com",
     "githubUrl": "https://github.com/alvinlgh23/SGD-NEER-shadow-model",
     "caseStudy": "/research/sgd-neer",
     "facts": [
       ["12", "currencies in the inferred basket"],
       ["0.93", "R² of the basket against weekly SGD moves"],
-      ["85% → 36%", "days outside a ±2% band: hand-set weights vs inferred"]
+      ["85% → 37%", "days outside a ±2% band: hand-set weights vs inferred"]
     ],
     "steps": [
       [

@@ -28,7 +28,14 @@ export function AppWindow() {
           <span className="h-3 w-3 rounded-full bg-white/15" />
           <span className="h-3 w-3 rounded-full bg-white/15" />
           <span className="ml-3 text-[13px] text-white/55">sgd-neer · shadow policy band</span>
-          <span className="ml-auto rounded-full border border-white/10 px-2.5 py-0.5 text-[12px] text-white/50">live</span>
+          <a
+            href="https://neer.alvin-lim.com"
+            target="_blank"
+            rel="noreferrer"
+            className="ml-auto rounded-full border border-white/10 px-2.5 py-0.5 text-[12px] text-white/60 transition hover:border-white/30 hover:text-white"
+          >
+            neer.alvin-lim.com ↗
+          </a>
         </div>
         <div className="grid md:grid-cols-[220px_1fr]">
           <aside className="hidden border-r border-white/[0.07] p-4 text-[14px] md:block">
