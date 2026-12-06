@@ -21,7 +21,7 @@ export default function ResearchCollectionPage() {
   return (
     <PageShell>
       <PageIntro
-        image="/photos/research/neer-dashboard.webp"
+        image="/photos/research/neer-live.webp"
         imagePosition="50% 15%"
         eyebrow="Research"
         title="Curiosity leads. Evidence decides."
