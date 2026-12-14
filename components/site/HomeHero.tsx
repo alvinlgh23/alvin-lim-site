@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 
 const ROUTES = [
@@ -9,9 +10,42 @@ const ROUTES = [
 ];
 
 
+/* The mark's line is nine points at fixed x. Every frame keeps all nine, so the path morphs
+   point for point. Fixed numbers, not Math.random(), so the server and client render the same. */
+const XS = [22, 28, 35, 42, 49, 56, 63, 70, 78];
+
+/* The clean rising line through (22,68) (42,48) (56,y56) (78,y78), as nine y values. */
+function cleanYs(y56: number, y78: number) {
+  return XS.map((x) => {
+    if (x <= 42) return 68 - (x - 22);
+    if (x <= 56) return 48 + ((y56 - 48) * (x - 42)) / 14;
+    return y56 + ((y78 - y56) * (x - 56)) / 22;
+  });
+}
+
+function path(ys: number[]) {
+  return XS.map((x, i) => `${i ? "L" : "M"}${x} ${Math.round(ys[i] * 10) / 10}`).join(" ");
+}
+
+const CLEAN_YS = cleanYs(60, 34);
+const CLEAN = path(CLEAN_YS);
+
+/* Messy: wild at first, calming as it goes, then the clean line. */
+const CHAOS = [
+  [58, 30, 74, 40, 70, 26, 66, 38, 60],
+  [40, 72, 34, 66, 30, 70, 42, 24, 72],
+  [64, 44, 58, 30, 62, 50, 34, 56, 46],
+  [70, 56, 60, 44, 58, 56, 54, 46, 38]
+];
+const CHAOS_TIMES = [0, 0.18, 0.36, 0.55, 1];
+
+/* Live: once settled, the tail drifts like a feed. */
+const DRIFT = [CLEAN_YS, cleanYs(57, 30), cleanYs(62, 37), cleanYs(59, 32)];
+
 /* A black mark lit from behind — the site's own sign: a rising line inside a rounded square. */
 function GlowMark() {
   const reduced = useReducedMotion();
+  const [live, setLive] = useState(false);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 60, damping: 18 });
@@ -44,46 +78,59 @@ function GlowMark() {
         className="relative h-[46%] w-[46%] rounded-[22%] bg-black shadow-[0_0_0_1px_rgba(255,255,255,0.35),0_0_40px_6px_rgba(255,255,255,0.35),0_0_120px_30px_rgba(255,255,255,0.18)]"
       >
         <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          {/* Draws in once, then keeps ticking like a live feed: the last two points drift,
-              and the end point pulses. Purely visual. */}
+          {/* The headline, acted out: a jittery scribble (messy) settles into the clean rising
+              line (a system), which then keeps ticking like a live feed. Purely visual. */}
           <motion.path
             fill="none"
             stroke="white"
             strokeWidth="4"
             strokeLinecap="round"
             strokeLinejoin="round"
-            initial={{ pathLength: 0, d: "M22 68 L42 48 L56 60 L78 34" }}
-            animate={{
-              pathLength: 1,
-              d: ["M22 68 L42 48 L56 60 L78 34", "M22 68 L42 48 L56 57 L78 30", "M22 68 L42 48 L56 62 L78 37", "M22 68 L42 48 L56 59 L78 32"]
-            }}
-            transition={{
-              pathLength: { delay: 0.6, duration: 1.6, ease: "easeInOut" },
-              d: { delay: 2.4, duration: 5, repeat: reduced ? 0 : Infinity, repeatType: "mirror", ease: "easeInOut" }
+            initial={{ pathLength: reduced ? 1 : 0, d: reduced ? CLEAN : path(CHAOS[0]) }}
+            animate={
+              live
+                ? { pathLength: 1, d: DRIFT.map(path) }
+                : { pathLength: 1, d: reduced ? CLEAN : [...CHAOS.map(path), CLEAN] }
+            }
+            transition={
+              live
+                ? { d: { duration: 5, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" } }
+                : {
+                    pathLength: { delay: 0.5, duration: 0.5, ease: "easeOut" },
+                    d: { delay: 0.5, duration: 2.2, times: CHAOS_TIMES, ease: "easeInOut" }
+                  }
+            }
+            onAnimationComplete={() => {
+              if (!live && !reduced) setLive(true);
             }}
           />
           <motion.circle
-            r="4.5"
+            r={4.5}
             fill="white"
-            cx="78"
-            initial={{ scale: 0, cy: 34 }}
-            animate={{ scale: 1, cy: [34, 30, 37, 32] }}
-            transition={{ scale: { delay: 2.1 }, cy: { delay: 2.4, duration: 5, repeat: reduced ? 0 : Infinity, repeatType: "mirror", ease: "easeInOut" } }}
+            cx={78}
+            initial={{ scale: 0, cy: CLEAN_YS[8] }}
+            animate={{ scale: live || reduced ? 1 : 0, cy: live ? DRIFT.map((ys) => ys[8]) : CLEAN_YS[8] }}
+            transition={
+              live
+                ? { scale: { duration: 0.3 }, cy: { duration: 5, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" } }
+                : { duration: 0 }
+            }
           />
-          {reduced ? null : <motion.circle
-            r="4.5"
-            fill="none"
-            stroke="white"
-            strokeWidth="1.5"
-            cx="78"
-            initial={{ opacity: 0, cy: 34 }}
-            animate={{ opacity: [0, 0.8, 0], r: [4.5, 4.5, 13], cy: [34, 30, 37, 32] }}
-            transition={{
-              opacity: { delay: 2.4, duration: 1.8, repeat: Infinity, ease: "easeOut" },
-              r: { delay: 2.4, duration: 1.8, repeat: Infinity, ease: "easeOut" },
-              cy: { delay: 2.4, duration: 5, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }
-            }}
-          />}
+          {live ? (
+            <motion.circle
+              fill="none"
+              stroke="white"
+              strokeWidth={1.5}
+              cx={78}
+              initial={{ opacity: 0, r: 4.5, cy: CLEAN_YS[8] }}
+              animate={{ opacity: [0, 0.8, 0], r: [4.5, 4.5, 13], cy: DRIFT.map((ys) => ys[8]) }}
+              transition={{
+                opacity: { duration: 1.8, repeat: Infinity, ease: "easeOut" },
+                r: { duration: 1.8, repeat: Infinity, ease: "easeOut" },
+                cy: { duration: 5, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }
+              }}
+            />
+          ) : null}
         </svg>
       </motion.div>
     </div>
