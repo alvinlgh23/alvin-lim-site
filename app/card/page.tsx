@@ -7,7 +7,7 @@ import { VERIFIED_DESTINATIONS } from "@/lib/archive-data";
 
 export const metadata: Metadata = {
   title: "Alvin Lim — Card",
-  description: "Economics at Universiti Malaya. I build my own tools for reading markets. CV, contact and LinkedIn.",
+  description: "Economics at Universiti Malaya. I turn messy things into systems, starting with markets. CV, contact and LinkedIn.",
   robots: { index: false }
 };
 
@@ -64,7 +64,7 @@ export default function CardPage() {
         </section>
 
         <p className="rise-in mt-6 text-[1.55rem] font-medium leading-[1.1] tracking-[-0.04em] text-[#F7F8F8]" style={{ animationDelay: "0.16s" }}>
-          I build my own tools for reading markets.
+          I turn messy things into systems, starting with markets.
         </p>
 
         <dl className="rise-in mt-5 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-1 text-[14px]" style={{ animationDelay: "0.24s" }}>

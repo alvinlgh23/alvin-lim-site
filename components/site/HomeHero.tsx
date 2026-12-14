@@ -92,17 +92,20 @@ function GlowMark() {
 
 export function HomeHero() {
   return (
-    <section data-shortcut="Top" className="relative mx-auto grid min-h-[calc(100svh-64px)] max-w-[1240px] items-center gap-10 px-5 pb-16 pt-10 md:px-8 lg:grid-cols-[1.15fr_1fr_0.7fr] lg:gap-6">
+    <section data-shortcut="Top" className="relative mx-auto grid min-h-[calc(100svh-64px)] max-w-[1240px] items-center gap-10 px-5 pb-16 pt-10 md:px-8 lg:grid-cols-[1.45fr_0.9fr_0.6fr] lg:gap-6">
       <div className="order-2 lg:order-1">
         <p style={{ animationDelay: "0.1s" }} className="rise-in text-[15px] text-white/50">
           Alvin Lim · Economics, Universiti Malaya
         </p>
         <h1
           style={{ animationDelay: "0.2s" }}
-          className="rise-in mt-5 text-[3rem] font-medium leading-[0.98] tracking-[-0.05em] text-[#F7F8F8] sm:text-6xl lg:text-[4.6rem]"
+          className="rise-in mt-5 text-[2.75rem] font-medium leading-[1.05] tracking-[-0.035em] text-[#F7F8F8] sm:text-[3.5rem] lg:text-[4.2rem]"
         >
-          I build my own tools for reading markets.
+          I turn messy things into systems.
         </h1>
+        <p style={{ animationDelay: "0.28s" }} className="rise-in mt-5 text-[19px] text-white/55 sm:text-[21px]">
+          Markets are where I started.
+        </p>
         <div style={{ animationDelay: "0.35s" }} className="rise-in mt-9 flex flex-wrap gap-3">
           <a
             href="/cv/Alvin-Lim-CV.pdf"

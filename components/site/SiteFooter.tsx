@@ -41,7 +41,7 @@ export function SiteFooter() {
           <div>
             <p className="text-[17px] font-semibold tracking-[-0.02em]">Alvin Lim</p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/50">
-              Economics at Universiti Malaya. I build my own tools for reading markets.
+              Economics at Universiti Malaya. I turn messy things into systems, starting with markets.
             </p>
           </div>
           {COLS.map((col) => (

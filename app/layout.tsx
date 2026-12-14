@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, Inter_Tight, Newsreader } from "next/font/google";
+import { Newsreader } from "next/font/google";
 import "./globals.css";
 import { Shortcuts } from "@/components/site/Shortcuts";
 
@@ -10,17 +10,9 @@ const display = Newsreader({
   display: "swap"
 });
 
-const body = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap"
-});
-
-const grotesk = Inter_Tight({
-  subsets: ["latin"],
-  variable: "--font-grotesk",
-  display: "swap"
-});
+/* Google Sans Flex is not in next/font's list yet, so it loads from Google Fonts directly.
+   It is the site's one sans: --font-grotesk and --font-body both point at it (globals.css). */
+const GOOGLE_SANS_FLEX = "https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&display=swap";
 
 export const metadata: Metadata = {
   title: "Alvin Lim",
@@ -30,7 +22,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${grotesk.variable}`}>
+    <html lang="en" className={display.variable}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={GOOGLE_SANS_FLEX} />
+      </head>
       <body className="antialiased selection:bg-ink selection:text-ivory">
         {children}
         <Shortcuts />
