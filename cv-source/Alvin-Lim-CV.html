@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alvin Lim Gi Hong — CV</title>
+<meta name="author" content="Alvin Lim Gi Hong">
+<!--
+  Source of public/cv/Alvin-Lim-CV.pdf. To rebuild the PDF after editing:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
+    --print-to-pdf=public/cv/Alvin-Lim-CV.pdf cv-source/Alvin-Lim-CV.html
+-->
+<style>
+  @page { size: A4; margin: 10mm 13mm 9mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9pt;
+    line-height: 1.27;
+    color: #16181b;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1 { margin: 0; font-size: 17pt; font-weight: 700; letter-spacing: 0.01em; }
+  .contact { margin-top: 3pt; font-size: 8.9pt; color: #44484e; }
+  .sep { margin: 0 4pt; color: #9aa0a6; }
+  .contact > span { white-space: nowrap; }
+  .summary { margin: 7pt 0 0; }
+  h2 {
+    margin: 8pt 0 3pt;
+    padding-bottom: 2pt;
+    border-bottom: 0.8pt solid #16181b;
+    font-size: 9.6pt;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .entry { margin-top: 4pt; break-inside: avoid; }
+  .entry:first-of-type { margin-top: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .title { font-weight: 700; }
+  .meta { color: #44484e; }
+  .date { white-space: nowrap; color: #44484e; font-variant-numeric: tabular-nums; }
+  .links { font-size: 8.6pt; color: #44484e; }
+  ul { margin: 2pt 0 0; padding-left: 12pt; }
+  li { margin: 1pt 0; }
+  li::marker { color: #6b7075; }
+  .compact .entry { margin-top: 3pt; }
+  .skills p { margin: 2pt 0; padding-left: 74pt; text-indent: -74pt; }
+  .skills b { display: inline-block; width: 71pt; text-indent: 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Alvin Lim Gi Hong</h1>
+  <div class="contact">
+    <span>Kuala Lumpur, Malaysia</span><span class="sep">|</span>
+    <span><a href="mailto:alvinlim976@gmail.com">alvinlim976@gmail.com</a></span><span class="sep">|</span>
+    <span><a href="https://alvin-lim.com">alvin-lim.com</a></span><span class="sep">|</span>
+    <span><a href="https://www.linkedin.com/in/lim-gi-hong-5917a6305">linkedin.com/in/lim-gi-hong-5917a6305</a></span><span class="sep">|</span>
+    <span><a href="https://github.com/alvinlgh23">github.com/alvinlgh23</a></span>
+  </div>
+  <p class="summary">
+    Applied Economics undergraduate at Universiti Malaya who builds market models in Python and SQL across FX, equities and
+    on-chain data. Two of them run live and refresh themselves every day; each states its assumptions and limits openly.
+  </p>
+</header>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><span><span class="title">Universiti Malaya</span> — Bachelor of Economics (Applied Economics)</span><span class="date">2023 – 2028 (expected)</span></div>
+</div>
+<div class="entry">
+  <div class="row"><span><span class="title">Kolej Tingkatan Enam Sri Istana</span> — STPM · Anugerah Pelajar Cemerlang</span><span class="date">2020 – 2022</span></div>
+</div>
+
+<h2>Projects</h2>
+
+<div class="entry">
+  <div class="row"><span><span class="title">SGD-NEER Shadow Model</span> <span class="meta">· Python, pandas, SciPy, GitHub Actions</span></span></div>
+  <div class="links"><a href="https://neer.alvin-lim.com">neer.alvin-lim.com</a> · <a href="https://github.com/alvinlgh23/SGD-NEER-shadow-model">github.com/alvinlgh23/SGD-NEER-shadow-model</a></div>
+  <ul>
+    <li>Rebuilt Singapore's undisclosed trade-weighted S$NEER basket with a Frankel-Wei regression on 12 currencies (R² 0.93 on weekly SGD moves) and a rolling 104-week estimate.</li>
+    <li>Reconstructed the MAS policy band from every Monetary Policy Statement; inferred weights cut days outside a ±2% band from 85% (hand-set weights) to 36%.</li>
+    <li>Found CNY's weight at about 8%, far below the 20% often assumed; USD (about 21%) and EUR (13–14%) carry the most.</li>
+    <li>Refreshes every weekday through GitHub Actions into an interactive, assumption-testing dashboard.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="title">Market Intelligence System (Chainstox)</span> <span class="meta">· Python, SEC filings, analyst estimates, LLM filing review, Next.js</span></span></div>
+  <div class="links"><a href="https://chainstox.alvin-lim.com">chainstox.alvin-lim.com</a></div>
+  <ul>
+    <li>Research terminal for a 13-company US watchlist: a reverse DCF backs out the 5-year sales growth each share price implies and compares it with reported growth and analysts' estimates; also covers sector rotation, macro data and on-chain crypto measures.</li>
+    <li>Shows six readings per company (valuation, fundamentals, estimate revisions, macro, money flow, crowding) kept separate rather than blended into one score, and splits each 3-month price move into market, sector, macro and company parts.</li>
+    <li>Flags operating signals from SEC filings, such as receivables or inventory outgrowing sales; LLM notes on each filing are checked against the source and kept out of every reading.</li>
+    <li>Backtested sector and market signals (rank IC, t-statistics, hit rates) and removed those with no information; also tested 8 sector-rotation calls over 27 years and reports that none beat chance.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="title">KOSPI Signal Monitor</span> <span class="meta">· Python, econometrics</span></span><span class="date">2026</span></div>
+  <div class="links"><a href="https://github.com/alvinlgh23/KOSPI_Signal_Monitor">github.com/alvinlgh23/KOSPI_Signal_Monitor</a></div>
+  <ul>
+    <li>Tested 5 candidate drivers of the KOSPI (chipmakers, the won, consumer names, K-pop agencies, foreign buying) with Granger causality, rolling correlation and OLS across 4 horizons, from 3 months to 2 years.</li>
+    <li>Tracks 20 export product groups monthly from Korea's trade ministry releases; semiconductor factors ranked as the dominant short-term driver in the sample.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="title">Individual Autonomous Firm (IAF) Framework</span> <span class="meta">· independent research paper</span></span><span class="date">2026</span></div>
+  <ul>
+    <li>Conceptual paper on how AI and digital infrastructure could let individuals operate as economic firms.</li>
+  </ul>
+</div>
+
+<h2>Work Experience</h2>
+<div class="compact">
+  <div class="entry">
+    <div class="row"><span><span class="title">Sales Executive</span> — PetGuard Malaysia</span><span class="date">2025 – Present</span></div>
+  </div>
+  <div class="entry">
+    <div class="row"><span><span class="title">AI Trainer</span> — Outlier (remote)</span><span class="date">2025</span></div>
+    <ul><li>Evaluated AI-generated answers for reasoning quality and consistency through structured prompt testing.</li></ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><span class="title">Event Operations &amp; Production Crew</span> — concerts and live events</span><span class="date">2022 – Present</span></div>
+    <ul><li>Setup, logistics and live-show support for Coldplay: Music of the Spheres, Taylor Swift: The Eras Tour, TREASURE HELLO Tour and Neon Music Festival.</li></ul>
+  </div>
+  <div class="entry">
+    <div class="row"><span><span class="title">Sales Assistant</span> — Watsons; Eu Yan Sang</span><span class="date">2022</span></div>
+  </div>
+</div>
+
+<h2>Leadership &amp; Activities</h2>
+<div class="compact">
+  <div class="entry">
+    <div class="row"><span><span class="title">Candidate, Faculty of Business &amp; Economics Student Election</span> — Universiti Malaya (NewGen)</span><span class="date">2024</span></div>
+  </div>
+  <div class="entry">
+    <div class="row"><span><span class="title">Secretariat, KMUM Deepavali Event</span> — Universiti Malaya</span><span class="date">2024</span></div>
+  </div>
+  <div class="entry">
+    <div class="row"><span><span class="title">Participant, UMFA Investment Competition</span> — UM Finance Association</span><span class="date">2024</span></div>
+    <ul><li>Built and presented an investment thesis under time limits.</li></ul>
+  </div>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Programming:</b> Python (pandas, NumPy, SciPy), SQL (Dune Analytics), R, EViews, SPSS, GitHub Actions</p>
+  <p><b>Methods:</b> Econometrics (OLS, Granger causality, rolling regression), FX and macro, on-chain analytics, equity valuation</p>
+  <p><b>Languages:</b> English, Malay, Mandarin (fluent); Korean (basic, King Sejong Institute 1B)</p>
+  <p><b>Interests:</b> Classical guitar (Trinity Grade 5; Bronze, Malaysia Guitar Festival); Korean culture (IN2KOREA volunteer, 2026)</p>
+</div>
+
+</body>
+</html>
