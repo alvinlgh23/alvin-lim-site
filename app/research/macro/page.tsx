@@ -52,7 +52,7 @@ export default function MacroeconomicsPage() {
       <Section label="Featured" title="SGD-NEER Shadow Model">
         <Prose>
           <p>
-            An independent attempt to understand Singapore&apos;s exchange-rate-based monetary framework by building a geometric trade-weighted SGD index across observable partner currencies and estimating a reference policy band.
+            An independent attempt to understand Singapore&apos;s exchange-rate-based monetary framework by inferring the basket from 12 currencies, building a chain-linked SGD index from it and rebuilding the policy band from MAS&apos;s dated statements.
           </p>
         </Prose>
 
@@ -77,8 +77,8 @@ export default function MacroeconomicsPage() {
 
         <NumberedList
           items={[
-            "Trade-weighted geometric index across observable bilateral SGD crosses",
-            "Rolling policy center estimation, fixed reference band, and vol-adjusted stress band",
+            "Basket weights inferred from FX data with a rolling 104-week Frankel-Wei regression",
+            "A ±2% band that follows the dated MAS calendar of slope changes and re-centres",
             "A strict distinction between independent proxy weights and undisclosed MAS data"
           ]}
         />

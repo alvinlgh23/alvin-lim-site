@@ -39,7 +39,7 @@
     "facts": [
       ["12", "currencies in the inferred basket"],
       ["0.93", "R² of the basket against weekly SGD moves"],
-      ["85% → 37%", "days outside a ±2% band: hand-set weights vs inferred"]
+      ["67% → 1%", "days outside a ±2% band: hand-set weights vs inferred"]
     ],
     "steps": [
       [
@@ -52,13 +52,13 @@
       ],
       [
         "Rebuild the policy band",
-        "The band follows the dated MAS policy calendar: the slope changes on slope dates and the band re-centres on re-centre dates. After the last re-centre (July 2022) nothing is fitted, so time spent outside the band is a real test of the slope assumptions."
+        "The band follows the dated MAS policy calendar: the slope changes on slope dates and the band re-centres on re-centre dates. After the last re-centre (October 2022) nothing is fitted, so time spent outside the band is a real test of the slope assumptions."
       ]
     ],
     "findings": [
       "USD and EUR carry the largest inferred weights, about 21% and 13–14%.",
-      "CNY sits far below the 20% often assumed: about 8% over the full sample and about 4% in the latest window, partly because it moves so closely with USD.",
-      "Most of the remaining time outside the band falls in late 2022 to 2024, when the index sits about 0.5–1% above the estimated upper edge."
+      "CNY sits far below the 20% often assumed: about 8% over the full sample and about 3% in the latest window, partly because it moves so closely with USD.",
+      "Since the October 2022 re-centre the proxy stayed inside the ±2% band up to 22 December 2026, and the 9 days outside all fall in June and July 2022."
     ],
     "whyItMatters": "Singapore runs monetary policy through the exchange rate instead of an interest rate, and keeps the basket and band undisclosed. A transparent proxy makes that framework something you can actually look at and test.",
     "whatILearned": "Good modelling sometimes means stating clearly what cannot be known, and building the test so the model can be visibly wrong.",

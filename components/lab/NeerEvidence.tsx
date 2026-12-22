@@ -145,7 +145,7 @@ export function NeerEvidence() {
               <span className="text-white">2 · Build the index.</span> A chain-linked geometric index of the SGD crosses, using the rolling weights lagged one day — no look-ahead.
             </li>
             <li>
-              <span className="text-white">3 · Draw the band.</span> Follow MAS&apos;s dated statements: change the slope on slope dates, re-centre on re-centre dates. After the last re-centre (July 2022) the band has no fitted parameters, so time outside it is a real test.
+              <span className="text-white">3 · Draw the band.</span> Follow MAS&apos;s dated statements: change the slope on slope dates, re-centre on re-centre dates. After the last re-centre (October 2022) the band has no fitted parameters, so time outside it is a real test.
             </li>
           </ol>
           <p className="mt-5 text-[13px] leading-relaxed text-white/40">

@@ -107,62 +107,62 @@ export const RESEARCH_CASE_STUDIES: Record<string, ResearchCaseStudyRecord> = {
       "Because Singapore is a small, open economy where import prices heavily influence domestic inflation, the exchange rate serves as the primary intermediate target of monetary policy. Studying this framework in practice requires building an observable shadow proxy while remaining rigorous about what is estimated versus what is official."
     ],
     approach: [
-      "The SGD-NEER Shadow Model constructs a transparent, trade-weighted geometric index of observable SGD bilateral exchange rates across Singapore's major trading partners.",
-      "Using historical overlap windows, the script estimates a baseline policy center and plots both a fixed reference band and a volatility-adjusted stress band to observe where the proxy sits relative to its recent trajectory."
+      "The SGD-NEER Shadow Model treats the basket as something to estimate, not assume. It lets exchange-rate data decide how much each of 12 currencies matters, and keeps a hand-set basket only as a comparison.",
+      "The band is held to the same standard. Instead of following the proxy's recent trend, it is tied to what MAS announced and when, so the proxy is free to break out of it, and time spent outside shows where the assumptions fall short."
     ],
     methodology: [
       {
-        layer: "Step 01 · Observable Bilateral FX Basket",
-        focus: "Major trading-partner currency crosses against SGD",
-        signals: "Observable FX pairs including USD, CNY, MYR, EUR, JPY, TWD, IDR, and regional peers via public market feeds",
-        interpretation: "Forms the raw bilateral exchange-rate inputs across Singapore's primary trade relationships."
+        layer: "Step 01 · Basket Estimation",
+        focus: "Which currencies the Singapore dollar moves with",
+        signals: "Weekly returns of SGD and 12 currencies (USD, CNY, MYR, EUR, JPY, KRW, TWD, IDR, THB, AUD, INR, GBP), each measured in Swiss francs (CHF)",
+        interpretation: "A larger coefficient means a closer co-movement. It is an inference about the basket, not a disclosure, and currencies that move together, such as USD and CNY, are hard to separate."
       },
       {
-        layer: "Step 02 · Trade-Weighted Geometric Index",
-        focus: "Proxy basket weighting and log-return aggregation",
-        signals: "Normalized proxy trade weights applied to bilateral log returns",
-        interpretation: "Produces a continuous Shadow S$NEER index where a higher level indicates broad Singapore dollar appreciation."
+        layer: "Step 02 · Index Construction",
+        focus: "One line for broad Singapore dollar strength",
+        signals: "Daily SGD crosses, weighted by a 104-week estimate that is re-run every four weeks and applied from the next day",
+        interpretation: "A rising index means the Singapore dollar is strengthening against the basket as a whole, which can differ from what USD/SGD alone shows."
       },
       {
-        layer: "Step 03 · Policy Center & Band Estimation",
-        focus: "Approximating the moving policy corridor",
-        signals: "Rolling trend estimation for the proxy center, +/-2% fixed reference band, and 21-day annualized volatility stress band",
-        interpretation: "Visualizes whether the SGD proxy is trading near the upper bound, center, or lower bound of its estimated corridor."
+        layer: "Step 03 · Band Position",
+        focus: "Where the proxy sits against the MAS calendar",
+        signals: "Dated slope changes and re-centres, an assumed slope for each period and a ±2% half-width",
+        interpretation: "The reading is the distance from the estimated centre: upper half, lower half or outside. It depends on the assumed width and centre, so the dashboard shows how it changes when they move."
       }
     ],
     system: {
       architectureSummary:
-        "A self-contained Python analytical model using yfinance and Matplotlib that constructs a geometric trade-weighted SGD index, computes rolling volatility and band distance metrics, and generates visual policy-band diagnostic charts.",
-      stack: ["Python", "yfinance", "Matplotlib", "FX Data Series"],
+        "A Python project that downloads FX quotes, estimates the basket, builds the index and writes the results to a data file. GitHub Actions reruns it every weekday, and an interactive dashboard on Cloudflare Pages recomputes the band in the browser as the assumptions change.",
+      stack: ["Python", "pandas", "NumPy", "SciPy", "yfinance", "GitHub Actions", "Plotly.js"],
       inputs: [
-        "Observable bilateral FX exchange rate series (USD/SGD and cross rates)",
-        "Transparent proxy trade-weight configuration",
-        "Rolling window parameters for center estimation and 21-day realized volatility"
+        "Daily Yahoo Finance quotes: SGD crosses for the index, and USD-quoted rates for the regression",
+        "The dated MAS policy calendar: when the slope changed and when the band was re-centred",
+        "Assumed slope sizes and a ±2% default half-width"
       ],
       pipelineSteps: [
-        "Download and align overlapping daily FX close series across basket currencies",
-        "Compute weighted geometric index and daily log returns",
-        "Estimate rolling policy center, fixed reference band, and volatility-adjusted band",
-        "Output snapshot table of proxy basket contributions and multi-panel policy band chart"
+        "Run the tests, download the quotes and remove one-day spikes that reverse the next day",
+        "Estimate the basket on the full sample and on rolling windows, then build an index for each set of weights",
+        "Export the indices, calendar, weights and reference readings to a data file, committed when it changes",
+        "Recompute the band in the browser, check it against the Python readings and redraw when a control moves"
       ]
     },
     output: {
-      format: "Shadow S$NEER Snapshot Console & Multi-Panel Policy Band Chart",
+      format: "Interactive Dashboard & Daily Data File",
       sampleHeader: "SHADOW S$NEER PROXY // INDEPENDENT MONETARY FRAMEWORK STUDY",
       sampleLines: [
-        ["Index Formulation", "Trade-weighted geometric SGD index across observable partner currencies"],
-        ["Basket Components", "USD · CNY · MYR · EUR · JPY · TWD · IDR proxy weights"],
-        ["Band Diagnostics", "Estimated policy center + Fixed (+/-2%) reference band + Vol-adjusted stress band"],
-        ["Volatility Metric", "21-day annualized volatility computed from Shadow_NEER_Log_Return"],
+        ["Index Formulation", "Chain-linked geometric index of 12 SGD crosses, set to 100 at the start of 2022"],
+        ["Basket Components", "USD · CNY · MYR · EUR · JPY · KRW · TWD · IDR · THB · AUD · INR · GBP"],
+        ["Band Diagnostics", "Estimated centre, ±2% band, position against the centre and share of days outside"],
+        ["Sensitivity", "The same readings under other band widths and centre levels"],
         ["Official Distinction", "Independent educational proxy — strictly distinct from official MAS S$NEER series"]
       ],
       interpretationNote:
         "This model is an independent educational and analytical proxy. It does not replicate or claim knowledge of undisclosed Monetary Authority of Singapore (MAS) parameters."
     },
     limitations: [
-      "The Monetary Authority of Singapore (MAS) does not publicly disclose the official currency basket composition, exact bilateral trade weights, policy band center, slope, or band width.",
-      "Proxy weights in this model are independent approximations for educational and analytical exploration; they are not official MAS weights.",
-      "Daily Yahoo Finance FX closing series can exhibit timestamp misalignment across Asian, European, and North American trading sessions."
+      "The Monetary Authority of Singapore (MAS) does not publicly disclose the official currency basket composition, exact bilateral trade weights, policy band centre, slope, or band width.",
+      "The inferred weights, slope sizes and ±2% width are estimates, not MAS figures, and a small shift in the centre changes today's reading.",
+      "Yahoo Finance quotes can be stale or noisy for restricted currencies (CNY, KRW, TWD, INR, IDR), and closes in Asia and the West do not line up, which is why the regression uses weekly returns."
     ],
     githubUrl: "https://github.com/alvinlgh23/SGD-NEER-shadow-model",
     liveUrl: "https://neer.alvin-lim.com",
