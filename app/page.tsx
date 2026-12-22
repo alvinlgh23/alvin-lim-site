@@ -88,10 +88,13 @@ export default function HomePage() {
       <SiteNav />
       <HomeHero />
 
-      {/* The product shot */}
-      <section data-shortcut="Live model" className="mx-auto max-w-[1240px] px-5 md:px-8">
-        <AppWindow />
-      </section>
+      {/* The product shot. While tilted, the window can be a few pixels wider than the screen, so this
+          full-width wrapper clips at the screen edge (clip, not hidden: it adds no scroll box). */}
+      <div className="overflow-x-clip">
+        <section data-shortcut="Live model" className="mx-auto max-w-[1240px] px-5 md:px-8">
+          <AppWindow />
+        </section>
+      </div>
 
       {/* At a glance */}
       <Reveal id="glance" shortcut="At a glance" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 pt-32 md:px-8 md:pt-44">
