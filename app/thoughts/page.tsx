@@ -36,7 +36,7 @@ const ESSAY_NOTES = [
   },
   {
     code: "NOTE 004 // DIRECTION & SYSTEMS",
-    title: "Choosing evidence-driven work over political theater",
+    title: "Why I chose evidence-driven work over student politics",
     category: "JOURNEY",
     excerpt:
       "Moving from law to economics—and later stepping away from student politics after the 2024 campus election—clarified the kind of work I want to do: quiet, analytical, and grounded in evidence.",
