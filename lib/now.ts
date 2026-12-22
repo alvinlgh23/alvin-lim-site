@@ -15,7 +15,7 @@ export type NowItem = {
 };
 
 export const NOW = {
-  updated: "2026-12-06",
+  updated: "2026-12-22",
 
   running: [
     {
@@ -57,7 +57,7 @@ export const NOW = {
     },
     {
       title: "The first track-record check",
-      note: "The Market Intelligence System's valuation readings get their first one-month score against the S&P 500 on 22 December.",
+      note: "The Market Intelligence System's first valuation readings reach their one-month mark on 22 December. No score against the S&P 500 shows until 20 readings from 10 companies have run their full window.",
       href: "/lab/market-intelligence-system"
     }
   ] satisfies NowItem[],

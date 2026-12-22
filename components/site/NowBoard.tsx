@@ -12,6 +12,7 @@ type Live = {
   nextMas: string;
   exportMonth: string;
   exportNextMonth: string;
+  exportDue: string;
   chipShare: number;
   chipYoy: number;
 };
@@ -24,15 +25,18 @@ function useLive() {
         const b = computeBand(n, n.modes[n.meta.default_mode].index, n.meta.default_band_pct);
         const last = e.months.length - 1;
         const chip = e.items.find((it) => it.en === "Semiconductors")!.series[last];
+        // MOTIR publishes a month's figures on the 1st of the following month.
         const [y, m] = e.months[last].split("-").map(Number);
-        const next = `${m === 12 ? y + 1 : y}-${String((m % 12) + 1).padStart(2, "0")}`;
+        const next = new Date(Date.UTC(y, m, 1));
+        const due = new Date(Date.UTC(y, m + 1, 1));
         setLive({
           neerGap: b.gap,
           neerZone: zoneText(b.gap, n.meta.default_band_pct),
           neerAsOf: n.meta.last_date,
           nextMas: n.meta.next_review,
           exportMonth: monthLabel(e.months[last]),
-          exportNextMonth: monthLabel(next),
+          exportNextMonth: next.toLocaleString("en-GB", { month: "long", timeZone: "UTC" }),
+          exportDue: longDate(due.toISOString().slice(0, 10)),
           chipShare: chip.v / e.total[last].v,
           chipYoy: chip.yoy
         });
@@ -118,7 +122,7 @@ export function NowBoard() {
     {
       title: "Next Korea export release",
       status: "scheduled",
-      note: live ? `${live.exportNextMonth} figures, due early next month from MOTIR.` : "Next month's figures from MOTIR.",
+      note: live ? `${live.exportNextMonth} figures, due ${live.exportDue} from MOTIR.` : "Next month's figures from MOTIR.",
       href: "/lab/projects/kospi-signal-monitor"
     },
     ...NOW.reading
