@@ -12,7 +12,7 @@ import {
 import { SmartphoneTradingDiagram } from "@/components/SmartphoneTradingDiagram";
 
 export const metadata: Metadata = {
-  title: "Markets & Valuation | Alvin Lim — A Personal Archive",
+  title: "Markets & Valuation",
   description:
     "What is the market pricing in? And what might it be missing? Research into valuation, market structure, technology, and second-hand market experiments."
 };

@@ -9,15 +9,9 @@ import { TiltCard } from "@/components/lab/TiltCard";
 import { MIS_SCREENS } from "@/components/lab/misScreens";
 
 export const metadata: Metadata = {
-  title: "Market Intelligence System — Chainstox Lab",
+  title: "Market Intelligence System",
   description:
-    "A research terminal for a watchlist of US companies: what changed, where the price and the business disagree, and which readings have earned trust. Live at chainstox.alvin-lim.com.",
-  openGraph: {
-    title: "Chainstox — Market Intelligence System",
-    description: "Is the price telling the truth? A research terminal for a watchlist of US companies. Live at chainstox.alvin-lim.com.",
-    url: "https://alvin-lim.com/lab/market-intelligence-system",
-    type: "website"
-  }
+    "A research terminal for a watchlist of US companies: what changed, where the price and the business disagree, and which readings have earned trust. Live at chainstox.alvin-lim.com."
 };
 
 

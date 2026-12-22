@@ -4,7 +4,7 @@ import { VERIFIED_DESTINATIONS } from "@/lib/archive-data";
 import { ContactForm } from "@/components/site/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact | Alvin Lim — A Personal Archive",
+  title: "Contact",
   description:
     "Let's get in touch. If you'd like to talk about research, technology, a project, or something interesting, feel free to reach out."
 };

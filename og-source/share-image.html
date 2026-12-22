@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+  Source of public/og.png, the image shown when a link to the site is shared. To rebuild it after editing:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+    --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=10000 \
+    --screenshot=public/og.png og-source/share-image.html
+-->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden; position: relative;
+    background: #08090A; color: #F7F8F8;
+    font-family: "Google Sans Flex", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wash { position: absolute; left: 50%; top: -260px; width: 1100px; height: 620px; transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.09), transparent 65%); }
+  .text { position: absolute; left: 90px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  h1 { margin: 0; font-size: 124px; line-height: 1; font-weight: 500; letter-spacing: -0.045em; }
+  .study { margin: 30px 0 0; font-size: 42px; letter-spacing: -0.015em; color: rgba(255,255,255,0.62); }
+  .about { margin: 74px 0 0; display: flex; align-items: center; gap: 18px; font-size: 30px; color: rgba(255,255,255,0.88); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: #7EE2A8; }
+  .mark { position: absolute; right: 96px; top: 205px; width: 220px; height: 220px; border-radius: 48px; background: #000;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.35), 0 0 40px 6px rgba(255,255,255,0.28), 0 0 120px 30px rgba(255,255,255,0.14); }
+  .mark svg { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+  <div class="wash"></div>
+  <div class="text">
+    <h1>Alvin Lim</h1>
+    <p class="study">Economics, Universiti Malaya</p>
+    <p class="about"><span class="dot"></span>Live market models and research on FX and equities</p>
+  </div>
+  <!-- The sign from the home page: a rising line inside a rounded square. -->
+  <div class="mark">
+    <svg viewBox="0 0 100 100">
+      <path d="M22 68 L42 48 L56 60 L78 34" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="78" cy="34" r="4.5" fill="#fff"/>
+    </svg>
+  </div>
+</body>
+</html>

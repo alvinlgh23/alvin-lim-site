@@ -13,7 +13,7 @@ import {
 } from "@/components/Gallery";
 
 export const metadata: Metadata = {
-  title: "Research Collection | Alvin Lim — A Personal Archive",
+  title: "Research",
   description: "Research into technology, markets, and the systems connecting them."
 };
 

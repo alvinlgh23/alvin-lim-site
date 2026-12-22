@@ -12,7 +12,7 @@ import {
 } from "@/components/Gallery";
 
 export const metadata: Metadata = {
-  title: "Technology & Semiconductors | Alvin Lim — A Personal Archive",
+  title: "Technology & Semiconductors",
   description:
     "From smartphones to silicon: mobile SoC evolution, chip architecture, and the economics of the semiconductor industry."
 };

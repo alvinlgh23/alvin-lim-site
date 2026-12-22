@@ -6,7 +6,7 @@ import { VERIFIED_DESTINATIONS } from "@/lib/archive-data";
    One phone screen, the same photo, facts and look as the card in their hand. */
 
 export const metadata: Metadata = {
-  title: "Alvin Lim — Card",
+  title: "Card",
   description: "Economics at Universiti Malaya. I turn messy things into systems, starting with markets. CV, contact and LinkedIn.",
   robots: { index: false }
 };

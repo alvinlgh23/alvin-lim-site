@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: ProjectPageProps) {
   const project = getProject(slug);
 
   return {
-    title: project ? `${project.name} | Chainstox Lab` : "Chainstox Lab",
+    title: project ? project.name : "Chainstox Lab",
     description: project ? `${project.tagline} ${project.description}` : undefined
   };
 }

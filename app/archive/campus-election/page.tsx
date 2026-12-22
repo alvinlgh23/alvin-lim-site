@@ -13,7 +13,7 @@ import {
 } from "@/components/Gallery";
 
 export const metadata: Metadata = {
-  title: "Campus Election 2024 | Personal Archive — Alvin Lim",
+  title: "Campus Election 2024",
   description:
     "On the campaign trail: Universiti Malaya · November 2024. Historical record of standing as a student representative candidate for the Faculty of Business and Economics."
 };

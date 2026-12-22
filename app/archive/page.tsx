@@ -3,7 +3,7 @@ import { IndexRow, NextRoom, PageIntro, PageShell, Section } from "@/components/
 import { ARCHIVE_COLLECTION_ENTRIES } from "@/lib/archive-data";
 
 export const metadata: Metadata = {
-  title: "Personal Archive | Alvin Lim — A Personal Archive",
+  title: "Archive",
   description:
     "A few things outside the usual categories. A collection of experiences, places, and interests that have shaped different parts of my life."
 };

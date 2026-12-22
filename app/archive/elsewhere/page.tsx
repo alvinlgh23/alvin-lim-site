@@ -16,7 +16,7 @@ import {
 } from "@/components/Gallery";
 
 export const metadata: Metadata = {
-  title: "Elsewhere | Personal Archive — Alvin Lim",
+  title: "Elsewhere",
   description:
     "Elsewhere, for a while. Work & Travel in Atlantic City, urban field notes, and personal interests."
 };

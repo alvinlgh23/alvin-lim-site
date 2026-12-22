@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Facts, NextRoom, PageIntro, PageShell, Plate, Prose, Quote, Section } from "@/components/Gallery";
 
 export const metadata: Metadata = {
-  title: "Behind the Scenes | Personal Archive — Alvin Lim",
+  title: "Behind the Scenes",
   description:
     "Before the lights come on. A collection of moments from events, productions, and the work that happens away from the spotlight."
 };

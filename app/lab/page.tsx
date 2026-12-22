@@ -12,7 +12,7 @@ import { Reveal } from "@/components/lab/Reveal";
 import { getProject, projectHref, type Project } from "@/lib/projects";
 
 export const metadata: Metadata = {
-  title: "Chainstox Lab — Research systems for reading markets",
+  title: "Chainstox Lab",
   description:
     "Chainstox Lab builds research systems for reading markets: the Market Intelligence System, the SGD-NEER Shadow Model and the KOSPI Signal Monitor, all running on real data."
 };

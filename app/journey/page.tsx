@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LinkRow, NextRoom, PageIntro, PageShell, Prose, Section, TextLink } from "@/components/Gallery";
 
 export const metadata: Metadata = {
-  title: "Journey | Alvin Lim — A Personal Archive",
+  title: "Journey",
   description:
     "Chronological milestones across education, hardware curiosity, work & travel, and independent market research."
 };

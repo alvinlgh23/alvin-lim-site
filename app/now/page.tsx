@@ -3,7 +3,7 @@ import { NextRoom, PageIntro, PageShell } from "@/components/Gallery";
 import { NowBoard } from "@/components/site/NowBoard";
 
 export const metadata: Metadata = {
-  title: "Now | Alvin Lim",
+  title: "Now",
   description: "What's running, what I'm tracking and reading, and what comes next — a live status board."
 };
 

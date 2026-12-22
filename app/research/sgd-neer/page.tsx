@@ -5,7 +5,7 @@ import { RESEARCH_CASE_STUDIES } from "@/lib/archive-data";
 const study = RESEARCH_CASE_STUDIES["sgd-neer"];
 
 export const metadata: Metadata = {
-  title: `${study.title} | Research Case Study — Alvin Lim`,
+  title: "SGD-NEER Case Study",
   description: study.shortDescription
 };
 

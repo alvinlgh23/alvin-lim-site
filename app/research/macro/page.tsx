@@ -12,7 +12,7 @@ import {
 } from "@/components/Gallery";
 
 export const metadata: Metadata = {
-  title: "Macroeconomics & Monetary Systems | Alvin Lim — A Personal Archive",
+  title: "Macroeconomics & Monetary Systems",
   description:
     "Understanding the bigger picture: an exploration of exchange rates, monetary systems, liquidity, and the economic conditions shaping financial markets."
 };

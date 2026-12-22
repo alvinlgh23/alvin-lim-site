@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LinkRow, NextRoom, PageIntro, PageShell, Plate, Prose, Section, TextLink } from "@/components/Gallery";
 
 export const metadata: Metadata = {
-  title: "Education & Direction | Personal Archive — Alvin Lim",
+  title: "Education & Direction",
   description:
     "A different way of understanding systems: a five-part autobiographical essay on transitioning from law at UKM to economics at Universiti Malaya."
 };
