@@ -2,19 +2,20 @@
 
 import { useState } from "react";
 
-const TOPICS = ["Research", "Collaboration", "Other"] as const;
+const TOPICS = ["Internship", "Research", "Collaboration", "Other"] as const;
 type Topic = (typeof TOPICS)[number];
 
 const PLACEHOLDER: Record<Topic, string> = {
+  Internship: "Which role or team is it, and when would it start?",
   Research: "Which model or question caught your eye — MIS, SGD-NEER, Korea, valuation?",
   Collaboration: "What are you building, and where could I help?",
-  Other: "Anything at all — internships, a question, or just hello."
+  Other: "Anything at all — a question, or just hello."
 };
 
 /* The site is static, so the form composes the email in the visitor's own mail app,
    with the topic and message filled in. Nothing is stored or sent by the site. */
 export function ContactForm({ email }: { email: string }) {
-  const [topic, setTopic] = useState<Topic>("Research");
+  const [topic, setTopic] = useState<Topic>("Internship");
   const [name, setName] = useState("");
   const [from, setFrom] = useState("");
   const [message, setMessage] = useState("");

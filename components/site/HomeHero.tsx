@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 
@@ -55,7 +56,7 @@ function GlowMark() {
 
   return (
     <div
-      className="relative flex h-[300px] w-[300px] items-center justify-center [perspective:900px] md:h-[420px] md:w-[420px]"
+      className="relative flex h-[clamp(160px,calc(100svh-500px),270px)] w-[clamp(160px,calc(100svh-500px),270px)] items-center justify-center [perspective:900px] sm:h-[300px] sm:w-[300px] md:h-[420px] md:w-[420px]"
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse") return;
         const r = e.currentTarget.getBoundingClientRect();
@@ -139,7 +140,7 @@ function GlowMark() {
 
 export function HomeHero() {
   return (
-    <section data-shortcut="Top" className="relative mx-auto grid min-h-[calc(100svh-64px)] max-w-[1240px] items-center gap-10 px-5 pb-16 pt-10 md:px-8 lg:grid-cols-[1.45fr_0.9fr_0.6fr] lg:gap-6">
+    <section data-shortcut="Top" className="relative mx-auto grid min-h-[calc(100svh-64px)] max-w-[1240px] items-center gap-4 px-5 pb-16 pt-6 sm:gap-10 sm:pt-10 md:px-8 lg:grid-cols-[1.45fr_0.9fr_0.6fr] lg:gap-6">
       <div className="order-2 lg:order-1">
         <p style={{ animationDelay: "0.1s" }} className="rise-in text-[15px] text-white/50">
           Alvin Lim · Economics, Universiti Malaya
@@ -153,7 +154,13 @@ export function HomeHero() {
         <p style={{ animationDelay: "0.28s" }} className="rise-in mt-5 text-[19px] text-white/55 sm:text-[21px]">
           Markets are where I started.
         </p>
-        <div style={{ animationDelay: "0.35s" }} className="rise-in mt-9 flex flex-wrap gap-3">
+        <p style={{ animationDelay: "0.32s" }} className="rise-in mt-4">
+          <Link href="/contact" className="inline-flex items-start gap-2.5 text-[15px] leading-snug text-[#F7F8F8]/85 transition hover:text-white sm:text-[16px]">
+            <span aria-hidden="true" className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#7EE2A8]" />
+            <span>I&apos;m looking for a macro, FX or equity research internship →</span>
+          </Link>
+        </p>
+        <div style={{ animationDelay: "0.35s" }} className="rise-in mt-7 flex flex-wrap gap-3 sm:mt-9">
           <a
             href="/cv/Alvin-Lim-CV.pdf"
             download="Alvin-Lim-CV.pdf"
