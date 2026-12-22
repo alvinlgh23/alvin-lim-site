@@ -40,7 +40,7 @@ const CHRONOLOGY = [
     title: "Concert Crew & a Music-Video Role",
     location: "Malaysia & Singapore",
     summary:
-      "Worked as crew on Taylor Swift's The Eras Tour in Singapore (2024), Jay Chou's concerts in Malaysia (2023 and 2024), Coldplay in Malaysia (2024), and the 9Wave music festival at Sunway (2023), among many other shows — handling pre-show setup and stage transitions — and stepped in front of the camera for a small role in a music video.",
+      "Worked as crew on Taylor Swift's The Eras Tour in Singapore (2024), Jay Chou's concerts in Malaysia (2023 and 2024), Coldplay in Malaysia (2023), and the 9Wave music festival at Sunway (2023), among many other shows — handling pre-show setup and stage transitions — and stepped in front of the camera for a small role in a music video.",
     links: [{ label: "Behind the Scenes Collection", href: "/archive/behind-the-scenes" }]
   },
   {

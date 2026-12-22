@@ -88,7 +88,7 @@ export default function BehindTheScenesPage() {
         lede="A collection of moments from events, productions, and the work that happens away from the spotlight."
       >
         <p className="mt-8 max-w-[62ch] text-base leading-relaxed text-graphite md:text-lg">
-          I&apos;ve worked as crew on Taylor Swift&apos;s The Eras Tour in Singapore (2024), Jay Chou&apos;s concerts in Malaysia (2023 and 2024), Coldplay in Malaysia (2024), and the 9Wave music festival at Sunway (2023) — and many other shows besides.
+          I&apos;ve worked as crew on Taylor Swift&apos;s The Eras Tour in Singapore (2024), Jay Chou&apos;s concerts in Malaysia (2023 and 2024), Coldplay in Malaysia (2023), and the 9Wave music festival at Sunway (2023) — and many other shows besides.
         </p>
       </PageIntro>
 
