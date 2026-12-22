@@ -29,7 +29,7 @@ const config: Config = {
         "lab-surface": "#151717"
       },
       fontFamily: {
-        serif: ["var(--font-serif)", "Newsreader", "Iowan Old Style", "Palatino Linotype", "Georgia", "serif"],
+        serif: ["var(--font-serif)", "Iowan Old Style", "Palatino Linotype", "Georgia", "serif"],
         sans: ["var(--font-sans)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "JetBrains Mono", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"]
       },
