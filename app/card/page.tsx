@@ -26,7 +26,7 @@ export default function CardPage() {
         className="pointer-events-none absolute left-1/2 top-[-160px] h-[460px] w-[760px] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.10),transparent_65%)]"
       />
       <main className="relative mx-auto flex min-h-[100svh] max-w-[440px] flex-col px-5 pb-8 pt-6">
-        <header className="rise-in flex items-center justify-between">
+        <header className="flex items-center justify-between">
           <span className="flex items-center gap-2.5 text-[16px] font-semibold tracking-[-0.02em]">
             <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" aria-hidden="true">
               <rect x="1" y="1" width="22" height="22" rx="6" fill="#F7F8F8" />
