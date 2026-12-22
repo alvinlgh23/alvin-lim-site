@@ -10,7 +10,7 @@ export function SmartphoneTradingDiagram() {
             Retrospective reconstruction of a two-step upward trade hypothesis in secondary smartphone markets.
           </p>
         </div>
-        <span className="archival-mono border border-rule bg-ivory px-2.5 py-1 text-[10px] text-charcoal">
+        <span className="archival-mono rounded-lg border border-white/[0.08] bg-white/[0.025] px-2.5 py-1 text-[10px] text-charcoal">
           OUTCOME: STEP 01 COMPLETED · STEP 02 HALTED
         </span>
       </div>
@@ -18,10 +18,10 @@ export function SmartphoneTradingDiagram() {
       {/* Desktop horizontal sequence / Mobile vertical sequence */}
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_0.85fr_1fr_0.95fr_1fr] lg:items-center">
         {/* Node 1: iPhone 5 */}
-        <div className="border border-ink/20 bg-ivory p-5">
+        <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
           <div className="flex items-center justify-between">
             <span className="archival-mono text-[10px] text-muted">ASSET 01 / STARTING DEVICE</span>
-            <span className="archival-mono border border-rule px-1.5 py-0.5 text-[10px] text-charcoal">
+            <span className="archival-mono rounded-lg border border-rule px-2 py-0.5 text-[10px] text-charcoal">
               iOS · 16GB
             </span>
           </div>
@@ -55,21 +55,21 @@ export function SmartphoneTradingDiagram() {
 
         {/* Connector 1: Solid line for successful trade */}
         <div className="flex flex-col items-center justify-center py-2 lg:py-0">
-          <span className="archival-mono mb-2 inline-flex items-center gap-1.5 bg-ink px-2.5 py-1 text-[10px] text-ivory">
-            <span className="h-1.5 w-1.5 rounded-full bg-ivory" />
+          <span className="archival-mono mb-2 inline-flex items-center gap-1.5 rounded-lg bg-[#F7F8F8] px-2.5 py-1 text-[10px] text-[#08090A]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#08090A]" />
             SUCCESSFUL EXCHANGE
           </span>
           {/* Desktop solid horizontal arrow */}
           <div className="hidden w-full items-center lg:flex" aria-hidden="true">
-            <div className="h-[2px] w-full bg-ink" />
-            <svg viewBox="0 0 12 12" className="-ml-1 h-3.5 w-3.5 shrink-0 text-ink" fill="currentColor">
+            <div className="h-[2px] w-full bg-white/60" />
+            <svg viewBox="0 0 12 12" className="-ml-1 h-3.5 w-3.5 shrink-0 text-white/60" fill="currentColor">
               <path d="M2 1L10 6L2 11V1Z" />
             </svg>
           </div>
           {/* Mobile solid vertical arrow */}
           <div className="flex flex-col items-center lg:hidden" aria-hidden="true">
-            <div className="h-8 w-[2px] bg-ink" />
-            <svg viewBox="0 0 12 12" className="-mt-1 h-3.5 w-3.5 text-ink" fill="currentColor">
+            <div className="h-8 w-[2px] bg-white/60" />
+            <svg viewBox="0 0 12 12" className="-mt-1 h-3.5 w-3.5 text-white/60" fill="currentColor">
               <path d="M1 2L6 10L11 2H1Z" />
             </svg>
           </div>
@@ -79,10 +79,10 @@ export function SmartphoneTradingDiagram() {
         </div>
 
         {/* Node 2: Samsung Galaxy Note 3 */}
-        <div className="border border-ink/25 bg-ivory p-5">
+        <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
           <div className="flex items-center justify-between">
             <span className="archival-mono text-[10px] text-muted">ASSET 02 / INTERMEDIATE DEVICE</span>
-            <span className="archival-mono border border-ember/40 bg-ember/10 px-1.5 py-0.5 text-[10px] text-ember">
+            <span className="archival-mono rounded-lg border border-ember/40 bg-ember/10 px-2 py-0.5 text-[10px] text-ember">
               CONDITION CONSTRAINT
             </span>
           </div>
@@ -121,7 +121,7 @@ export function SmartphoneTradingDiagram() {
 
         {/* Connector 2: Dashed line for unsuccessful trade attempt */}
         <div className="flex flex-col items-center justify-center py-2 lg:py-0">
-          <span className="archival-mono mb-2 inline-flex items-center gap-1.5 border border-ember/50 bg-ember/10 px-2.5 py-1 text-[10px] text-ember">
+          <span className="archival-mono mb-2 inline-flex items-center gap-1.5 rounded-lg border border-ember/50 bg-ember/10 px-2.5 py-1 text-[10px] text-ember">
             <span className="h-1.5 w-1.5 rounded-full bg-ember" />
             UNSUCCESSFUL EXCHANGE ATTEMPT
           </span>
@@ -144,10 +144,10 @@ export function SmartphoneTradingDiagram() {
         </div>
 
         {/* Node 3: iPhone 6 */}
-        <div className="border border-dashed border-ink/30 bg-ivory/50 p-5 opacity-85">
+        <div className="rounded-2xl border border-dashed border-white/20 p-5">
           <div className="flex items-center justify-between">
             <span className="archival-mono text-[10px] text-muted">ASSET 03 / TARGET DEVICE</span>
-            <span className="archival-mono border border-rule px-1.5 py-0.5 text-[10px] text-muted">
+            <span className="archival-mono rounded-lg border border-rule px-2 py-0.5 text-[10px] text-muted">
               UNREACHED
             </span>
           </div>
@@ -203,7 +203,7 @@ export function SmartphoneTradingDiagram() {
       <figcaption className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-4 text-xs text-muted">
         <div className="flex flex-wrap items-center gap-6">
           <span className="inline-flex items-center gap-2">
-            <span className=" inline-block h-[2px] w-6 bg-ink" />
+            <span className="inline-block h-[2px] w-6 bg-white/60" />
             <span className="archival-mono text-[10px]">→ SOLID LINE: COMPLETED EXCHANGE</span>
           </span>
           <span className="inline-flex items-center gap-2">
