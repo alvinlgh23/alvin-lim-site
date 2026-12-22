@@ -26,7 +26,7 @@ export default function ElsewherePage() {
         image="/photos/elsewhere/hollywood.webp"
         imagePosition="50% 60%"
         imageTall
-        back={{ href: "/archive", label: "Archive" }}
+        back={{ href: "/journey", label: "Journey" }}
         eyebrow="Elsewhere"
         title="Elsewhere, for a while."
         lede="Working in unfamiliar places, walking through cities, and keeping track of personal interests outside formal study and market research."

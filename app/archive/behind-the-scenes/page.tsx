@@ -82,7 +82,7 @@ export default function BehindTheScenesPage() {
       <PageIntro
         image="/photos/behind-the-scenes/pre-show-stage.webp"
         imagePosition="50% 45%"
-        back={{ href: "/archive", label: "Archive" }}
+        back={{ href: "/journey", label: "Journey" }}
         eyebrow="Behind the Scenes"
         title="Before the lights come on."
         lede="A collection of moments from events, productions, and the work that happens away from the spotlight."
@@ -114,7 +114,7 @@ export default function BehindTheScenesPage() {
         </Section>
       ))}
 
-      <NextRoom href="/archive/elsewhere" label="Next in the archive" title="Elsewhere" />
+      <NextRoom href="/archive/elsewhere" label="Next story" title="Elsewhere" />
     </PageShell>
   );
 }

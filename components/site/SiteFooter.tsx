@@ -26,7 +26,6 @@ const COLS = [
     links: [
       ["Now", "/now"],
       ["Thoughts", "/thoughts"],
-      ["Archive", "/archive"],
       ["Contact", "/contact"]
     ]
   }

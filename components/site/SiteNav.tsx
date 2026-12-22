@@ -9,7 +9,6 @@ const LINKS = [
   { label: "Research", href: "/research" },
   { label: "Lab", href: "/lab" },
   { label: "Journey", href: "/journey" },
-  { label: "Archive", href: "/archive" },
   { label: "Now", href: "/now" },
   { label: "Contact", href: "/contact" }
 ];
@@ -36,7 +35,9 @@ export function SiteNav() {
     };
   }, [open]);
 
-  const active = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  // The four stories keep their /archive/... addresses but belong to Journey.
+  const active = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`) || (href === "/journey" && pathname.startsWith("/archive/"));
 
   return (
     <>

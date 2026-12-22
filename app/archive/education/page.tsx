@@ -13,7 +13,7 @@ export default function EducationDirectionPage() {
       <PageIntro
         image="/photos/education/um-2023.webp"
         imagePosition="50% 30%"
-        back={{ href: "/archive", label: "Archive" }}
+        back={{ href: "/journey", label: "Journey" }}
         eyebrow="Education & Direction"
         title="A different way of understanding systems."
         lede="An essay in five parts: from an early ambition, through law, into economics."
@@ -96,7 +96,7 @@ export default function EducationDirectionPage() {
         </LinkRow>
       </Section>
 
-      <NextRoom href="/archive/campus-election" label="Next in the archive" title="Campus Election" />
+      <NextRoom href="/archive/campus-election" label="Next story" title="Campus Election" />
     </PageShell>
   );
 }

@@ -14,7 +14,6 @@ const PAGES = [
   "/lab",
   "/lab/market-intelligence-system",
   "/journey",
-  "/archive",
   "/archive/education",
   "/archive/campus-election",
   "/archive/behind-the-scenes",

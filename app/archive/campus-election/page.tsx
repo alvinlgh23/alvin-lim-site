@@ -24,7 +24,7 @@ export default function CampusElectionPage() {
       <PageIntro
         image="/photos/campus-election/speech.webp"
         imagePosition="50% 35%"
-        back={{ href: "/archive", label: "Archive" }}
+        back={{ href: "/journey", label: "Journey" }}
         eyebrow="Campus Election · November 2024"
         title="On the campaign trail."
         lede="Standing as a student representative candidate for the Faculty of Business and Economics at Universiti Malaya."
@@ -134,7 +134,7 @@ export default function CampusElectionPage() {
         </LinkRow>
       </Section>
 
-      <NextRoom href="/archive/behind-the-scenes" label="Next in the archive" title="Behind the Scenes" />
+      <NextRoom href="/archive/behind-the-scenes" label="Next story" title="Behind the Scenes" />
     </PageShell>
   );
 }

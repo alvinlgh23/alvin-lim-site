@@ -66,9 +66,9 @@ export const SITE_IDENTITY = {
       indexCode: "PILLAR I"
     },
     {
-      name: "Archive",
+      name: "Journey",
       tagline: "How I got here.",
-      href: "/archive",
+      href: "/journey",
       indexCode: "PILLAR II"
     },
     {

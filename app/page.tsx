@@ -145,7 +145,7 @@ export default function HomePage() {
 
       {/* Life */}
       <Reveal id="life" shortcut="Beyond the desk" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 pb-32 pt-32 md:px-8 md:pt-44">
-        <SectionHead kicker="Beyond the desk" title="The rest of the story." href="/archive" cta="Archive" />
+        <SectionHead kicker="Beyond the desk" title="The rest of the story." href="/journey" cta="Journey" />
         <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {LIFE.map((l) => (
             <Link key={l.title} href={l.href} className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.025] p-1.5 transition hover:border-white/20">

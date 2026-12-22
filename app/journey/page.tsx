@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
-import { LinkRow, NextRoom, PageIntro, PageShell, Prose, Section, TextLink } from "@/components/Gallery";
+import { IndexRow, LinkRow, NextRoom, PageIntro, PageShell, Prose, Section, TextLink } from "@/components/Gallery";
+import { ARCHIVE_COLLECTION_ENTRIES } from "@/lib/archive-data";
 
 export const metadata: Metadata = {
   title: "Journey",
   description:
-    "Chronological milestones across education, hardware curiosity, work & travel, and independent market research."
+    "The longer stories and a timeline: education, campus life, event work, travel and independent market research."
+};
+
+const STORY_LABELS: Record<string, string> = {
+  education: "Essay",
+  "campus-election": "Nov 2024",
+  "behind-the-scenes": "Productions",
+  elsewhere: "Field journal"
 };
 
 const CHRONOLOGY = [
@@ -82,8 +90,14 @@ export default function JourneyPage() {
         imagePosition="50% 30%"
         eyebrow="Journey"
         title="When things happened."
-        lede="The same story as the archive, in order. Each stop links to the place where it is told in full."
+        lede="The longer stories first, then the timeline. Each stop links to the place where it is told in full."
       />
+
+      <Section label="Stories" title="Four stories, told in full.">
+        {ARCHIVE_COLLECTION_ENTRIES.map((story) => (
+          <IndexRow key={story.slug} href={story.route} title={story.title} note={story.summary} meta={STORY_LABELS[story.slug]} />
+        ))}
+      </Section>
 
       {CHRONOLOGY.map((item) => (
         <Section key={item.title} label={item.period} title={item.title}>
