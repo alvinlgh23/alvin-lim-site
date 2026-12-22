@@ -40,7 +40,7 @@ export function SmartphoneTradingDiagram() {
               <circle cx="24" cy="78" r="3.5" stroke="currentColor" strokeWidth="1.2" />
             </svg>
             <div>
-              <h4 className="editorial-serif text-xl font-medium text-ink">iPhone 5 · 16GB</h4>
+              <h3 className="editorial-serif text-xl font-medium text-ink">iPhone 5 · 16GB</h3>
               <p className="mt-1 text-xs leading-relaxed text-graphite">
                 Higher brand value retention in the local second-hand market despite older release generation.
               </p>
@@ -104,7 +104,7 @@ export function SmartphoneTradingDiagram() {
               <line x1="36" y1="58" x2="43" y2="65" stroke="#E63600" strokeWidth="1.2" />
             </svg>
             <div>
-              <h4 className="editorial-serif text-xl font-medium text-ink">Samsung Galaxy Note 3</h4>
+              <h3 className="editorial-serif text-xl font-medium text-ink">Samsung Galaxy Note 3</h3>
               <p className="mt-1 text-xs leading-relaxed text-graphite">
                 Newer flagship specification tier, but physical condition was not particularly good.
               </p>
@@ -183,7 +183,7 @@ export function SmartphoneTradingDiagram() {
               <circle cx="25" cy="80" r="3.5" stroke="currentColor" strokeWidth="1.2" />
             </svg>
             <div>
-              <h4 className="editorial-serif text-xl font-medium text-charcoal">iPhone 6 · 16GB</h4>
+              <h3 className="editorial-serif text-xl font-medium text-charcoal">iPhone 6 · 16GB</h3>
               <p className="mt-1 text-xs leading-relaxed text-graphite">
                 Intended second-step upgrade target. The theoretical brand spread could not overcome device-specific friction.
               </p>

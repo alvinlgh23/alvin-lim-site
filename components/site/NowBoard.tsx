@@ -99,7 +99,7 @@ function Column({ label, hint, items, live }: { label: string; hint: string; ite
     <div>
       <div className="mb-3 flex items-baseline justify-between border-b border-white/[0.08] pb-3">
         <p className="text-[15px] font-medium text-[#F7F8F8]">{label}</p>
-        <p className="text-[12px] text-white/40">{hint}</p>
+        <p className="text-[12px] text-quiet">{hint}</p>
       </div>
       <div className="grid gap-3">
         {items.map((it) => (
@@ -130,7 +130,7 @@ export function NowBoard() {
 
   return (
     <div>
-      <div className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-white/45">
+      <div className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-quiet">
         <span className="inline-flex items-center gap-2 text-white/70">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#7EE2A8] opacity-70" />

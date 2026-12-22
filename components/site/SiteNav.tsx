@@ -106,7 +106,7 @@ export function SiteNav() {
             {[{ label: "Home", href: "/" }, ...LINKS].map((l) => (
               <Link key={l.href} href={l.href} className="flex items-center justify-between border-b border-white/[0.08] py-4 text-2xl tracking-[-0.02em] text-[#F7F8F8]">
                 {l.label}
-                <span className="text-white/35">→</span>
+                <span className="text-quiet">→</span>
               </Link>
             ))}
           </motion.nav>

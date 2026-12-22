@@ -70,13 +70,13 @@ export function WorkGrid({ items }: { items: WorkItem[] }) {
             ) : (
               <div className="px-7 pt-7">
                 <p className="text-[3.6rem] font-medium leading-none tracking-[-0.05em] text-[#F7F8F8]">{w.stat?.[0]}</p>
-                <p className="mt-2 max-w-[24ch] text-sm text-white/45">{w.stat?.[1]}</p>
+                <p className="mt-2 max-w-[24ch] text-sm text-quiet">{w.stat?.[1]}</p>
               </div>
             )}
             <div className="p-7">
-              <p className="text-[13px] text-white/45">{w.kicker}</p>
+              <p className="text-[13px] text-quiet">{w.kicker}</p>
               <p className="mt-2 text-xl font-medium tracking-[-0.03em] text-[#F7F8F8] md:text-2xl">
-                {w.title} <span className="inline-block text-white/40 transition group-hover:translate-x-1 group-hover:text-white">→</span>
+                {w.title} <span className="inline-block text-quiet transition group-hover:translate-x-1 group-hover:text-white">→</span>
               </p>
               <p className="mt-2 text-[15px] leading-relaxed text-white/55">{w.note}</p>
               {reading && !w.image ? (

@@ -38,7 +38,7 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
             <p className="text-[17px] font-semibold tracking-[-0.02em]">Alvin Lim</p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/50">
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/60">
               Economics at Universiti Malaya. I turn messy things into systems, starting with markets.
             </p>
           </div>
@@ -48,7 +48,7 @@ export function SiteFooter() {
               <ul className="mt-4 space-y-2.5">
                 {col.links.map(([label, href]) => (
                   <li key={href}>
-                    <Link href={href} className="text-sm text-white/50 transition hover:text-[#F7F8F8]">
+                    <Link href={href} className="text-sm text-white/60 transition hover:text-[#F7F8F8]">
                       {label}
                     </Link>
                   </li>
@@ -57,7 +57,7 @@ export function SiteFooter() {
             </div>
           ))}
         </div>
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 text-[13px] text-white/40">
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 text-[13px] text-quiet">
           <p>
             © {new Date().getFullYear()} Alvin Lim · Kuala Lumpur
             <span className="ml-4 hidden md:inline">

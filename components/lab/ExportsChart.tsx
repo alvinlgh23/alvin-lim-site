@@ -36,7 +36,7 @@ export function ExportsChart() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">{monthLabel(data.months[i])}</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-quiet">{monthLabel(data.months[i])}</p>
           <p className="mt-1 text-2xl font-medium tracking-tight text-white md:text-3xl">
             {usd(part.v)}
             <span className="ml-3 text-base text-white/55">
@@ -44,7 +44,7 @@ export function ExportsChart() {
               {part.yoy.toFixed(1)}% y/y
             </span>
           </p>
-          <p className="mt-1 text-sm text-white/45">
+          <p className="mt-1 text-sm text-quiet">
             {Math.round((part.v / total.v) * 100)}% of all exports ({usd(total.v)}, {total.yoy > 0 ? "+" : ""}
             {total.yoy.toFixed(1)}% y/y)
           </p>
@@ -96,12 +96,12 @@ export function ExportsChart() {
                   style={{ height: `${(p / t) * 100}%`, opacity: active ? 1 : 0.7 }}
                 />
               </div>
-              <span className="mt-2 hidden font-mono text-[10px] text-white/35 sm:block">{monthLabel(m).split(" ")[0]}</span>
+              <span className="mt-2 hidden font-mono text-[10px] text-quiet sm:block">{monthLabel(m).split(" ")[0]}</span>
             </button>
           );
         })}
       </div>
-      <p className="mt-4 text-xs text-white/35">
+      <p className="mt-4 text-xs text-quiet">
         Source: MOTIR monthly export releases (20 major items). Bars: total exports; white: {view.item.en}.
       </p>
     </div>

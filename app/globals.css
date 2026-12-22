@@ -8,6 +8,9 @@
   --font-serif: var(--font-display), "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", Georgia, serif;
   --font-sans: var(--font-body), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* The faintest colour for text that has to be read: at least 4.5:1 on every dark background the site uses.
+     Fainter white is for decoration only. */
+  --fg-quiet: rgba(255, 255, 255, 0.5);
 }
 
 * {
@@ -259,7 +262,7 @@ a {
 .site {
   --fg: #F7F8F8;
   --fg-2: rgba(247, 248, 248, 0.68);
-  --fg-3: rgba(247, 248, 248, 0.45);
+  --fg-3: var(--fg-quiet);
   --line: rgba(255, 255, 255, 0.08);
   font-family: var(--font-grotesk), "Helvetica Neue", Arial, sans-serif;
   background: #08090A;

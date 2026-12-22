@@ -83,7 +83,7 @@ export function NeerBandChart({ compact = false }: { compact?: boolean }) {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">{longDate(data.dates[i])}</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-quiet">{longDate(data.dates[i])}</p>
           <p className="mt-1 text-2xl font-medium tracking-tight text-white md:text-3xl">
             {model.index[i].toFixed(2)}
             <span className={`ml-3 text-base ${Math.abs(dev) > band ? "text-[#FF8A5B]" : "text-white/55"}`}>
@@ -123,13 +123,13 @@ export function NeerBandChart({ compact = false }: { compact?: boolean }) {
         {model.ticks.map((t) => (
           <g key={t.v}>
             <line x1={PAD.l} x2={W - PAD.r} y1={t.y} y2={t.y} stroke="rgba(255,255,255,0.06)" />
-            <text x={PAD.l - 10} y={t.y + 4} textAnchor="end" className="fill-white/35 font-mono text-[11px]">
+            <text x={PAD.l - 10} y={t.y + 4} textAnchor="end" className="fill-quiet font-mono text-[11px]">
               {t.v}
             </text>
           </g>
         ))}
         {model.years.map((yr) => (
-          <text key={yr.label} x={yr.x} y={H - 10} className="fill-white/35 font-mono text-[11px]">
+          <text key={yr.label} x={yr.x} y={H - 10} className="fill-quiet font-mono text-[11px]">
             {yr.label}
           </text>
         ))}

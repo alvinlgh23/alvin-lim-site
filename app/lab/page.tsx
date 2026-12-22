@@ -64,7 +64,7 @@ function LiveSystem({ project, chart }: { project: Project; chart: React.ReactNo
       <ol className="mt-10 grid gap-6 md:grid-cols-3">
         {project.steps.map(([title, body], k) => (
           <li key={title} className="border-t border-white/[0.1] pt-5">
-            <p className="font-mono text-xs text-white/35">0{k + 1}</p>
+            <p className="font-mono text-xs text-quiet">0{k + 1}</p>
             <h4 className="mt-2 text-lg font-medium">{title}</h4>
             <p className="mt-2 line-clamp-4 text-[14.5px] leading-relaxed text-white/50">{body}</p>
           </li>
@@ -110,7 +110,7 @@ function LiveSystem({ project, chart }: { project: Project; chart: React.ReactNo
             Source on GitHub ↗
           </a>
         ) : null}
-        <p className="ml-auto text-[13px] text-white/40">{project.cadence}</p>
+        <p className="ml-auto text-[13px] text-quiet">{project.cadence}</p>
       </div>
     </article>
   );
@@ -155,7 +155,7 @@ export default function LabPage() {
                 latest version adds a dated feed of what changed, AI notes checked against each filing, and a forward-only track
                 record.
               </p>
-              <Link href="/lab/market-intelligence-system#origin" className="mt-3 inline-flex text-[14px] text-white/45 transition hover:text-white">
+              <Link href="/lab/market-intelligence-system#origin" className="mt-3 inline-flex text-[14px] text-quiet transition hover:text-white">
                 It began as a three-tab spreadsheet — see where it started →
               </Link>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -204,7 +204,7 @@ export default function LabPage() {
           </div>
 
           <div className="relative mt-16">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">How it works</p>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-quiet">How it works</p>
             <h3 className="mt-3 max-w-3xl text-3xl font-medium leading-[1.08] tracking-[-0.03em] md:text-[2.6rem]">
               Four steps from a noisy market to the few things worth your time.
             </h3>
@@ -217,14 +217,14 @@ export default function LabPage() {
 
       {/* Three live cards from the Lab's research models */}
       <Reveal className="mx-auto max-w-[1400px] px-5 pt-32 md:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">More from the lab</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-quiet">More from the lab</p>
         <h2 className="mb-10 mt-4 max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-5xl">The research models behind it.</h2>
         <DemoCards />
       </Reveal>
 
       {/* The two research models, each running live on this page */}
       <Reveal id="live" shortcut="Live models" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-32 md:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">Live from the lab</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-quiet">Live from the lab</p>
         <h2 className="mt-4 max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-6xl">
           Not screenshots. The models, running.
         </h2>
@@ -248,14 +248,14 @@ export default function LabPage() {
             ["Systems", "over isolated signals."]
           ].map(([a, b]) => (
             <p key={a} className="text-3xl font-medium leading-tight tracking-[-0.02em] md:text-4xl">
-              {a} <span className="text-white/40">{b}</span>
+              {a} <span className="text-quiet">{b}</span>
             </p>
           ))}
         </div>
       </Reveal>
 
       <footer className="border-t border-white/[0.08]">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 py-10 text-sm text-white/40 md:px-8">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 py-10 text-sm text-quiet md:px-8">
           <p>Chainstox Lab · research interfaces, not financial advice.</p>
           <div className="flex gap-6">
             <Link href="/" className="transition hover:text-white">

@@ -60,9 +60,9 @@ export function NeerEvidence() {
             ]
           ].map(([k, v, n]) => (
             <div key={k} className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
-              <p className="text-[13px] text-white/45">{k}</p>
+              <p className="text-[13px] text-quiet">{k}</p>
               <p className="mt-2 text-3xl font-medium tracking-[-0.04em] text-[#F7F8F8]">{v}</p>
-              <p className="mt-2 text-[13px] leading-snug text-white/45">{n}</p>
+              <p className="mt-2 text-[13px] leading-snug text-quiet">{n}</p>
             </div>
           ))}
         </div>
@@ -71,7 +71,7 @@ export function NeerEvidence() {
       {/* Weights */}
       <div>
         <p className="text-[15px] font-medium text-[#F7F8F8]">The inferred basket, with 95% intervals</p>
-        <p className="mt-1 text-[14px] text-white/45">
+        <p className="mt-1 text-[14px] text-quiet">
           Frankel-Wei regression of weekly SGD returns on each currency, all in CHF. The bar is the estimate; the thin line its 95% interval.
         </p>
         <div className="mt-5 grid gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
@@ -86,7 +86,7 @@ export function NeerEvidence() {
                 />
               </div>
               <span className="text-right font-mono text-white/60">
-                {(w.coef * 100).toFixed(1)}% <span className="text-white/35">± {(w.ci * 100).toFixed(1)}</span>
+                {(w.coef * 100).toFixed(1)}% <span className="text-quiet">± {(w.ci * 100).toFixed(1)}</span>
               </span>
             </div>
           ))}
@@ -96,12 +96,12 @@ export function NeerEvidence() {
       {/* Before each statement */}
       <div>
         <p className="text-[15px] font-medium text-[#F7F8F8]">Where the dollar sat before each MAS move</p>
-        <p className="mt-1 max-w-[70ch] text-[14px] text-white/45">
+        <p className="mt-1 max-w-[70ch] text-[14px] text-quiet">
           Position against the estimated centre one month (20 trading days) before each statement, the largest gap in the three months before it, and how many of those days sat outside the band.
         </p>
         <div className="mt-5 overflow-x-auto rounded-2xl border border-white/[0.08] bg-white/[0.025]">
           <table className="w-full min-w-[640px] text-left text-[14px]">
-            <thead className="text-[12px] text-white/45">
+            <thead className="text-[12px] text-quiet">
               <tr className="border-b border-white/[0.08]">
                 <th className="px-5 py-3 font-normal">Statement</th>
                 <th className="px-5 py-3 font-normal">Move</th>
@@ -116,7 +116,7 @@ export function NeerEvidence() {
                   <td className="whitespace-nowrap px-5 py-3 text-white/80">{longDate(e.date)}</td>
                   <td className="px-5 py-3 text-white/70">
                     {MOVE[e.action] ?? e.action}
-                    {!e.verified ? <span className="ml-2 rounded-full border border-white/15 px-2 py-0.5 text-[11px] text-white/45">unverified</span> : null}
+                    {!e.verified ? <span className="ml-2 rounded-full border border-white/15 px-2 py-0.5 text-[11px] text-quiet">unverified</span> : null}
                   </td>
                   <td className={`px-5 py-3 text-right font-mono ${e.at20 !== null && Math.abs(e.at20) > view.bandPct ? "text-[#FF8A5B]" : "text-white/80"}`}>{pct(e.at20)}</td>
                   <td className={`px-5 py-3 text-right font-mono ${e.peak !== null && Math.abs(e.peak) > view.bandPct ? "text-[#FF8A5B]" : "text-white/80"}`}>{pct(e.peak)}</td>
@@ -128,7 +128,7 @@ export function NeerEvidence() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 max-w-[78ch] text-[13px] leading-relaxed text-white/40">
+        <p className="mt-3 max-w-[78ch] text-[13px] leading-relaxed text-quiet">
           Read this as a description, not a forecast: the band is drawn from the announced statement dates, so it is anchored with hindsight. Orange marks a gap wider than the ±{view.bandPct}% band.
         </p>
       </div>
@@ -148,7 +148,7 @@ export function NeerEvidence() {
               <span className="text-white">3 · Draw the band.</span> Follow MAS&apos;s dated statements: change the slope on slope dates, re-centre on re-centre dates. After the last re-centre (October 2022) the band has no fitted parameters, so time outside it is a real test.
             </li>
           </ol>
-          <p className="mt-5 text-[13px] leading-relaxed text-white/40">
+          <p className="mt-5 text-[13px] leading-relaxed text-quiet">
             MAS discloses none of the basket, weights, centre, slope or width — every number here is an estimate. Slope sizes are analyst-style assumptions; only their direction comes from MAS statements.
           </p>
         </div>
@@ -166,12 +166,12 @@ export function NeerEvidence() {
               <li key={href}>
                 <a href={href} target="_blank" rel="noreferrer" className="group flex items-center justify-between gap-3 border-b border-white/[0.06] pb-2 text-white/75 transition hover:text-white">
                   {label}
-                  <span className="text-white/35 transition group-hover:text-white">↗</span>
+                  <span className="text-quiet transition group-hover:text-white">↗</span>
                 </a>
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-[13px] text-white/40">Data as of {longDate(data.meta.last_date)}.</p>
+          <p className="mt-4 text-[13px] text-quiet">Data as of {longDate(data.meta.last_date)}.</p>
         </div>
       </div>
     </div>

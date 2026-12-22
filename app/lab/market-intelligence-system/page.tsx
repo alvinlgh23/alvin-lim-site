@@ -88,7 +88,7 @@ export default function MarketIntelligenceSystemPage() {
       </section>
 
       <Reveal shortcut="How it works" className="mx-auto max-w-[1400px] px-5 pt-32 md:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">How it works</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-quiet">How it works</p>
         <h2 className="mt-4 max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-6xl">
           From a noisy market to the few things worth your time.
         </h2>
@@ -102,7 +102,7 @@ export default function MarketIntelligenceSystemPage() {
       </Reveal>
 
       <Reveal id="inside" shortcut="Inside" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-32 md:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">Inside</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-quiet">Inside</p>
         <h2 className="mt-4 max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-6xl">
           Six screens, one question: is the price telling the truth?
         </h2>
@@ -116,7 +116,7 @@ export default function MarketIntelligenceSystemPage() {
                 <div className="flex flex-1 flex-col p-6 md:p-8">
                   <div className="flex items-baseline justify-between">
                     <h3 className="text-2xl font-medium tracking-tight md:text-[1.8rem]">{sc.name}</h3>
-                    <span className="font-mono text-xs text-white/30">0{k + 1}</span>
+                    <span className="font-mono text-xs text-quiet">0{k + 1}</span>
                   </div>
                   <p className="mt-2 text-white/60">{sc.line}</p>
                   <ul className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-5 text-[15px] text-white/75">
@@ -135,7 +135,7 @@ export default function MarketIntelligenceSystemPage() {
       </Reveal>
 
       <Reveal id="new" shortcut="What's new" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-32 md:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">New in December 2026</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-quiet">New in December 2026</p>
         <h2 className="mt-4 max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-6xl">What changed in the latest version.</h2>
         <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] border border-white/[0.08] bg-white/[0.08] md:grid-cols-2 lg:grid-cols-3">
           {NEW_IN_DECEMBER.map(([title, body]) => (
@@ -148,7 +148,7 @@ export default function MarketIntelligenceSystemPage() {
       </Reveal>
 
       <Reveal id="origin" shortcut="Where it started" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-32 md:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">Where it started</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-quiet">Where it started</p>
         <h2 className="mt-4 max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] md:text-6xl">It began as a three-tab spreadsheet.</h2>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/55">
           A market snapshot — is the market still paying for the risk? — a ten-year return model, and a company DCF. The questions
@@ -191,7 +191,7 @@ export default function MarketIntelligenceSystemPage() {
       </Reveal>
 
       <footer className="border-t border-white/[0.08]">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 py-10 text-sm text-white/40 md:px-8">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 py-10 text-sm text-quiet md:px-8">
           <p>Chainstox · research interfaces, not financial advice.</p>
           <div className="flex gap-6">
             <Link href="/" className="transition hover:text-white">

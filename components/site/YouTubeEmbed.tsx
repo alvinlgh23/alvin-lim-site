@@ -52,7 +52,7 @@ export function YouTubeEmbed({ id, title, duration }: { id: string; title: strin
       </div>
       <figcaption className="flex flex-wrap items-center justify-between gap-2 px-3 pb-2 pt-3 text-sm text-white/55">
         <span>{title}</span>
-        <a href={`https://youtu.be/${id}`} target="_blank" rel="noreferrer" className="text-white/45 transition hover:text-white">
+        <a href={`https://youtu.be/${id}`} target="_blank" rel="noreferrer" className="text-quiet transition hover:text-white">
           Watch on YouTube ↗
         </a>
       </figcaption>

@@ -186,7 +186,7 @@ export function HomeHero() {
           <li key={r.href}>
             <a href={r.href} className="group inline-flex items-center gap-2 text-[17px] text-[#F7F8F8]/85 transition hover:text-white">
               {r.label}
-              <span className="text-white/35 opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100">→</span>
+              <span className="text-quiet opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100">→</span>
             </a>
           </li>
         ))}

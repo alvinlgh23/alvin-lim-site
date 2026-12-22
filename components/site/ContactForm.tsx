@@ -30,12 +30,12 @@ export function ContactForm({ email }: { email: string }) {
   };
 
   const field =
-    "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[16px] text-[#F7F8F8] placeholder:text-white/30 outline-none transition focus:border-white/35 focus:bg-white/[0.05]";
+    "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[16px] text-[#F7F8F8] placeholder:text-quiet outline-none transition focus:border-white/35 focus:bg-white/[0.05]";
 
   return (
     <form onSubmit={submit} className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 md:p-8">
       <fieldset>
-        <legend className="text-[13px] text-white/45">What would you like to talk about?</legend>
+        <legend className="text-[13px] text-quiet">What would you like to talk about?</legend>
         <div className="mt-3 flex flex-wrap gap-2" role="radiogroup">
           {TOPICS.map((t) => (
             <button
@@ -56,16 +56,16 @@ export function ContactForm({ email }: { email: string }) {
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-[13px] text-white/45">Name</span>
+          <span className="mb-1.5 block text-[13px] text-quiet">Name</span>
           <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={field} placeholder="Your name" />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-[13px] text-white/45">Your email (optional)</span>
+          <span className="mb-1.5 block text-[13px] text-quiet">Your email (optional)</span>
           <input value={from} onChange={(e) => setFrom(e.target.value)} type="email" autoComplete="email" className={field} placeholder="So I can reply" />
         </label>
       </div>
       <label className="mt-3 block">
-        <span className="mb-1.5 block text-[13px] text-white/45">Message</span>
+        <span className="mb-1.5 block text-[13px] text-quiet">Message</span>
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
@@ -80,7 +80,7 @@ export function ContactForm({ email }: { email: string }) {
         <button type="submit" className="rounded-full bg-[#F7F8F8] px-6 py-3 text-[15px] font-medium text-[#08090A] transition hover:bg-white">
           Write the email →
         </button>
-        <p className="text-[13px] text-white/40">
+        <p className="text-[13px] text-quiet">
           {opened ? "Your email app should be open with the message ready to send." : "Opens your email app with everything filled in."}
         </p>
       </div>

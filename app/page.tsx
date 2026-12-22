@@ -63,7 +63,7 @@ function SectionHead({ kicker, title, href, cta }: { kicker: string; title: stri
   return (
     <div className="flex flex-wrap items-end justify-between gap-6">
       <div>
-        <p className="text-[15px] text-white/45">{kicker}</p>
+        <p className="text-[15px] text-quiet">{kicker}</p>
         <h2 className="mt-3 max-w-[20ch] text-4xl font-medium leading-[1.04] tracking-[-0.045em] text-[#F7F8F8] md:text-[3.4rem]">{title}</h2>
       </div>
       {href ? (
@@ -111,7 +111,7 @@ export default function HomePage() {
               <dl className="mt-8">
                 {FACTS.map(([k, v]) => (
                   <div key={k} className="grid gap-1 border-t border-white/[0.08] py-4 sm:grid-cols-[7rem_1fr] sm:gap-6">
-                    <dt className="text-[14px] text-white/45">{k}</dt>
+                    <dt className="text-[14px] text-quiet">{k}</dt>
                     <dd className="text-[17px] text-[#F7F8F8]">{v}</dd>
                   </div>
                 ))}
@@ -164,7 +164,7 @@ export default function HomePage() {
               </div>
               <div className="px-4 pb-4 pt-4">
                 <p className="text-lg font-medium tracking-[-0.02em] text-[#F7F8F8]">
-                  {l.title} <span className="text-white/40 transition group-hover:text-white">→</span>
+                  {l.title} <span className="text-quiet transition group-hover:text-white">→</span>
                 </p>
                 <p className="mt-1 text-sm text-white/50">{l.note}</p>
               </div>

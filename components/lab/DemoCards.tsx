@@ -97,7 +97,7 @@ function TerminalCard({ facts }: { facts: Facts | null }) {
   const pct = Math.min(100, (step / 4) * 100);
   return (
     <div ref={ref} className="h-full p-6 font-mono text-[12.5px]">
-      <div className="flex items-center gap-2 text-white/40">
+      <div className="flex items-center gap-2 text-quiet">
         <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
@@ -112,9 +112,9 @@ function TerminalCard({ facts }: { facts: Facts | null }) {
           return (
             <div key={label} className="flex items-baseline justify-between gap-3 border-l border-white/10 pl-3">
               <span className="text-white/80">{label}</span>
-              <span className="text-white/35">
+              <span className="text-quiet">
                 {tag}
-                <span className={state === "done" ? "text-[#7EE2A8]" : state === "running" ? "text-[#8AB4FF]" : "text-white/30"}>
+                <span className={state === "done" ? "text-[#7EE2A8]" : state === "running" ? "text-[#8AB4FF]" : "text-quiet"}>
                   [{state}]
                 </span>
               </span>
@@ -148,7 +148,7 @@ function SparkCard() {
   return (
     <div ref={ref} className="flex h-full flex-col justify-between p-6">
       <div>
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">Shadow S$NEER · 2022 → today</p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-quiet">Shadow S$NEER · 2022 → today</p>
         <p className="mt-2 text-lg text-white">Singapore&apos;s hidden policy basket, rebuilt from public FX.</p>
       </div>
       <svg viewBox="0 0 300 120" className="mt-4 w-full overflow-visible">

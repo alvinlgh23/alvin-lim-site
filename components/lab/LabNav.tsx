@@ -89,7 +89,7 @@ export function LabNav() {
                     onClick={() => setOpen(false)}
                     className="group flex items-baseline gap-5 border-b border-white/[0.08] py-4 text-4xl font-medium tracking-tight text-white/80 transition hover:text-white md:text-6xl"
                   >
-                    <span className="font-mono text-xs text-white/30">0{k + 1}</span>
+                    <span className="font-mono text-xs text-quiet">0{k + 1}</span>
                     {link.label}
                     <span className="ml-auto text-2xl opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100">→</span>
                   </Link>

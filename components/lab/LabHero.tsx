@@ -35,7 +35,7 @@ export function LabHero() {
               Live
             </span>
             Market Intelligence System
-            <span className="text-white/45">now open</span>
+            <span className="text-quiet">now open</span>
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.08] transition group-hover:bg-white/[0.16]">↗</span>
           </Link>
         </motion.div>

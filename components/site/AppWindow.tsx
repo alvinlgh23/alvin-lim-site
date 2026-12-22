@@ -47,12 +47,12 @@ export function AppWindow() {
             ].map(([label, on]) => (
               <p
                 key={label as string}
-                className={`rounded-lg px-3 py-2 ${on ? "bg-white/[0.06] text-white" : "text-white/45"}`}
+                className={`rounded-lg px-3 py-2 ${on ? "bg-white/[0.06] text-white" : "text-quiet"}`}
               >
                 {label}
               </p>
             ))}
-            <p className="mt-6 px-3 text-[12px] leading-relaxed text-white/35">
+            <p className="mt-6 px-3 text-[12px] leading-relaxed text-quiet">
               Recomputed in your browser from the model&apos;s own data.
             </p>
           </aside>

@@ -58,7 +58,7 @@ export default function CardPage() {
               <span lang="zh-Hans" className="text-lg tracking-[0.06em] text-white/60">
                 林宜弘
               </span>
-              <span className="text-[11px] tracking-[0.16em] text-white/40">LIM GI HONG</span>
+              <span className="text-[11px] tracking-[0.16em] text-quiet">LIM GI HONG</span>
             </p>
           </div>
         </section>
@@ -70,7 +70,7 @@ export default function CardPage() {
         <dl className="rise-in mt-5 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-1 text-[14px]" style={{ animationDelay: "0.24s" }}>
           {FACTS.map(([k, v]) => (
             <div key={k} className="grid grid-cols-[4.2rem_1fr] gap-3 border-t border-white/10 py-2.5 first:border-t-0">
-              <dt className="text-white/45">{k}</dt>
+              <dt className="text-quiet">{k}</dt>
               <dd className="text-[#F7F8F8]">{v}</dd>
             </div>
           ))}

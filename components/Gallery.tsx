@@ -92,11 +92,13 @@ export function Section({
   id?: string;
   children: ReactNode;
 }) {
+  // Without a title the label is the section's only heading, so it keeps the outline in order.
+  const Label = title ? "p" : "h2";
   return (
     <section id={id} data-shortcut={label} className={`${WRAP} scroll-mt-24 pt-16 md:pt-24`}>
       <div className="grid gap-6 border-t border-white/[0.08] pt-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-3">
-          <p className="text-[13px] font-medium text-white/45 lg:sticky lg:top-24">{label}</p>
+          <Label className="text-[13px] font-medium text-quiet lg:sticky lg:top-24">{label}</Label>
         </div>
         <div className="min-w-0 lg:col-span-9">
           {title ? (
@@ -159,7 +161,7 @@ export function IndexRow({
       className={`${PANEL} group mb-3 grid gap-3 p-6 transition duration-300 last:mb-0 hover:border-white/20 hover:bg-white/[0.05] md:grid-cols-[1fr_auto] md:items-end md:gap-12 md:p-8`}
     >
       <div>
-        {meta ? <p className="mb-3 text-[13px] text-white/45">{meta}</p> : null}
+        {meta ? <p className="mb-3 text-[13px] text-quiet">{meta}</p> : null}
         <h3 className="text-2xl font-medium leading-tight tracking-[-0.03em] text-[#F7F8F8] md:text-[1.9rem]">{title}</h3>
         {note ? <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-white/55">{note}</p> : null}
       </div>
@@ -173,7 +175,7 @@ export function IndexRow({
 export function Entry({ title, meta, children }: { title: ReactNode; meta?: ReactNode; children?: ReactNode }) {
   return (
     <div className={`${PANEL} mb-3 p-6 last:mb-0 md:p-8`}>
-      {meta ? <p className="mb-3 text-[13px] text-white/45">{meta}</p> : null}
+      {meta ? <p className="mb-3 text-[13px] text-quiet">{meta}</p> : null}
       <h3 className="text-xl font-medium leading-snug tracking-[-0.025em] text-[#F7F8F8] md:text-[1.6rem]">{title}</h3>
       {children ? <div className="mt-4 max-w-[64ch] space-y-4 text-base leading-[1.75] text-white/62">{children}</div> : null}
     </div>
@@ -185,7 +187,7 @@ export function Facts({ items }: { items: Array<[string, ReactNode]> }) {
     <dl className="m-0 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {items.map(([term, value]) => (
         <div key={term} className={`${PANEL} p-5`}>
-          <dt className="text-[13px] text-white/45">{term}</dt>
+          <dt className="text-[13px] text-quiet">{term}</dt>
           <dd className="m-0 mt-2 text-[17px] leading-snug text-[#F7F8F8]">{value}</dd>
         </div>
       ))}
@@ -199,7 +201,7 @@ export function Quote({ children, cite }: { children: ReactNode; cite?: ReactNod
       <blockquote className="m-0 max-w-[28ch] text-3xl font-medium leading-[1.2] tracking-[-0.035em] text-[#F7F8F8] md:text-[2.6rem]">
         {children}
       </blockquote>
-      {cite ? <figcaption className="mt-6 text-sm text-white/45">{cite}</figcaption> : null}
+      {cite ? <figcaption className="mt-6 text-sm text-quiet">{cite}</figcaption> : null}
     </figure>
   );
 }
@@ -209,7 +211,7 @@ export function NumberedList({ items }: { items: ReactNode[] }) {
     <ol className="m-0 max-w-[70ch] list-none p-0">
       {items.map((item, idx) => (
         <li key={idx} className="grid grid-cols-[2.75rem_1fr] gap-4 border-t border-white/[0.08] py-4 text-base leading-relaxed text-white/68 first:border-t-0 first:pt-0">
-          <span className="pt-0.5 font-mono text-[13px] text-white/35">{String(idx + 1).padStart(2, "0")}</span>
+          <span className="pt-0.5 font-mono text-[13px] text-quiet">{String(idx + 1).padStart(2, "0")}</span>
           <span>{item}</span>
         </li>
       ))}
@@ -221,7 +223,7 @@ export function NextRoom({ href, label, title }: { href: string; label: string; 
   return (
     <div className={`${WRAP} pt-20`}>
       <Link href={href} className={`${PANEL} group block p-8 transition hover:border-white/20 hover:bg-white/[0.05] md:p-12`}>
-        <p className="text-[13px] text-white/45">{label}</p>
+        <p className="text-[13px] text-quiet">{label}</p>
         <p className="mt-3 flex items-end justify-between gap-6 text-3xl font-medium leading-none tracking-[-0.04em] text-[#F7F8F8] md:text-6xl">
           <span>{title}</span>
           <span aria-hidden="true" className="text-2xl text-white/40 transition group-hover:translate-x-1 group-hover:text-white md:text-4xl">

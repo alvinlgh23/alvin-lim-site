@@ -107,7 +107,7 @@ export function Shortcuts() {
               onClick={(e) => e.stopPropagation()}
             >
               <p className="text-[15px] font-medium">Keyboard shortcuts</p>
-              <p className="mt-5 text-[12px] text-white/40">On this page</p>
+              <p className="mt-5 text-[12px] text-quiet">On this page</p>
               <ul className="mt-2 space-y-1.5 text-[14px]">
                 {labels.length ? (
                   labels.map((l, i) => (
@@ -117,10 +117,10 @@ export function Shortcuts() {
                     </li>
                   ))
                 ) : (
-                  <li className="text-white/40">No sections here.</li>
+                  <li className="text-quiet">No sections here.</li>
                 )}
               </ul>
-              <p className="mt-5 text-[12px] text-white/40">Go to</p>
+              <p className="mt-5 text-[12px] text-quiet">Go to</p>
               <ul className="mt-2 space-y-1.5 text-[14px]">
                 {Object.entries(PAGES).map(([k, [, label]]) => (
                   <li key={k} className="flex items-center justify-between">
@@ -132,7 +132,7 @@ export function Shortcuts() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 text-[12px] text-white/35">Press ? or Esc to close.</p>
+              <p className="mt-5 text-[12px] text-quiet">Press ? or Esc to close.</p>
             </motion.div>
           </motion.div>
         ) : null}

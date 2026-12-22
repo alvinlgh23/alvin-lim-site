@@ -43,7 +43,7 @@ export function MisDemo({ height = "min(78vh, 820px)" }: { height?: string }) {
           {live ? (
             <>
               {!loaded ? (
-                <div className="absolute inset-0 flex items-center justify-center text-sm text-white/45">Loading the live terminal…</div>
+                <div className="absolute inset-0 flex items-center justify-center text-sm text-quiet">Loading the live terminal…</div>
               ) : null}
               <iframe
                 src={MIS_URL}

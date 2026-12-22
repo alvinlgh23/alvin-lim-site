@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: ProjectPageProps) {
 }
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">{children}</p>;
+  return <p className="font-mono text-xs uppercase tracking-[0.2em] text-quiet">{children}</p>;
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[1000px] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08),transparent_65%)]"
         />
         <div className="relative mx-auto max-w-[1400px]">
-          <Link href="/lab" className="text-sm text-white/45 transition hover:text-white">
+          <Link href="/lab" className="text-sm text-quiet transition hover:text-white">
             ← Chainstox Lab
           </Link>
           <div className="mt-8 flex flex-wrap gap-2">
@@ -128,7 +128,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <div className="rounded-[28px] border border-white/[0.08] bg-[#0B0B0C] p-6 md:p-10">
             <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="text-2xl font-medium tracking-tight md:text-3xl">{live.title}</h2>
-              <p className="text-[13px] text-white/40">{project.cadence}</p>
+              <p className="text-[13px] text-quiet">{project.cadence}</p>
             </div>
             {live.chart}
             {project.liveUrl ? (
@@ -170,7 +170,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <ol className="mt-12 grid gap-4 md:grid-cols-3">
           {project.steps.map(([title, body], k) => (
             <li key={title} className="flex flex-col rounded-[24px] border border-white/[0.08] bg-[#0B0B0C] p-7 md:p-8">
-              <span className="font-mono text-xs text-white/30">0{k + 1}</span>
+              <span className="font-mono text-xs text-quiet">0{k + 1}</span>
               <h3 className="mt-8 text-2xl font-medium tracking-tight">{title}</h3>
               <p className="mt-3 text-[15.5px] leading-relaxed text-white/60">{body}</p>
             </li>
@@ -218,7 +218,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               href={projectHref(p)}
               className="group rounded-[24px] border border-white/[0.08] bg-[#0B0B0C] p-7 transition hover:border-white/20 md:p-9"
             >
-              <p className="text-xs text-white/45">
+              <p className="text-xs text-quiet">
                 {p.kicker} · {p.liveLabel}
               </p>
               <h3 className="mt-4 text-2xl font-medium tracking-tight md:text-3xl">{p.name}</h3>
@@ -230,7 +230,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </Reveal>
 
       <footer className="border-t border-white/[0.08]">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 py-10 text-sm text-white/40 md:px-8">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 py-10 text-sm text-quiet md:px-8">
           <p>Chainstox Lab · research interfaces, not financial advice.</p>
           <div className="flex gap-6">
             <Link href="/" className="transition hover:text-white">

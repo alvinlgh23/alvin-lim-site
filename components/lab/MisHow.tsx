@@ -32,7 +32,7 @@ export function MisHow() {
           <div className="flex h-full flex-col p-7 md:p-9">
             <div className="flex items-start justify-between gap-4">
               <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-white/65">{s.tag}</span>
-              <span className="font-mono text-xs text-white/30">0{k + 1}</span>
+              <span className="font-mono text-xs text-quiet">0{k + 1}</span>
             </div>
             <h3 className="mt-10 text-2xl font-medium tracking-tight md:text-[1.8rem]">{s.title}</h3>
             <p className="mt-3 text-[15.5px] leading-relaxed text-white/60">{s.body}</p>

@@ -125,7 +125,7 @@ export function MisOrigin() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[460px] text-left text-[13.5px]">
             <thead>
-              <tr className="border-b border-white/[0.07] font-mono text-[11px] text-white/35">
+              <tr className="border-b border-white/[0.07] font-mono text-[11px] text-quiet">
                 <th className="w-12 px-3 py-2 font-normal">cell</th>
                 <th className="px-3 py-2 font-normal">item</th>
                 <th className="px-3 py-2 text-right font-normal">value</th>
@@ -135,10 +135,10 @@ export function MisOrigin() {
             <tbody>
               {TABS[tab].rows.map((c) => (
                 <tr key={c.ref} className="border-b border-white/[0.05] last:border-0">
-                  <td className="px-3 py-2 font-mono text-[11.5px] text-white/35">{c.ref}</td>
+                  <td className="px-3 py-2 font-mono text-[11.5px] text-quiet">{c.ref}</td>
                   <td className="px-3 py-2 text-white/80">
                     {c.label}
-                    {c.note ? <span className="ml-2 text-[11.5px] text-white/35">· {c.note}</span> : null}
+                    {c.note ? <span className="ml-2 text-[11.5px] text-quiet">· {c.note}</span> : null}
                   </td>
                   <td className="px-3 py-2 text-right font-mono text-white">{c.value ?? ""}</td>
                   <td className="px-3 py-2 font-mono text-[12px] text-[#8AB4FF]/85">{c.formula ?? ""}</td>
@@ -154,7 +154,7 @@ export function MisOrigin() {
               type="button"
               onClick={() => setTab(k)}
               className={`shrink-0 rounded-md px-3 py-1.5 text-[12.5px] transition ${
-                tab === k ? "bg-white/[0.1] text-white" : "text-white/45 hover:text-white/80"
+                tab === k ? "bg-white/[0.1] text-white" : "text-quiet hover:text-white/80"
               }`}
             >
               {t.name}
@@ -166,18 +166,18 @@ export function MisOrigin() {
       {/* The same formulas, live */}
       <div className="flex flex-col rounded-[28px] border border-white/[0.08] bg-[#0B0B0C] p-6 md:p-8">
         <p className="text-[15px] font-medium text-white">The same formulas, live</p>
-        <p className="mt-1 text-[13.5px] text-white/45">Move an input; the risk premium and 10-year return recalculate exactly as the spreadsheet does.</p>
+        <p className="mt-1 text-[13.5px] text-quiet">Move an input; the risk premium and 10-year return recalculate exactly as the spreadsheet does.</p>
 
         <div className="mt-6 grid grid-cols-2 gap-3">
           <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
-            <p className="text-[12px] text-white/45">Equity risk premium</p>
+            <p className="text-[12px] text-quiet">Equity risk premium</p>
             <p className={`mt-1 text-3xl font-medium tracking-[-0.04em] ${out.erp < 0 ? "text-[#FF8A5B]" : "text-[#7EE2A8]"}`}>{pct(out.erp)}</p>
-            <p className="mt-1 text-[12px] text-white/40">earnings yield {pct(out.ey)} − 10Y</p>
+            <p className="mt-1 text-[12px] text-quiet">earnings yield {pct(out.ey)} − 10Y</p>
           </div>
           <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
-            <p className="text-[12px] text-white/45">Expected return, 10Y</p>
+            <p className="text-[12px] text-quiet">Expected return, 10Y</p>
             <p className="mt-1 text-3xl font-medium tracking-[-0.04em] text-white">{pct(out.ret)}</p>
-            <p className="mt-1 text-[12px] text-white/40">valuation drag {pct(out.valChange)} / yr</p>
+            <p className="mt-1 text-[12px] text-quiet">valuation drag {pct(out.valChange)} / yr</p>
           </div>
         </div>
 
@@ -207,7 +207,7 @@ export function MisOrigin() {
           <Slider label="Dividend yield" value={div} set={setDiv} min={0} max={4} step={0.05} fmt={(v) => `${v.toFixed(2)}%`} />
           <Slider label="Target PE in 10 years" value={targetPe} set={setTargetPe} min={10} max={35} step={0.5} fmt={(v) => v.toFixed(1)} />
         </div>
-        <p className="mt-6 text-[12px] leading-relaxed text-white/35">
+        <p className="mt-6 text-[12px] leading-relaxed text-quiet">
           Forward PE {out.fwdPe.toFixed(2)}. Return = EPS growth + dividend yield + (target PE ÷ forward PE)^(1/10) − 1. An illustration of the original model, not a forecast.
         </p>
       </div>

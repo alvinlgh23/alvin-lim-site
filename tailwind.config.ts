@@ -21,6 +21,7 @@ const config: Config = {
         muted: "#767676",
         rule: "#E5E5E5",
         ember: "#E63600",
+        quiet: "var(--fg-quiet)",
         bone: "#EDEDEB",
         moss: "#7F9571",
         harbor: "#647F91",
