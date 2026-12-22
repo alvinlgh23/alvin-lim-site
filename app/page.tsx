@@ -38,7 +38,7 @@ const WORK: WorkItem[] = [
     note: "Korea equities through semiconductors, FX, exports and volatility.",
     href: "/lab/projects/kospi-signal-monitor",
     metric: "exports",
-    stat: ["49%", "of Korea's exports in Oct 2026 were chips"]
+    stat: ["52%", "of Korea's exports in Nov 2026 were chips"]
   },
   {
     kicker: "Research",
