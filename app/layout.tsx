@@ -19,7 +19,7 @@ const GOOGLE_SANS_FLEX = "https://fonts.googleapis.com/css2?family=Google+Sans+F
    Next replaces `openGraph` as a whole, so a page that sets its own would lose the image. */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Economics and markets, Universiti Malaya | Alvin Lim", template: "%s | Alvin Lim" },
+  title: { default: "Alvin Lim | Economics and markets, Universiti Malaya", template: "%s | Alvin Lim" },
   description:
     "Alvin Lim studies applied economics at Universiti Malaya. Live market models on the Singapore dollar, Korea's exports and US equities, and the story behind them.",
   // "./" resolves to each page's own path.
