@@ -106,7 +106,7 @@ export default function CardPage() {
           </div>
           <a
             href={`mailto:${VERIFIED_DESTINATIONS.email}`}
-            className="text-center text-[14px] text-white/55 underline-offset-4 transition hover:text-white hover:underline"
+            className="-mt-1 mb-1.5 flex min-h-[44px] items-center justify-self-center rounded-full px-5 text-[14px] text-white/55 underline-offset-4 transition hover:text-white hover:underline"
           >
             {VERIFIED_DESTINATIONS.email}
           </a>
