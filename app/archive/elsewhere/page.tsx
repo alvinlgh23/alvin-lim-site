@@ -3,7 +3,6 @@ import { YouTubeEmbed } from "@/components/site/YouTubeEmbed";
 import {
   Entry,
   Facts,
-  LinkRow,
   NextRoom,
   PageIntro,
   PageShell,
@@ -11,8 +10,7 @@ import {
   Plate,
   Prose,
   Quote,
-  Section,
-  TextLink
+  Section
 } from "@/components/Gallery";
 
 export const metadata: Metadata = {
@@ -175,9 +173,6 @@ export default function ElsewherePage() {
             Long before building Python valuation scripts, curiosity meant opening up faulty second-hand smartphones, replacing components, and seeing how consumer electronics are put together on the inside.
           </p>
         </Entry>
-        <LinkRow>
-          <TextLink href="/research/semiconductors">From smartphones to silicon</TextLink>
-        </LinkRow>
       </Section>
 
       <NextRoom href="/research" label="Back to the work" title="Research" />

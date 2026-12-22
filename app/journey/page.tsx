@@ -15,7 +15,6 @@ const CHRONOLOGY = [
     summary:
       "Began comparing mobile processor generations across iPhone releases, buying and reselling second-hand phones on Carousell, repairing faulty units, and testing an early two-step upward phone swap (iPhone 5 → Galaxy Note 3 ⇢ iPhone 6).",
     links: [
-      { label: "Technology & Semiconductors", href: "/research/semiconductors" },
       { label: "Could I trade my way up?", href: "/research/markets#trade-my-way-up" }
     ]
   },

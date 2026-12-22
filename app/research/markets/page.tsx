@@ -14,7 +14,7 @@ import { SmartphoneTradingDiagram } from "@/components/SmartphoneTradingDiagram"
 export const metadata: Metadata = {
   title: "Markets & Valuation",
   description:
-    "What is the market pricing in? And what might it be missing? Research into valuation, market structure, technology, and second-hand market experiments."
+    "What is the market pricing in? And what might it be missing? Research into valuation, market structure, and second-hand market experiments."
 };
 
 export default function MarketsValuationPage() {
@@ -41,7 +41,7 @@ export default function MarketsValuationPage() {
         </Prose>
       </Section>
 
-      <Section label="Inquiries" title="Valuation, structure, and technological change.">
+      <Section label="Inquiries" title="Valuation and market structure.">
         <IndexRow
           href="/lab/market-intelligence-system"
           title="Price against business"
@@ -53,12 +53,6 @@ export default function MarketsValuationPage() {
           title="Korea's market"
           note="How chips, the won, exports and consumer names relate to the KOSPI, and which of those relationships hold up statistically."
           meta="Korea"
-        />
-        <IndexRow
-          href="/research/semiconductors"
-          title="Technology & Business"
-          note="Connecting hardware evolution — from smartphone processors to foundry economics — with competitive advantage and how public markets value technical roadmaps."
-          meta="Silicon & industry"
         />
       </Section>
 
@@ -110,7 +104,7 @@ export default function MarketsValuationPage() {
         </Entry>
       </Section>
 
-      <NextRoom href="/research/semiconductors" label="Next area" title="Semiconductors" />
+      <NextRoom href="/research/macro" label="Next area" title="Macroeconomics" />
     </PageShell>
   );
 }

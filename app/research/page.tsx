@@ -14,7 +14,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Research",
-  description: "Research into technology, markets, and the systems connecting them."
+  description: "Research into markets and the systems connecting them."
 };
 
 export default function ResearchCollectionPage() {
@@ -26,7 +26,7 @@ export default function ResearchCollectionPage() {
         imageWhole
         eyebrow="Research"
         title="Curiosity leads. Evidence decides."
-        lede="Research into technology, markets, and the systems connecting them."
+        lede="Research into markets and the systems connecting them."
       />
 
       <Section label="Approach">
@@ -59,13 +59,7 @@ export default function ResearchCollectionPage() {
         </div>
       </Section>
 
-      <Section label="Areas" title="Three connected domains.">
-        <IndexRow
-          href="/research/semiconductors"
-          title="Technology & Semiconductors"
-          note="Chip architecture, computing technologies, technical progress, and their wider industrial implications."
-          meta="In progress"
-        />
+      <Section label="Areas" title="Two connected domains.">
         <IndexRow
           href="/research/markets"
           title="Markets & Valuation"

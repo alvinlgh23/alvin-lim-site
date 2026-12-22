@@ -10,7 +10,6 @@ const PAGES = [
   "/research",
   "/research/sgd-neer",
   "/research/markets",
-  "/research/semiconductors",
   "/research/macro",
   "/lab",
   "/lab/market-intelligence-system",

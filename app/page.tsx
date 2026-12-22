@@ -43,7 +43,7 @@ const WORK: WorkItem[] = [
   {
     kicker: "Research",
     title: "All research & the Lab",
-    note: "Markets & valuation, semiconductors, macro and monetary systems — and the Chainstox Lab.",
+    note: "Markets & valuation, macro and monetary systems — and the Chainstox Lab.",
     href: "/lab",
     metric: "research",
     stat: ["04", "case studies and collections"]

@@ -8,8 +8,7 @@ const COLS = [
       ["Research", "/research"],
       ["Chainstox Lab", "/lab"],
       ["SGD-NEER Shadow Model", "/research/sgd-neer"],
-      ["Markets & Valuation", "/research/markets"],
-      ["Semiconductors", "/research/semiconductors"]
+      ["Markets & Valuation", "/research/markets"]
     ]
   },
   {
